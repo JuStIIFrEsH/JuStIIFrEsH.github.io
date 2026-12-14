@@ -1,0 +1,25 @@
+const id='mmxr-runtime-20261214-1';
+const assets=['index.html','index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js','manifest.webmanifest','player.js','player.css'];
+self.addEventListener('install',e=>e.waitUntil(
+  caches.open(id).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())
+));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith('mmxr-runtime-')&&key!==id)await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  const url=new URL(e.request.url);
+  if(e.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return;
+  const path=url.pathname.slice(new URL(self.registration.scope).pathname.length)||'index.html';
+  if(!assets.includes(path))return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(id);
+    const hit=await cache.match(path);
+    if(hit&&path.endsWith('.wasm'))return hit;
+    try{
+      const response=await fetch(e.request);
+      if(response.ok)await cache.put(path,response.clone());
+      return response.ok||!hit?response:hit;
+    }catch(err){if(hit)return hit;throw err;}
+  })());
+});

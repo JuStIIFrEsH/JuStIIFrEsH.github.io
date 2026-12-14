@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070c16">
+<meta name="robots" content="noindex,nofollow">
+<title>Mega Man X Regenesis · JuStIIFrEsH</title>
+<link rel="icon" href="/assets/site-icon-v12.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="player.css">
+<script src="index.js" defer></script>
+<script src="player.js" defer></script>
+</head>
+<body>
+<main id="launcher">
+  <a href="/games/">‹ Games</a>
+  <section>
+    <div class="mark" aria-hidden="true">MMX<span>:R</span></div>
+    <h1>Mega Man X Regenesis</h1>
+    <button id="play" hidden>Play Regenesis</button>
+    <div id="install">
+      <p>On a new device, <a href="https://github.com/login?return_to=%2FJuStIIFrEsH%2FGames%2Freleases%2Ftag%2Fprivate-web-games-v1" target="_blank" rel="noopener noreferrer">sign in to GitHub</a> with access to the private library. Download <strong>Regenesis.pck</strong>, then choose the file below.</p>
+      <a class="download" href="https://github.com/JuStIIFrEsH/Games/releases/download/private-web-games-v1/Regenesis.pck">↓ Download game · 86 MB</a>
+      <label><input id="remember" type="checkbox" checked> Remember the game on this device</label>
+    </div>
+    <button id="choose">Choose game file</button>
+    <input id="file" type="file" hidden>
+    <div id="status" role="status" aria-live="polite"></div>
+    <p class="hint">Use the arrow keys to move, S to confirm and D to go back. Touch controls are available in the game.</p>
+  </section>
+  <small><a href="https://godotengine.org/license/" rel="noopener noreferrer">Godot Engine 4.7</a></small>
+</main>
+<div id="game" hidden>
+  <canvas id="canvas" tabindex="0">WebGL 2 is required to play.</canvas>
+  <div id="toolbar">
+    <button id="toggle">Touch</button>
+    <button id="full">Full screen</button>
+    <button id="exit">Exit</button>
+  </div>
+  <div id="pad" hidden>
+    <div id="move" aria-label="Direction pad"><span>▲</span><span>◀</span><span>▶</span><span>▼</span></div>
+    <div class="system"><button data-key="Escape">Esc</button><button data-key="Space">Start</button><button data-key="Enter">Pause</button></div>
+    <div class="buttons"><button data-key="KeyQ">Q</button><button data-key="KeyW">W</button><button data-key="KeyA">A</button><button data-key="KeyS">S</button><button data-key="KeyD">D</button></div>
+  </div>
+</div>
+</body></html>

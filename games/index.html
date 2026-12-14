@@ -68,6 +68,14 @@
     }
 
     .card + .card { margin-top: 16px; }
+    .game {display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .game a,.access a {color:var(--cyan);text-underline-offset:4px}
+    .game .open {flex:1;color:inherit;text-decoration:none}
+    .game .open:hover .title {color:var(--cyan)}
+    .download {display:block;text-align:center;border:1px solid #58d9ff55;background:#58d9ff0a;border-radius:11px;padding:12px 16px;min-width:155px;text-decoration:none;font-size:.92rem;font-weight:600}
+    .download:hover {background:#58d9ff1c}
+    .access {color:#bdc4d0;margin:0 0 20px;line-height:1.6;font-size:.96rem}
+    @media (max-width:560px){.game{flex-direction:column;align-items:stretch;gap:14px}.card{padding:18px}}
 
     .card:hover {
       transform: translateY(-2px);
@@ -103,14 +111,21 @@
 <body>
   <main>
     <h1>Games</h1>
-    <a class="card" href="/games/WidowsWage/">
-      <span class="title">A Widow’s Wage</span>
-      <span class="copy">Chapter I · Open your private game and choose a local profile.</span>
-    </a>
-    <a class="card" href="/Games/MMX%3AR/">
-      <span class="title">MMX:R</span>
-      <span class="copy">Launch Mega Man X Regenesis.</span>
-    </a>
+    <p class="access">On a new device, <a href="https://github.com/login?return_to=%2FJuStIIFrEsH%2FGames%2Freleases%2Ftag%2Fprivate-web-games-v1" target="_blank" rel="noopener noreferrer">sign in to GitHub</a> with access to the private library. Download a file, then open its game and choose the file. A 404 on a download means you should check which account is signed in.</p>
+    <section class="card game">
+      <a class="open" href="/games/WidowsWage/">
+        <span class="title">A Widow’s Wage ↗</span>
+        <span class="copy">Chapter I · Choose a profile and play.</span>
+      </a>
+      <a class="download" href="https://github.com/JuStIIFrEsH/Games/releases/download/private-web-games-v1/WidowsWage.wwgame" aria-label="Download A Widow’s Wage, 16 MB">↓ Download · 16 MB</a>
+    </section>
+    <section class="card game">
+      <a class="open" href="/games/MMXR/">
+        <span class="title">MMX:R ↗</span>
+        <span class="copy">Play Mega Man X Regenesis.</span>
+      </a>
+      <a class="download" href="https://github.com/JuStIIFrEsH/Games/releases/download/private-web-games-v1/Regenesis.pck" aria-label="Download Regenesis, 86 MB">↓ Download · 86 MB</a>
+    </section>
     <a class="card" href="/games/play/">
       <span class="title">Local player</span>
       <span class="copy">Play a .jfg game saved on this device.</span>
