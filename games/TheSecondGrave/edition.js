@@ -1,4 +1,4 @@
-import {fixDialogue} from './dialogue.js';
+import {fixDialogue} from './dialogue.js?v=2';
 const encoder=new TextEncoder(), reader=new TextDecoder();
 export const edition=await fetch('./edition.json',{cache:'no-cache'}).then(r=>r.json());
 const dec=(key,data,tag)=>crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:encoder.encode(tag)},key,data.subarray(12));

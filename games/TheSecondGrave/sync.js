@@ -1,5 +1,5 @@
 import {profiles,readSlots,write,create} from './library.js?v=sync1';
-import {makeBackup,readBackup} from './edition.js?v=dialogue1';
+import {makeBackup,readBackup} from './edition.js?v=dialogue2';
 import {cloud,message,saved,onSwitch} from '../downloads/cloud.mjs?v=1';
 
 export function progress(key,account,note,remote=cloud('tsg',account?.id)){

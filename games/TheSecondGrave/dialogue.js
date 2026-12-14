@@ -30,7 +30,7 @@ function checks(sector){
   parity(2076,86,24,2,86);
   parity(2248,52,43,86,88);
 }
-function layout(event,start){
+function layout(event,start,padding){
   const out=event.slice();
   let write=start,row=1;
   for(let i=start;i<event.length;i++){
@@ -39,8 +39,9 @@ function layout(event,start){
       if(event[i+1]===0xfe)break;
       row=1;
     }else if(b===0xf8){
-      // The last visible line before a page turn needs two space advances.
-      if(row%3===0){out[write++]=0xfa;out[write++]=0xfa;}
+      // The left-portrait layout puts the curl eight pixels closer to the
+      // text. Four space advances cover both orientations and objective cards.
+      if(row%3===0)for(let j=0;j<padding;j++)out[write++]=0xfa;
       row++;
     }
     out[write++]=b;
@@ -64,8 +65,8 @@ export function fixDialogue(version,disc,offsets){
     }
     const start=new DataView(event.buffer).getUint32(0,true);
     if(event[start-1]!==0xdb||event[start]!==0xe3)throw Error('Invalid dialogue table');
-    const corrected=layout(event,start);
-    tables.push({start,event,corrected});
+    const corrected=layout(event,start,4);
+    tables.push({start,original:event,previous:layout(event,start,2),corrected});
     for(const [i,sector] of sectors.entries()){
       const block=corrected.subarray(i*payload,(i+1)*payload);
       if(block.every((b,j)=>b===sector[j+24]))continue;
@@ -78,10 +79,13 @@ export function fixDialogue(version,disc,offsets){
     while(base<512&&!(data[base]===83&&data[base+1]===84&&data[base+2]===118&&data[base+3]===52))base++;
     if(base===512)return data;
     // The core overwrites the first four bytes of the loaded event. Require
-    // an exact match of the original text area, including its reserved tail.
+    // an exact text-table match, including the reserved tail. Both the
+    // unpatched disc and the previous two-space player produced snapshots.
     const at=base+341729;
-    for(const {start,event,corrected} of tables){
-      if(data[at+start]!==0xe3||!event.subarray(start).every((b,j)=>data[at+start+j]===b))continue;
+    for(const {start,original,previous,corrected} of tables){
+      if(data[at+start]!==0xe3)continue;
+      const matches=event=>event.subarray(start).every((b,j)=>data[at+start+j]===b);
+      if(!matches(original)&&!matches(previous))continue;
       const copy=new Uint8Array(data);
       copy.set(corrected.subarray(start),at+start);
       return copy;
