@@ -54,7 +54,7 @@ export async function start(chapter,profile,slots,resume){
   function restore(row){
     place(row.page);
     loadAfter=Date.now()+1500;
-    emulator().gameManager.loadState(row.data);
+    emulator().gameManager.loadState(chapter.prepareState(row.data));
     focus();
   }
   function saveRow(page,data){return {page,data,time:Date.now()};}
@@ -144,7 +144,7 @@ export async function start(chapter,profile,slots,resume){
   Object.assign(window,{
     EJS_player:'#game',EJS_core:'pcsx_rearmed',EJS_gameName:'TheSecondGrave-'+profile.id,
     EJS_gameUrl:'chapter-'+profile.id+'.bin',EJS_pathtodata:'./data/',
-    EJS_loadStateURL:chosen?.data||chapter.initial,EJS_startOnLoaded:false,
+    EJS_loadStateURL:chosen?chapter.prepareState(chosen.data):chapter.initial,EJS_startOnLoaded:false,
     EJS_Buttons:Object.fromEntries(hide.map(k=>[k,false])),
     EJS_threads:false,EJS_language:'en-US',EJS_disableAutoLang:false,
     EJS_backgroundColor:'#070910',EJS_color:'#bc9055',EJS_CacheLimit:1,

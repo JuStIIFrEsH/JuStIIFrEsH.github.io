@@ -1,3 +1,4 @@
+import {fixDialogue} from './dialogue.js';
 const encoder=new TextEncoder(), reader=new TextDecoder();
 export const edition=await fetch('./edition.json',{cache:'no-cache'}).then(r=>r.json());
 const dec=(key,data,tag)=>crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:encoder.encode(tag)},key,data.subarray(12));
@@ -42,6 +43,7 @@ export async function getChapter({key,bytes},report){
   let p=0;
   for(const [lo,hi] of runs)for(let i=lo;i<hi;i++,p+=2352)offsets[i]=p;
   if(p!==disc.length)throw Error('Incomplete chapter');
+  const prepareState=fixDialogue(edition.version,disc,offsets);
   // Preserve sector time codes in unneeded ranges without allocating an entire CD image.
   const bcd=v=>((Math.floor(v/10)<<4)|(v%10));
   const blank=new Uint8Array(2352);
@@ -62,7 +64,7 @@ export async function getChapter({key,bytes},report){
     }
     return want;
   }
-  return {initial,length,read,mount(fs,name){
+  return {initial:prepareState(initial),prepareState,length,read,mount(fs,name){
     fs.writeFile(name,new Uint8Array());
     const node=fs.lookupPath(name).node;
     node.usedBytes=length;

@@ -1,6 +1,6 @@
 import {openLibrary,profiles,readSlots,latest,scenes,create,legacy,remember,deviceKey} from './library.js';
-import {openGame,readBackup,makeBackup,getChapter} from './edition.js';
-import {start} from './play.js';
+import {openGame,readBackup,makeBackup,getChapter} from './edition.js?v=dialogue1';
+import {start} from './play.js?v=dialogue1';
 const $=id=>document.getElementById(id);
 const show=message=>{$('notice').textContent=message;};
 let game,key,selected,old,starting=false;
