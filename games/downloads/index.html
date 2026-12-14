@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://vvugwxzzguyrtkyzrreu.supabase.co; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Game downloads · JuStIIFrEsH</title>
+  <link rel="icon" href="/assets/site-icon-v12.svg">
+  <link rel="stylesheet" href="access.css">
+  <script type="module" src="access.mjs"></script>
+</head>
+<body>
+<main>
+  <a href="/games/">‹ Games</a>
+  <section>
+    <p class="tag">Invitation only</p>
+    <h1>Game downloads</h1>
+    <form id="login" hidden method="post">
+      <p id="instructions">Sign in with the email address you used to accept your invitation.</p>
+      <label id="emailLabel">Email<input type="email" id="email" autocomplete="username" required></label>
+      <label><span id="passwordLabel">Password</span><input type="password" id="password" autocomplete="current-password" required></label>
+      <button id="submit" type="submit">Sign in</button>
+    </form>
+    <div id="library" hidden>
+      <p>Save the file on this device, then open the player and select <strong>Choose game file</strong>.</p>
+      <article><h2>Final Fantasy Tactics: The Second Grave</h2>
+        <button type="button" data-id="0">Download · 16 MB</button>
+        <a href="../TheSecondGrave/">Open player ↗</a></article>
+      <article><h2>Mega Man X Regenesis</h2>
+        <button type="button" data-id="1">Download · 86 MB</button>
+        <a href="../MMXR/">Open player ↗</a></article>
+      <button type="button" id="logout">Sign out</button>
+    </div>
+    <p role="status" id="status">Checking access…</p>
+    <a id="save" hidden>Save file</a>
+    <noscript>Enable JavaScript to sign in.</noscript>
+  </section>
+</main>
+</body>
+</html>

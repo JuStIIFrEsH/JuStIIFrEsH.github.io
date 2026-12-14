@@ -1,4 +1,4 @@
-const id='mmxr-runtime-20261214-2';
+const id='mmxr-runtime-20261214-3';
 const assets=['index.html','index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js','manifest.webmanifest','player.js','player.css'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(id).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())

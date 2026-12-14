@@ -41,6 +41,10 @@
 
     main { width: min(100%, 680px); }
 
+    header {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+    header h1 {margin:0}
+    header a {color:var(--cyan);text-decoration:none;border:1px solid #58d9ff55;padding:10px 14px;border-radius:12px}
+    header a:hover {background:#58d9ff1a}
     h1 {
       margin: 0 0 22px;
       font-size: clamp(2.6rem, 10vw, 4.8rem);
@@ -107,8 +111,7 @@
 </head>
 <body>
   <main>
-    <h1>Games</h1>
-    <p class="copy" style="margin-bottom:20px">Game downloads are by invitation only.</p>
+    <header><h1>Games</h1><a href="/games/downloads/">Member sign-in ↗</a></header>
     <section class="card game">
       <a class="open" href="/games/TheSecondGrave/">
         <span class="title">Final Fantasy Tactics: The Second Grave ↗</span>
