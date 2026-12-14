@@ -6,35 +6,35 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://vvugwxzzguyrtkyzrreu.supabase.co; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Member library · JuStIIFrEsH</title>
+  <title>Games · JuStIIFrEsH</title>
   <link rel="icon" href="/assets/site-icon-v12.svg">
-  <link rel="stylesheet" href="access.css">
-  <script type="module" src="access.mjs?v=sync1"></script>
+  <link rel="stylesheet" href="access.css?v=play1">
+  <script type="module" src="access.mjs?v=play1"></script>
 </head>
 <body>
 <main>
   <a href="/games/">‹ Games</a>
   <section>
-    <p class="tag">Invitation only</p>
-    <h1>Member library</h1>
+    <p class="tag">JuStIIFrEsH · Games</p>
+    <h1 id="heading">Your games</h1>
     <form id="login" hidden method="post">
-      <p id="instructions">Sign in with the email address you used to accept your invitation.</p>
+      <p id="instructions">Sign in or create an account to play.</p>
       <label id="emailLabel">Email<input type="email" id="email" autocomplete="username" required></label>
       <label><span id="passwordLabel">Password</span><input type="password" id="password" autocomplete="current-password" required></label>
-      <p>Stay signed in on this browser to sync saves automatically. Sign out on shared devices.</p>
+      <p>This browser stays signed in. Sign out on shared devices.</p>
       <button id="submit" type="submit">Sign in</button>
+      <button type="button" id="switch">Create an account</button>
     </form>
     <div id="library" hidden>
       <p>Signed in as <strong id="identity"></strong></p>
-      <p>Cloud saves are on. Sign in on another device to continue. Install each game once per browser with <strong>Choose game file</strong>.</p>
+      <p>Both games load automatically. The first download uses about 103 MB. Your saves sync across devices.</p>
       <article><h2>Final Fantasy Tactics: The Second Grave</h2>
-        <button type="button" data-id="0">Download · 16 MB</button>
-        <a href="../TheSecondGrave/">Open player ↗</a></article>
+        <span id="state0" role="status">16 MB</span>
+        <a class="play" aria-label="Play The Second Grave" href="../TheSecondGrave/">Play ↗</a></article>
       <article><h2>Mega Man X Regenesis</h2>
-        <button type="button" data-id="1">Download · 86 MB</button>
-        <a href="../MMXR/">Open player ↗</a></article>
-      <p role="status" id="transfer"></p>
-      <a id="save" hidden>Save file</a>
+        <span id="state1" role="status">86 MB</span>
+        <a class="play" aria-label="Play Mega Man X Regenesis" href="../MMXR/">Play ↗</a></article>
+      <button type="button" id="retryFiles" hidden>Retry downloads</button>
       <details id="backups">
         <summary>The Second Grave · Manual backups</summary>
         <p>These optional backups are separate from automatic saves. Use <strong>Export save</strong> in the game's profile picker. Upload that file here. On another device, download the backup and select <strong>Import save</strong> in the game.</p>

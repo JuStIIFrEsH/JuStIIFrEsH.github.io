@@ -1,5 +1,5 @@
-const id='mmxr-runtime-20261214-4';
-const assets=['index.html','index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js','manifest.webmanifest','player.js','player.css','saves.mjs','../downloads/cloud.mjs'];
+const id='mmxr-runtime-20261214-5';
+const assets=['index.html','index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js','manifest.webmanifest','player.js','player.css','saves.mjs','../downloads/cloud.mjs','../downloads/install.mjs','../downloads/files.mjs'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(id).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())
 ));

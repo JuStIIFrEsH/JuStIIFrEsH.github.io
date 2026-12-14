@@ -1,4 +1,5 @@
 import {openLibrary,profiles,readSlots,latest,scenes,create,legacy,remember,deviceKey,write} from './library.js?v=sync1';
+import {loadGame,loadError,forgetGame} from '../downloads/install.mjs?v=1';
 import {account,progress} from './sync.js?v=1';
 import {openGame,readBackup,makeBackup,getChapter} from './edition.js?v=dialogue1';
 import {start} from './play.js?v=sync1';
@@ -144,7 +145,7 @@ $('installer').onchange=async()=>{
   finally{$('unlock').disabled=false;}
 };
 $('unlock').onclick=()=>$('installer').click();
-$('lock').onclick=async()=>{await remember(null);location.reload();};
+$('lock').onclick=async()=>{await remember(null);await forgetGame(0);location.replace('../');};
 $('create').onsubmit=async e=>{
   e.preventDefault();
   const submit=$('create').querySelector('button');submit.disabled=true;
@@ -204,11 +205,30 @@ export async function init(){
   if(!window.DecompressionStream||!window.CompressionStream){show('Please use an up-to-date browser with compression support.');return;}
   await openLibrary();
   view('locked');
-  $('unlock').disabled=false;
-  const saved=await deviceKey();
-  if(saved){
-    try{await install(saved,false);}
-    catch{show('Choose the current chapter file to continue. Your profile saves are still here.');}
+  if(user){
+    $('signin').textContent='Account & games';
+    $('signin').href='../downloads/';
+    $('installNote').textContent='Preparing Chapter I…';
+    $('again').onclick=async()=>{
+      $('again').hidden=true;
+      $('unlock').disabled=true;
+      try{
+        const file=await loadGame(0,user.id,show,new AbortController().signal);
+        await install(file,false);
+      }catch(e){
+        $('installNote').textContent='Your local profiles are still here.';
+        $('again').hidden=false;
+        show(loadError(e));
+      }finally{$('unlock').disabled=false;}
+    };
+    await $('again').onclick();
+  }else{
+    $('unlock').disabled=false;
+    const saved=await deviceKey();
+    if(saved){
+      try{await install(saved,false);}
+      catch{show('Choose the current chapter file to continue. Your profile saves are still here.');}
+    }
   }
   requestAnimationFrame(navigate);
 }

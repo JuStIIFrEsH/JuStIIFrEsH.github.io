@@ -8,15 +8,17 @@ h1{font-size:clamp(1.8rem,6vw,2.25rem);letter-spacing:-.045em;margin:0}
 p{color:#c3cddd}
 label{display:block;margin-top:16px;font-weight:550}
 a{color:#8be6ff;text-underline-offset:4px}
-input,button,#save{display:block;width:100%;padding:12px 14px;border-radius:10px;font:inherit}
+input,button,.play{display:block;width:100%;padding:12px 14px;border-radius:10px;font:inherit}
 input{background:#080f1b;border:1px solid #7596b3;margin-top:6px}
-button,#save{background:#85e6ff;color:#071428;border:0;font-weight:680;cursor:pointer;margin-top:22px;text-align:center;text-decoration:none}
+button,.play{background:#85e6ff;color:#071428;border:0;font-weight:680;cursor:pointer;margin-top:22px;text-align:center;text-decoration:none}
 button:disabled{opacity:.6;cursor:wait}
+#switch{background:transparent;color:#8be6ff;margin-top:6px}
+article [role=status]{color:#bbd0e1;max-width:70%}
 #logout{background:transparent;color:#c3cddd;border:1px solid #516584}
 #identity{overflow-wrap:anywhere}
 article{border-top:1px solid #ffffff24;padding:18px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 article h2{width:100%;font-size:1.1rem;margin:0}
-article button{margin:0;font-size:.92rem;width:auto}
+article .play{margin:0;font-size:.92rem;width:auto}
 [role=status]{font-size:.94rem;color:#ffe0a0;overflow-wrap:anywhere;margin-bottom:0}
 [role=status]:empty{display:none}
 details{border-block:1px solid #ffffff24;margin-top:12px;padding:18px 0}

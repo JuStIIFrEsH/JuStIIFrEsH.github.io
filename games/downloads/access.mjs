@@ -1,118 +1,134 @@
-import {games,verifiedFile} from './files.mjs';
-const $ = id=>document.getElementById(id);
+import {loadGame,loadError} from './install.mjs?v=1';
 import {request,member,saved,remember,forget,valid} from './cloud.mjs?v=1';
+const $=id=>document.getElementById(id);
 const next=new URLSearchParams(location.search).get('next');
-const status = text=>{ $('status').textContent=text; };
-const transfer = text=>{ $('transfer').textContent=text; };
-const buttons = [...document.querySelectorAll('button[data-id]')];
+const status=text=>{ $('status').textContent=text; };
 let invitation=new URLSearchParams(location.hash.slice(1)).get('invite');
-if (location.hash) history.replaceState(null,'',location.pathname);
-let session, controller, objectURL;
-
-function clearFile(){
-  if(objectURL) URL.revokeObjectURL(objectURL);
-  objectURL=null;
-  $('save').removeAttribute('href');
-  $('save').hidden=true;
+if(location.hash)history.replaceState(null,'',location.pathname);
+let session,controller,signup=false;
+const links=[...document.querySelectorAll('a.play')];
+async function prepareLibrary(){
+  if(controller||!session)return;
+  const uid=session.user.id;
+  const {signal}=controller=new AbortController();
+  $('retryFiles').hidden=true;
+  let failed=false;
+  for(const i of [0,1])$('state'+i).textContent='Waiting…';
+  for(const i of [0,1]){
+    const note=text=>{if(!signal.aborted)$('state'+i).textContent=text;};
+    // Finish an in-flight download before leaving for that same player.
+    const link=links[i];
+    let launch=false;
+    link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      launch=true;
+      link.textContent='Opening…';
+    };
+    try{
+      await loadGame(i,uid,note,signal);
+      if(launch&&!signal.aborted)return location.assign(link.href);
+    }
+    catch(e){
+      if(signal.aborted)return;
+      if([401,403].includes(e.status))return signOut(loadError(e));
+      note(loadError(e));
+      failed=true;
+    }finally{
+      if(!signal.aborted){link.onclick=null;link.textContent='Play ↗';}
+    }
+  }
+  if(!signal.aborted){controller=null;$('retryFiles').hidden=!failed;}
 }
-function showLibrary(redirect=false){
+$('retryFiles').onclick=prepareLibrary;
+function stop(){
+  controller?.abort();
+  for(const link of links){link.onclick=null;link.textContent='Play ↗';}
+  controller=null;
+}
+function showLibrary(){
   $('password').value=$('email').value='';
+  if(next==='tsg')return location.replace('../TheSecondGrave/');
+  if(next==='mmxr')return location.replace('../MMXR/');
+  $('heading').textContent='Your games';
   $('login').hidden=true;
   $('library').hidden=false;
   $('identity').textContent=session.user.email;
   status('');
-  if(redirect&&next==='tsg')location.replace('../TheSecondGrave/');
-  if(redirect&&next==='mmxr')location.replace('../MMXR/');
+  prepareLibrary();
 }
 function loginForm(message=''){
   resetBackups();
-  transfer('');
+  $('heading').textContent=signup?'Create account':'Sign in';
   $('library').hidden=true;
   $('login').hidden=false;
   $('password').value='';
-  $('emailLabel').hidden=!!invitation;
-  $('email').disabled=!!invitation;
-  $('instructions').textContent=invitation?'Choose a password with at least 12 characters to accept your invitation.':'Sign in with the email address you used to accept your invitation.';
-  $('passwordLabel').textContent=invitation?'New password':'Password';
-  $('password').autocomplete=invitation?'new-password':'current-password';
-  $('password').minLength=invitation?12:1;
-  $('submit').textContent=invitation?'Accept invitation':'Sign in';
+  $('emailLabel').hidden=$('email').disabled=!!invitation;
+  const creating=invitation||signup;
+  $('instructions').textContent=invitation?'Set a password with at least 12 characters.':signup?
+    'Use your email and a password of at least 12 characters. You can play immediately.':
+    'Load your games and sync your saves across devices.';
+  $('passwordLabel').textContent=creating?'New password':'Password';
+  $('password').autocomplete=creating?'new-password':'current-password';
+  $('password').minLength=creating?12:1;
+  $('submit').textContent=invitation?'Set password':signup?'Create account':'Sign in';
+  $('switch').hidden=!!invitation;
+  $('switch').textContent=signup?'Already have an account? Sign in':'Create an account';
   status(message);
 }
 function signOut(message=''){
-  controller?.abort();
-  const token=session?.access_token;
+  stop();
+  signup=false;
+  const token=saved()?.user.id===session?.user.id?saved()?.access_token:session?.access_token;
   forget(session?.user.id);
   session=null;
-  clearFile();
   $('email').value='';
   loginForm(message);
   if(token)request('/auth/v1/logout?scope=local',{token,method:'POST'}).catch(()=>{});
 }
 $('logout').onclick=()=>signOut();
-window.addEventListener('pagehide',()=>{controller?.abort();session=null;clearFile();loginForm();});
+window.addEventListener('pagehide',()=>{stop();session=null;loginForm();});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 window.addEventListener('storage',()=>{if(!invitation&&saved()?.user.id!==session?.user.id)location.reload();});
+$('switch').onclick=()=>{signup=!signup;loginForm();};
 $('login').onsubmit=async e=>{
   e.preventDefault();
   const password=$('password').value;
-  $('submit').disabled=true;
-  status('Checking access…');
+  $('submit').disabled=$('switch').disabled=true;
+  status(signup?'Creating account…':'Checking access…');
   try{
     if(!session){
       const result=invitation?
         await request('/auth/v1/verify',{method:'POST',body:{type:'invite',token_hash:invitation}}):
-        await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('email').value.trim(),password}});
+        await request(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('email').value.trim(),password}});
       session=await result.json();
     }
     const token=session.access_token;
+    if(signup&&!token){
+      session=null;signup=false;
+      return loginForm('Check your email for a confirmation link, then sign in.');
+    }
     if(!token||!await member(token)){
       invitation=null;
-      return signOut('This account does not have download access.');
+      return signOut('This account does not have game access.');
     }
     if(invitation){
       await request('/auth/v1/user',{token,method:'PUT',body:{password}});
       invitation=null;
     }
     remember(session);
-    showLibrary(true);
+    showLibrary();
   }catch(error){
+    if(!invitation)session=null;
     if(error.status===429)status('Too many attempts. Wait a few minutes and try again.');
     else if(invitation&&session)status('Could not set that password. Try a different password.');
-    else if(!error.status||error.status>=500)status('Could not reach the download service. Try again.');
+    else if(!error.status||error.status>=500)status('Could not reach the games service. Try again.');
     else if(invitation){
       invitation=null;
-      loginForm('This invitation has expired or was already used. Sign in or ask for a new link.');
-    }else signOut('Check your email and password, or open your invitation link first.');
-  }finally{ $('submit').disabled=false; }
-};
-for(const button of buttons)button.onclick=async()=>{
-  if(!session||controller)return;
-  const game=games[Number(button.dataset.id)];
-  const uid=session.user.id;
-  const {signal}=controller=new AbortController();
-  clearFile();
-  buttons.forEach(b=>b.disabled=true);
-  transfer('Preparing '+game.name+'…');
-  try{
-    const token=(await valid(uid)).access_token;
-    const file=await verifiedFile(game,async path=>{
-      const r=await request('/storage/v1/object/authenticated/game-downloads/'+path,{token,signal});
-      return r.arrayBuffer();
-    },p=>{if(!signal.aborted)transfer(p===100?'Verifying file…':'Preparing file · '+p+'%');});
-    if(signal.aborted)return;
-    const save=$('save');
-    save.href=objectURL=URL.createObjectURL(file);
-    save.download=game.name;
-    save.textContent='Save '+game.name;
-    save.hidden=false;
-    save.click();
-    transfer('If the download didn’t start, select Save below.');
-  }catch(error){
-    if(signal.aborted)return;
-    if([400,401,403,404].includes(error.status))signOut('Access unavailable. Sign in again or contact the host.');
-    else transfer('Could not download the complete file. Check your connection and try again.');
-  }finally{controller=null;buttons.forEach(b=>b.disabled=false);}
+      loginForm('This link is no longer valid. Sign in or create an account.');
+    }else if(signup)status('Could not create that account. Try a different password or sign in if you already have one.');
+    else loginForm('Check your email and password or create an account.');
+  }finally{ $('submit').disabled=$('switch').disabled=false; }
 };
 const saves='/storage/v1/object/';
 let rows,backupURL,job;

@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="player.css?v=sync1">
 <script src="index.js?v=sync1" defer></script>
-<script type="module" src="player.js?v=sync1" defer></script>
+<script type="module" src="player.js?v=play1" defer></script>
 </head>
 <body>
 <main id="launcher">
@@ -19,13 +19,14 @@
   <section>
     <div class="mark" aria-hidden="true">MMX<span>:R</span></div>
     <h1>Mega Man X Regenesis</h1>
-    <p class="account"><a id="member" href="../downloads/?next=mmxr">Sign in for cloud saves ↗</a></p>
+    <p class="account"><a id="member" href="../downloads/?next=mmxr">Sign in or create an account to play ↗</a></p>
     <button id="play" hidden>Play Regenesis</button>
     <div id="install">
-      <p>Choose <strong>Regenesis.pck</strong> on your device. <a href="/games/downloads/">Sign in for downloads</a>.</p>
+      <p>Sign in to load the game automatically and sync your saves.</p>
       <label><input id="remember" type="checkbox" checked> Remember the game on this device</label>
     </div>
-    <button id="choose">Choose game file</button>
+    <button id="again" hidden>Retry download</button>
+    <button id="choose" class="alt">Open local Regenesis.pck</button>
     <input id="file" type="file" hidden>
     <div id="status" role="status" aria-live="polite"></div>
     <p class="hint">Use the arrow keys to move, S to confirm and D to go back. Touch controls are available in the game.</p>

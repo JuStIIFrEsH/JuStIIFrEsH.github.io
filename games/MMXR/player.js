@@ -1,4 +1,5 @@
 import {saved,onSwitch} from '../downloads/cloud.mjs?v=1';
+import {loadGame,loadError} from '../downloads/install.mjs?v=1';
 import {prepare} from './saves.mjs?v=1';
 const el=id=>document.getElementById(id);
 const canvas=el('canvas'), statusLine=el('status');
@@ -36,7 +37,7 @@ async function exit(){
       await flush();
       await sync.scan();
     }
-  }finally{location.reload();}
+  }finally{location.replace('./?launcher=1');}
 }
 function library(file){
   return new Promise((resolve,reject)=>{
@@ -69,10 +70,10 @@ async function play(file,save){
     const missing=Engine.getMissingFeatures({threads:false});
     if(missing.length)throw Error(missing.join(' · '));
     inform('Checking game file…');
-    if(file.size!==86450817)throw Error('Choose Regenesis.pck from the download on this page.');
+    if(file.size!==86450817)throw Error('Choose Regenesis.pck or sign in to load the game automatically.');
     const buffer=await file.arrayBuffer();
     const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),n=>n.toString(16).padStart(2,'0')).join('');
-    if(actual!==packDigest)throw Error('This file does not match the browser build. Download a fresh copy.');
+    if(actual!==packDigest)throw Error('This file does not match the browser build. Sign in to fetch the current game.');
     if(save){
       try{await library(file);ready(file);}
       catch{el('remember').checked=false;}
@@ -120,7 +121,20 @@ el('file').onchange=()=>{
   play(file,el('remember').checked);
 };
 el('play').onclick=()=>play(activeFile,false);
-library().then(file=>{if(file&&!pending)ready(file);}).catch(()=>{el('remember').checked=false;});
+async function openGame(){
+  el('install').hidden=el('again').hidden=el('choose').hidden=true;
+  try{
+    const file=await loadGame(1,user.id,inform,new AbortController().signal);
+    ready(file);
+    if(!new URLSearchParams(location.search).has('launcher'))await play(file,false);
+  }catch(e){
+    inform(loadError(e));
+    el('again').hidden=el('choose').hidden=false;
+  }
+}
+el('again').onclick=openGame;
+if(user)openGame();
+else library().then(file=>{if(file&&!pending)ready(file);}).catch(()=>{el('remember').checked=false;});
 const held=new Map();
 function key(code,down){
   const key=code.startsWith('Key')?code.slice(3).toLowerCase():code==='Space'?' ':code;
