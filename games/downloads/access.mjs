@@ -1,51 +1,11 @@
-import {loadGame,loadError} from './install.mjs?v=1';
 import {request,member,saved,remember,forget,valid} from './cloud.mjs?v=1';
 const $=id=>document.getElementById(id);
 const next=new URLSearchParams(location.search).get('next');
 const status=text=>{ $('status').textContent=text; };
 let invitation=new URLSearchParams(location.hash.slice(1)).get('invite');
 if(location.hash)history.replaceState(null,'',location.pathname);
-let session,controller,signup=false;
-const links=[...document.querySelectorAll('a.play')];
-async function prepareLibrary(){
-  if(controller||!session)return;
-  const uid=session.user.id;
-  const {signal}=controller=new AbortController();
-  $('retryFiles').hidden=true;
-  let failed=false;
-  for(const i of [0,1])$('state'+i).textContent='Waiting…';
-  for(const i of [0,1]){
-    const note=text=>{if(!signal.aborted)$('state'+i).textContent=text;};
-    // Finish an in-flight download before leaving for that same player.
-    const link=links[i];
-    let launch=false;
-    link.onclick=e=>{
-      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();
-      launch=true;
-      link.textContent='Opening…';
-    };
-    try{
-      await loadGame(i,uid,note,signal);
-      if(launch&&!signal.aborted)return location.assign(link.href);
-    }
-    catch(e){
-      if(signal.aborted)return;
-      if([401,403].includes(e.status))return signOut(loadError(e));
-      note(loadError(e));
-      failed=true;
-    }finally{
-      if(!signal.aborted){link.onclick=null;link.textContent='Play ↗';}
-    }
-  }
-  if(!signal.aborted){controller=null;$('retryFiles').hidden=!failed;}
-}
-$('retryFiles').onclick=prepareLibrary;
-function stop(){
-  controller?.abort();
-  for(const link of links){link.onclick=null;link.textContent='Play ↗';}
-  controller=null;
-}
+let session,signup=false;
+const minimumPasswordLength=8;
 function showLibrary(){
   $('password').value=$('email').value='';
   if(next==='tsg')return location.replace('../TheSecondGrave/');
@@ -55,7 +15,6 @@ function showLibrary(){
   $('library').hidden=false;
   $('identity').textContent=session.user.email;
   status('');
-  prepareLibrary();
 }
 function loginForm(message=''){
   resetBackups();
@@ -65,19 +24,18 @@ function loginForm(message=''){
   $('password').value='';
   $('emailLabel').hidden=$('email').disabled=!!invitation;
   const creating=invitation||signup;
-  $('instructions').textContent=invitation?'Set a password with at least 12 characters.':signup?
-    'Use your email and a password of at least 12 characters. You can play immediately.':
-    'Load your games and sync your saves across devices.';
+  $('instructions').textContent=invitation?'Set a password with at least '+minimumPasswordLength+' characters.':signup?
+    'Use your email and a password of at least '+minimumPasswordLength+' characters.':
+    'Choose a game and sync your saves across devices.';
   $('passwordLabel').textContent=creating?'New password':'Password';
   $('password').autocomplete=creating?'new-password':'current-password';
-  $('password').minLength=creating?12:1;
+  $('password').minLength=creating?minimumPasswordLength:1;
   $('submit').textContent=invitation?'Set password':signup?'Create account':'Sign in';
   $('switch').hidden=!!invitation;
   $('switch').textContent=signup?'Already have an account? Sign in':'Create an account';
   status(message);
 }
 function signOut(message=''){
-  stop();
   signup=false;
   const token=saved()?.user.id===session?.user.id?saved()?.access_token:session?.access_token;
   forget(session?.user.id);
@@ -87,7 +45,7 @@ function signOut(message=''){
   if(token)request('/auth/v1/logout?scope=local',{token,method:'POST'}).catch(()=>{});
 }
 $('logout').onclick=()=>signOut();
-window.addEventListener('pagehide',()=>{stop();session=null;loginForm();});
+window.addEventListener('pagehide',()=>{session=null;loginForm();});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 window.addEventListener('storage',()=>{if(!invitation&&saved()?.user.id!==session?.user.id)location.reload();});
 $('switch').onclick=()=>{signup=!signup;loginForm();};

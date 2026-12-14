@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://vvugwxzzguyrtkyzrreu.supabase.co; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Games · JuStIIFrEsH</title>
   <link rel="icon" href="/assets/site-icon-v12.svg">
-  <link rel="stylesheet" href="access.css?v=play1">
-  <script type="module" src="access.mjs?v=play1"></script>
+  <link rel="stylesheet" href="access.css?v=select1">
+  <script type="module" src="access.mjs?v=select1"></script>
 </head>
 <body>
 <main>
@@ -27,14 +27,13 @@
     </form>
     <div id="library" hidden>
       <p>Signed in as <strong id="identity"></strong></p>
-      <p>Both games load automatically. The first download uses about 103 MB. Your saves sync across devices.</p>
+      <p>Select Play to load a game. This browser keeps a copy for next time.</p>
       <article><h2>Final Fantasy Tactics: The Second Grave</h2>
-        <span id="state0" role="status">16 MB</span>
+        <span>16 MB</span>
         <a class="play" aria-label="Play The Second Grave" href="../TheSecondGrave/">Play ↗</a></article>
       <article><h2>Mega Man X Regenesis</h2>
-        <span id="state1" role="status">86 MB</span>
+        <span>86 MB</span>
         <a class="play" aria-label="Play Mega Man X Regenesis" href="../MMXR/">Play ↗</a></article>
-      <button type="button" id="retryFiles" hidden>Retry downloads</button>
       <details id="backups">
         <summary>The Second Grave · Manual backups</summary>
         <p>These optional backups are separate from automatic saves. Use <strong>Export save</strong> in the game's profile picker. Upload that file here. On another device, download the backup and select <strong>Import save</strong> in the game.</p>

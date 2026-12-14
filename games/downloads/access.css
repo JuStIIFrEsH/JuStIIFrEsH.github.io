@@ -13,7 +13,7 @@ input{background:#080f1b;border:1px solid #7596b3;margin-top:6px}
 button,.play{background:#85e6ff;color:#071428;border:0;font-weight:680;cursor:pointer;margin-top:22px;text-align:center;text-decoration:none}
 button:disabled{opacity:.6;cursor:wait}
 #switch{background:transparent;color:#8be6ff;margin-top:6px}
-article [role=status]{color:#bbd0e1;max-width:70%}
+article span{color:#bbd0e1;font-size:.94rem}
 #logout{background:transparent;color:#c3cddd;border:1px solid #516584}
 #identity{overflow-wrap:anywhere}
 article{border-top:1px solid #ffffff24;padding:18px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
