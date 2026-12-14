@@ -16,5 +16,14 @@ button:disabled{opacity:.6;cursor:wait}
 article{border-top:1px solid #ffffff24;padding:18px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 article h2{width:100%;font-size:1.1rem;margin:0}
 article button{margin:0;font-size:.92rem;width:auto}
-#status{font-size:.94rem;color:#ffe0a0;overflow-wrap:anywhere;margin-bottom:0}
-#status:empty{display:none}
+[role=status]{font-size:.94rem;color:#ffe0a0;overflow-wrap:anywhere;margin-bottom:0}
+[role=status]:empty{display:none}
+details{border-block:1px solid #ffffff24;margin-top:12px;padding:18px 0}
+summary{font-weight:650;cursor:pointer;color:#8be6ff}
+details p{font-size:.91rem}
+select{font:inherit;width:100%;background:#080f1b;padding:10px;color:inherit;border:1px solid #7596b3;border-radius:8px;margin-top:5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+details button{font-size:.9rem;margin-top:12px}
+.actions button{flex:1 1 120px;background:#1f334e;color:white}
+#remove{color:#ffc2b9}
+#backupLink{display:block;margin-top:12px}

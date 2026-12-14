@@ -3,6 +3,7 @@ const $ = id=>document.getElementById(id);
 const origin='https://vvugwxzzguyrtkyzrreu.supabase.co';
 const publicKey='sb_publishable_Ei3MOkuKmjNLpmCFb-Fozw_s_Vi4rmH';
 const status = text=>{ $('status').textContent=text; };
+const transfer = text=>{ $('transfer').textContent=text; };
 const buttons = [...document.querySelectorAll('button[data-id]')];
 let invitation=new URLSearchParams(location.hash.slice(1)).get('invite');
 if (location.hash) history.replaceState(null,'',location.pathname);
@@ -14,11 +15,13 @@ function clearFile(){
   $('save').removeAttribute('href');
   $('save').hidden=true;
 }
-async function request(path,{token,method='GET',body,signal}={}){
+async function request(path,{token,method='GET',body,file,replace,signal}={}){
   const headers={apikey:publicKey};
   if(token)headers.Authorization='Bearer '+token;
   if(body)headers['Content-Type']='application/json';
-  const r=await fetch(origin+path,{method,headers,body:JSON.stringify(body),cache:'no-store',
+  if(file)headers['Content-Type']='application/octet-stream';
+  if(replace)headers['x-upsert']='true';
+  const r=await fetch(origin+path,{method,headers,body:file||JSON.stringify(body),cache:'no-store',
     credentials:'omit',redirect:'error',signal});
   if(!r.ok)throw Object.assign(Error('Request failed'),{status:r.status});
   return r;
@@ -28,6 +31,8 @@ async function member(token){
   return (await r.json()).length===1;
 }
 function loginForm(message=''){
+  resetBackups();
+  transfer('');
   $('library').hidden=true;
   $('login').hidden=false;
   $('password').value='';
@@ -75,6 +80,7 @@ $('login').onsubmit=async e=>{
     $('password').value='';
     $('login').hidden=true;
     $('library').hidden=false;
+    $('email').value='';
     status('');
   }catch(error){
     if(error.status===429)status('Too many attempts. Wait a few minutes and try again.');
@@ -93,12 +99,12 @@ for(const button of buttons)button.onclick=async()=>{
   const {signal}=controller=new AbortController();
   clearFile();
   buttons.forEach(b=>b.disabled=true);
-  status('Preparing '+game.name+'…');
+  transfer('Preparing '+game.name+'…');
   try{
     const file=await verifiedFile(game,async path=>{
       const r=await request('/storage/v1/object/authenticated/game-downloads/'+path,{token,signal});
       return r.arrayBuffer();
-    },p=>{if(!signal.aborted)status(p===100?'Verifying file…':'Preparing file · '+p+'%');});
+    },p=>{if(!signal.aborted)transfer(p===100?'Verifying file…':'Preparing file · '+p+'%');});
     if(signal.aborted)return;
     const save=$('save');
     save.href=objectURL=URL.createObjectURL(file);
@@ -106,11 +112,95 @@ for(const button of buttons)button.onclick=async()=>{
     save.textContent='Save '+game.name;
     save.hidden=false;
     save.click();
-    status('If the download didn’t start, select Save below.');
+    transfer('If the download didn’t start, select Save below.');
   }catch(error){
     if(signal.aborted)return;
     if([400,401,403,404].includes(error.status))signOut('Access unavailable. Sign in again or contact the host.');
-    else status('Could not download the complete file. Check your connection and try again.');
+    else transfer('Could not download the complete file. Check your connection and try again.');
   }finally{controller=null;buttons.forEach(b=>b.disabled=false);}
 };
+const saves='/storage/v1/object/';
+let rows,backupURL,job;
+function clearBackup(){
+  if(backupURL)URL.revokeObjectURL(backupURL);
+  backupURL=null;
+  $('backupLink').removeAttribute('href');
+  $('backupLink').hidden=true;
+}
+function resetBackups(){
+  job?.abort();
+  job=null;
+  rows=null;
+  clearBackup();
+  $('slots').replaceChildren();
+  $('backups').open=false;
+  $('result').textContent='';
+  $('picker').value='';
+}
+function enable(){
+  $('slots').disabled=$('upload').disabled=!!job||!rows;
+  $('restore').disabled=$('remove').disabled=!!job||!rows?.has($('slots').value);
+}
+async function backup(action,file){
+  if(job||!session)return;
+  const slot=$('slots').value;
+  const stored=rows?.get(slot);
+  if(action!=='list'&&!/^[1-5]$/.test(slot))return;
+  if(file&&(!/\.(tsgsave|wwsave)$/i.test(file.name)||file.size<28||file.size>18000000)){
+    $('result').textContent='Select a save exported from The Second Grave.';
+    return;
+  }
+  if(stored&&['upload','remove'].includes(action)&&
+    !confirm((file?'Replace':'Delete')+' the backup in slot '+slot+'? Your local saves will stay on this device.'))return;
+  const uid=session.user.id;
+  const path=uid+'/'+slot+'.tsgsave';
+  const {signal}=job=new AbortController();
+  const ask=(part,opts={})=>request(saves+part,{...opts,signal,token:session.access_token});
+  const note=t=>{$('result').textContent=t;};
+  enable();
+  clearBackup();
+  note('Working…');
+  try{
+    if(action==='restore'){
+      const blob=await (await ask('authenticated/game-saves/'+path)).blob();
+      if(signal.aborted)return;
+      const a=$('backupLink');
+      a.href=backupURL=URL.createObjectURL(blob);
+      a.download='TheSecondGrave-slot-'+slot+'.tsgsave';
+      a.hidden=false;
+      a.click();
+      note('Choose Import save in the game to open this file.');
+      return;
+    }
+    if(action==='upload')await ask('game-saves/'+path,{method:'POST',file,replace:!!stored});
+    if(action==='remove')await ask('game-saves',{method:'DELETE',body:{prefixes:[path]}});
+    if(signal.aborted)return;
+    const items=await (await ask('list/game-saves',{method:'POST',body:{prefix:uid+'/',limit:5}})).json();
+    if(signal.aborted)return;
+    rows=new Map(items.map(item=>[item.name.split('.')[0],item]));
+    $('slots').replaceChildren();
+    for(const key of ['1','2','3','4','5']){
+      const row=rows.get(key);
+      const label=row?new Date(row.updated_at).toLocaleString():'Empty';
+      $('slots').add(new Option('Slot '+key+' · '+label,key));
+    }
+    $('slots').value=slot||'1';
+    note(action==='list'?'':action==='upload'?'Backup saved.':'Backup deleted.');
+  }catch(e){
+    if(signal.aborted)return;
+    if(e.status===401)return signOut('Your session expired. Sign in again.');
+    rows=null;
+    note('Could not finish. Close and reopen Save backups to refresh.');
+  }finally{if(!signal.aborted){job=null;enable();}}
+}
+$('backups').ontoggle=()=>{if($('backups').open)backup('list');};
+$('slots').onchange=()=>{clearBackup();$('result').textContent='';enable();};
+$('upload').onclick=()=>$('picker').click();
+$('picker').onchange=()=>{
+  const file=$('picker').files[0];
+  $('picker').value='';
+  if(file)backup('upload',file);
+};
+$('restore').onclick=()=>backup('restore');
+$('remove').onclick=()=>backup('remove');
 loginForm();

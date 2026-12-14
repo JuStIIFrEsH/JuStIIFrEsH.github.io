@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://vvugwxzzguyrtkyzrreu.supabase.co; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Game downloads · JuStIIFrEsH</title>
+  <title>Member library · JuStIIFrEsH</title>
   <link rel="icon" href="/assets/site-icon-v12.svg">
   <link rel="stylesheet" href="access.css">
   <script type="module" src="access.mjs"></script>
@@ -16,7 +16,7 @@
   <a href="/games/">‹ Games</a>
   <section>
     <p class="tag">Invitation only</p>
-    <h1>Game downloads</h1>
+    <h1>Member library</h1>
     <form id="login" hidden method="post">
       <p id="instructions">Sign in with the email address you used to accept your invitation.</p>
       <label id="emailLabel">Email<input type="email" id="email" autocomplete="username" required></label>
@@ -31,10 +31,24 @@
       <article><h2>Mega Man X Regenesis</h2>
         <button type="button" data-id="1">Download · 86 MB</button>
         <a href="../MMXR/">Open player ↗</a></article>
+      <p role="status" id="transfer"></p>
+      <a id="save" hidden>Save file</a>
+      <details id="backups">
+        <summary>The Second Grave · Save backups</summary>
+        <p>Use <strong>Export save</strong> in the game's profile picker. Upload that file here. On another device, download the backup and select <strong>Import save</strong> in the game.</p>
+        <label>Backup slot<select id="slots"></select></label>
+        <input type="file" accept=".tsgsave,.wwsave,application/octet-stream" id="picker" hidden>
+        <button type="button" id="upload" disabled>Upload save</button>
+        <div class="actions">
+          <button type="button" id="restore" disabled>Download save</button>
+          <button type="button" id="remove" disabled>Delete backup</button>
+        </div>
+        <a id="backupLink" hidden>Save backup</a>
+        <p id="result" role="status"></p>
+      </details>
       <button type="button" id="logout">Sign out</button>
     </div>
     <p role="status" id="status">Checking access…</p>
-    <a id="save" hidden>Save file</a>
     <noscript>Enable JavaScript to sign in.</noscript>
   </section>
 </main>
