@@ -1,0 +1,9 @@
+/chapter/
+*.wwgame
+*.wwsave
+*.key
+*.pem
+*.bin
+*.state
+*.img
+*.jfg
