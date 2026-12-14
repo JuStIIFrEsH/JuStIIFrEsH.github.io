@@ -35,7 +35,7 @@ async function play(file,save){
     const missing=Engine.getMissingFeatures({threads:false});
     if(missing.length)throw Error(missing.join(' · '));
     inform('Checking game file…');
-    if(file.size!==86450817)throw Error('Choose Regenesis.pck from the private download on this page.');
+    if(file.size!==86450817)throw Error('Choose Regenesis.pck from the download on this page.');
     const buffer=await file.arrayBuffer();
     const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),n=>n.toString(16).padStart(2,'0')).join('');
     if(actual!==packDigest)throw Error('This file does not match the browser build. Download a fresh copy.');
