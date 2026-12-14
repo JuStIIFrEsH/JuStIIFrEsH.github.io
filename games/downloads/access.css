@@ -12,7 +12,17 @@ input,button,.play{display:block;width:100%;padding:12px 14px;border-radius:10px
 input{background:#080f1b;border:1px solid #7596b3;margin-top:6px}
 button,.play{background:#85e6ff;color:#071428;border:0;font-weight:680;cursor:pointer;margin-top:22px;text-align:center;text-decoration:none}
 button:disabled{opacity:.6;cursor:wait}
-#switch{background:transparent;color:#8be6ff;margin-top:6px}
+#switch,.textButton{background:transparent;color:#8be6ff;margin-top:6px}
+.textButton:hover,#switch:hover{text-decoration:underline}
+.secondary{background:#20344e;color:#dcf4ff;border:1px solid #3b577a}
+.hint{font-size:.88rem;margin:8px 0}
+.security{border-top:1px solid #ffffff24}
+#recoverySettings{border:0;padding-bottom:6px}
+#personalCode{font:1rem monospace;color:#a6efff}
+#accountEmail{color:#c3cddd}
+#cacheNote:not(:empty){margin:0 0 14px}
+article .textButton{margin:0 0 0 auto;width:auto;padding:10px 5px;font-size:.9rem}
+@media(max-width:395px){article{gap:6px}article .play{padding-inline:10px}article .textButton{font-size:.85rem}}
 article span{color:#bbd0e1;font-size:.94rem}
 #logout{background:transparent;color:#c3cddd;border:1px solid #516584}
 #identity{overflow-wrap:anywhere}

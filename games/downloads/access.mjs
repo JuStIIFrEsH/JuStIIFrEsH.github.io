@@ -1,12 +1,23 @@
+import {accountControls} from './account.mjs?v=1';
 import {request,member,saved,remember,forget,valid} from './cloud.mjs?v=1';
 const $=id=>document.getElementById(id);
 const next=new URLSearchParams(location.search).get('next');
 const status=text=>{ $('status').textContent=text; };
-let invitation=new URLSearchParams(location.hash.slice(1)).get('invite');
+const fragment=new URLSearchParams(location.hash.slice(1));
+let invitation=fragment.get('invite');
+let recoveryToken=fragment.get('type')==='recovery'?fragment.get('access_token'):null;
+const linkFailed=fragment.has('error');
+for(const key of ['access_token','refresh_token','invite'])fragment.delete(key);
 if(location.hash)history.replaceState(null,'',location.pathname);
 let session,signup=false;
 const minimumPasswordLength=8;
+const account=accountControls({
+  login:loginForm,library:showLibrary,
+  changed:message=>{session=null;signup=false;loginForm(message);}
+});
+$('newPassword').minLength=$('repeatPassword').minLength=minimumPasswordLength;
 function showLibrary(){
+  account.reset();
   $('password').value=$('email').value='';
   if(next==='tsg')return location.replace('../TheSecondGrave/');
   if(next==='mmxr')return location.replace('../MMXR/');
@@ -17,6 +28,7 @@ function showLibrary(){
   status('');
 }
 function loginForm(message=''){
+  account.reset();
   resetBackups();
   $('heading').textContent=signup?'Create account':'Sign in';
   $('library').hidden=true;
@@ -31,6 +43,7 @@ function loginForm(message=''){
   $('password').autocomplete=creating?'new-password':'current-password';
   $('password').minLength=creating?minimumPasswordLength:1;
   $('submit').textContent=invitation?'Set password':signup?'Create account':'Sign in';
+  $('forgot').hidden=!!invitation||signup;
   $('switch').hidden=!!invitation;
   $('switch').textContent=signup?'Already have an account? Sign in':'Create an account';
   status(message);
@@ -52,7 +65,7 @@ $('switch').onclick=()=>{signup=!signup;loginForm();};
 $('login').onsubmit=async e=>{
   e.preventDefault();
   const password=$('password').value;
-  $('submit').disabled=$('switch').disabled=true;
+  $('submit').disabled=$('switch').disabled=$('forgot').disabled=true;
   status(signup?'Creating account…':'Checking access…');
   try{
     if(!session){
@@ -86,7 +99,7 @@ $('login').onsubmit=async e=>{
       loginForm('This link is no longer valid. Sign in or create an account.');
     }else if(signup)status('Could not create that account. Try a different password or sign in if you already have one.');
     else loginForm('Check your email and password or create an account.');
-  }finally{ $('submit').disabled=$('switch').disabled=false; }
+  }finally{ $('submit').disabled=$('switch').disabled=$('forgot').disabled=false; }
 };
 const saves='/storage/v1/object/';
 let rows,backupURL,job;
@@ -173,6 +186,11 @@ $('picker').onchange=()=>{
 $('restore').onclick=()=>backup('restore');
 $('remove').onclick=()=>backup('remove');
 async function init(){
+  if(recoveryToken){
+    const token=recoveryToken;recoveryToken=null;
+    return account.openLink(token);
+  }
+  if(linkFailed)return loginForm('This link has expired or was already used. Choose Forgot password to try again.');
   const prior=saved();
   if(!prior||invitation)return loginForm();
   try{

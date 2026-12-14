@@ -17,14 +17,23 @@ function cache(index,action,file){
       const tx=db.transaction(store,action==='read'?'readonly':'readwrite');
       const s=tx.objectStore(store);
       const key='hosted-v1';
-      const ops=action==='read'?[s.get(key),s.get(manual)]:[action==='forget'?s.delete(key):s.put(file,key)];
+      const ops=action==='read'?[s.get(key),s.get(manual)]:
+        action==='forget'?[s.delete(key),s.delete(manual)]:[s.put(file,key)];
       tx.oncomplete=()=>resolve(ops.map(op=>op.result));
       tx.onabort=()=>reject(tx.error);
       db.close();
     };
   });
 }
-export const forgetGame=index=>cache(index,'forget');
+// Clear only game files. Save slots, profiles, controls and account data use other keys.
+export const forgetGame=index=>locked('install.'+index,async()=>{
+  const removed=await cache(index,'forget');
+  if(index===1&&globalThis.caches){
+    const names=await caches.keys();
+    for(const name of names)if(name.startsWith('mmxr-runtime-'))await caches.delete(name);
+  }
+  return removed;
+});
 async function verifiedCopy(index){
   const game=games[index];
   const copies=await cache(index,'read').catch(()=>[]);

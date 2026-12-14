@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://vvugwxzzguyrtkyzrreu.supabase.co; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Games · JuStIIFrEsH</title>
   <link rel="icon" href="/assets/site-icon-v12.svg">
-  <link rel="stylesheet" href="access.css?v=select1">
-  <script type="module" src="access.mjs?v=select1"></script>
+  <link rel="stylesheet" href="access.css?v=account1">
+  <script type="module" src="access.mjs?v=account1"></script>
 </head>
 <body>
 <main>
@@ -23,17 +23,61 @@
       <label><span id="passwordLabel">Password</span><input type="password" id="password" autocomplete="current-password" required></label>
       <p>This browser stays signed in. Sign out on shared devices.</p>
       <button id="submit" type="submit">Sign in</button>
+      <button type="button" class="textButton" id="forgot">Forgot password?</button>
       <button type="button" id="switch">Create an account</button>
+    </form>
+    <form id="recover" hidden method="post">
+      <p>Enter the email address you use for games.</p>
+      <label>Email<input type="email" id="recoverEmail" autocomplete="username" required></label>
+      <button id="sendLink">Send reset link</button>
+      <p class="hint">Only project team members can receive reset emails right now. Use your saved code or ask the site owner for a reset link.</p>
+      <button type="button" id="useCode" class="secondary">Use a recovery code</button>
+      <button type="button" id="toLogin" class="textButton">Back to sign in</button>
+      <p id="recoverNote" role="status"></p>
+    </form>
+    <form id="proof" hidden method="post">
+      <label>Email<input type="email" id="codeEmail" autocomplete="username" required></label>
+      <label>Recovery code<input id="code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" required maxlength="64"></label>
+      <button id="verifyCode">Verify code</button>
+      <button type="button" class="textButton" id="backRecover">Back</button>
+      <p id="codeNote" role="status"></p>
+    </form>
+    <form id="passwordForm" hidden method="post">
+      <label>Email<input id="accountEmail" type="email" readonly autocomplete="username"></label>
+      <label id="currentLabel">Current password<input id="current" type="password" autocomplete="current-password" required></label>
+      <label>New password<input id="newPassword" type="password" autocomplete="new-password" required minlength="8"></label>
+      <p class="hint">Use at least 8 characters. After saving, sign in again with your new password.</p>
+      <label>Confirm new password<input id="repeatPassword" type="password" autocomplete="new-password" required minlength="8"></label>
+      <button id="updatePassword">Save password</button>
+      <button id="cancelPassword" type="button" class="textButton">Cancel</button>
+      <p id="passwordNote" role="status"></p>
     </form>
     <div id="library" hidden>
       <p>Signed in as <strong id="identity"></strong></p>
       <p>Select Play to load a game. This browser keeps a copy for next time.</p>
       <article><h2>Final Fantasy Tactics: The Second Grave</h2>
         <span>16 MB</span>
+        <button id="clear0" class="textButton" type="button" aria-label="Clear cache for The Second Grave">Clear cache</button>
         <a class="play" aria-label="Play The Second Grave" href="../TheSecondGrave/">Play ↗</a></article>
       <article><h2>Mega Man X Regenesis</h2>
         <span>86 MB</span>
+        <button id="clear1" class="textButton" type="button" aria-label="Clear cache for Mega Man X Regenesis">Clear cache</button>
         <a class="play" aria-label="Play Mega Man X Regenesis" href="../MMXR/">Play ↗</a></article>
+      <p id="cacheNote" role="status"></p>
+      <div class="security">
+        <button id="changePassword" type="button" class="secondary">Change password</button>
+        <details id="recoverySettings">
+          <summary>Save a recovery code</summary>
+          <p>Keep a code in your password manager in case you forget your password. Store it privately before signing out.</p>
+          <p>Each code works once and expires in 365 days. Changing your password or generating a new code invalidates the old one.</p>
+          <button type="button" id="generateCode">Generate recovery code</button>
+          <div id="codeDisplay" hidden>
+            <label>One-time code<input readonly id="personalCode" autocomplete="off" spellcheck="false"></label>
+            <button type="button" class="secondary" id="copyCode">Copy code</button>
+          </div>
+          <p id="issueNote" role="status"></p>
+        </details>
+      </div>
       <details id="backups">
         <summary>The Second Grave · Manual backups</summary>
         <p>These optional backups are separate from automatic saves. Use <strong>Export save</strong> in the game's profile picker. Upload that file here. On another device, download the backup and select <strong>Import save</strong> in the game.</p>
