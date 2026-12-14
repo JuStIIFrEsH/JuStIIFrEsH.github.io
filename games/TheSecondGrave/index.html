@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10121d">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Final Fantasy Tactics: The Second Grave · Chapter I</title>
+<link rel="icon" href="/assets/site-icon-v12.svg">
+<link rel="stylesheet" href="./style.css">
+<script src="entry.js"></script>
+</head>
+<body>
+<main id="title">
+  <nav><a href="/games/"><span aria-hidden="true">‹</span> Games</a><button id="lock" hidden>Forget game file</button></nav>
+  <div class="panorama"></div>
+  <div class="layout">
+    <header>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <p class="kicker">Final Fantasy Tactics</p>
+      <h1>The Second Grave</h1>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p class="chapter">Chapter I · A Widow’s Wage</p>
+    </header>
+    <section id="panel" aria-label="Game access and profiles">
+      <div id="locked">
+        <p class="kicker">Private game</p>
+        <h2>Open Chapter I</h2>
+        <p>Choose <strong>TheSecondGrave.tsg</strong> once on this device. For a new copy, <a href="https://github.com/login?return_to=%2FJuStIIFrEsH%2FGames%2Freleases%2Ftag%2Fprivate-web-games-v1" target="_blank" rel="noopener noreferrer">sign in to GitHub</a> with access to the private library first.</p>
+        <a href="https://github.com/JuStIIFrEsH/Games/releases/download/private-web-games-v1/TheSecondGrave.tsg" class="secondary" style="display:grid;place-items:center">↓ Download game · 16 MB</a>
+        <input id="installer" type="file" hidden>
+        <label class="check"><input id="remember" type="checkbox" checked> Remember the game on this device</label>
+        <button id="unlock" class="primary" disabled>Choose game file</button>
+        <p class="hint" style="margin-top:18px">Removing the game file keeps your local profiles and saves.</p>
+      </div>
+      <div id="picker" hidden>
+        <p class="kicker">On this device</p>
+        <h2 id="heading">Choose a profile</h2>
+        <div id="list" role="group" aria-labelledby="heading"></div>
+        <form id="create">
+          <label for="name">Profile name</label>
+          <div class="inline"><input id="name" required maxlength="24" autocomplete="off" placeholder="Enter a name"><button class="primary">Create</button></div>
+          <button type="button" id="cancel" class="link" hidden>Cancel</button>
+        </form>
+        <div id="actions" hidden>
+          <button id="continue" class="primary">Continue</button>
+          <button id="newgame" class="secondary">New Game</button>
+          <div class="tools"><button id="add">＋ New profile</button><button id="export">Export save</button></div>
+        </div>
+        <div class="line"></div>
+        <div class="tools"><button id="import">Import save</button><button id="legacy" hidden>Copy old player save</button></div>
+        <input id="backup" type="file" accept=".tsgsave,.wwsave,application/octet-stream" hidden>
+        <p class="hint">Saves stay in this browser. Export a profile to take it to another device.</p>
+      </div>
+      <div id="loading" hidden>
+        <p class="kicker">Final Fantasy Tactics</p>
+        <h2 id="loadingTitle">Opening the chapter</h2>
+        <progress id="progress" max="100" value="0"></progress>
+        <p id="detail" role="status"></p>
+        <button id="retry" class="secondary">Back to profiles</button>
+      </div>
+      <p id="notice" role="status" aria-live="polite">Checking your device…</p>
+    </section>
+  </div>
+  <footer><span>JuStIIFrEsH</span><a href="./credits.html">Player credits</a></footer>
+</main>
+<main id="stage" hidden>
+  <div id="screen"><div id="game"></div></div>
+  <div id="controls" hidden>
+    <div class="cluster left">
+      <div class="shoulders"><button data-input="10">L1</button><button data-input="12">L2</button></div>
+      <div class="cross">
+        <button data-input="4" aria-label="Up">▲</button><button data-input="6" aria-label="Left">◀</button><button data-input="7" aria-label="Right">▶</button><button data-input="5" aria-label="Down">▼</button>
+      </div>
+      <button data-input="2">Select</button>
+    </div>
+    <div class="cluster right">
+      <div class="shoulders"><button data-input="13">R2</button><button data-input="11">R1</button></div>
+      <div class="cross buttons">
+        <button data-input="9" aria-label="Triangle">△</button><button data-input="1" aria-label="Square">□</button><button data-input="8" aria-label="Confirm">○</button><button data-input="0" aria-label="Cancel">×</button>
+      </div>
+      <button data-input="3">Start</button>
+    </div>
+  </div>
+  <div id="bar">
+    <strong id="player"></strong><span id="where"></span>
+    <span class="keys">Z Confirm · X Cancel · Enter Start</span>
+    <button id="save" disabled>Save</button><button id="load" disabled>Load</button>
+    <button id="pad">Touch</button><button id="wide">Wide</button>
+    <button id="full">Full screen</button><button id="profiles">Profiles</button>
+  </div>
+  <div id="toast" role="status"></div>
+</main>
+</body>
+</html>

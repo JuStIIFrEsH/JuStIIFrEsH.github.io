@@ -24,8 +24,9 @@ header{position:absolute;top:clamp(80px,20vh,29%);width:58%;text-align:center;te
 .ornament:before,.ornament:after,.rule:before,.rule:after{content:"";height:1px;width:68px;background:linear-gradient(90deg,transparent,#d8b574)}
 .ornament:after,.rule:after{transform:rotate(180deg)}
 .kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.32em;font-size:.72rem;font-weight:600}
-header .kicker{font:normal clamp(.83rem,1.4vw,1.35rem) Georgia;letter-spacing:.36em}
-h1{font-size:clamp(2rem,6.8vw,8rem);letter-spacing:-.05em;margin:10px 0 20px}
+header .kicker{font:normal clamp(.72rem,1.4vw,1.35rem) Georgia;letter-spacing:.28em}
+header .chapter{font:normal clamp(1rem,1.7vw,1.8rem) Georgia,serif;letter-spacing:.035em;margin-top:14px;text-shadow:0 1px 4px #0d101c,0 0 12px #0d101c}
+h1{font-size:clamp(2rem,6.3vw,8rem);letter-spacing:-.05em;margin:10px 0 20px}
 .rule i{height:8px;width:8px;transform:rotate(45deg);border:1px solid var(--gold)}
 .rule:before,.rule:after{width:14vw}
 #panel{grid-column:2;width:min(88%,445px);background:linear-gradient(155deg,#232536f7,#101321fa 62%);border:1px solid #dfc48878;outline:1px solid #d7bc8529;outline-offset:-7px;border-radius:8px;padding:clamp(25px,3.3vw,48px);box-shadow:0 26px 60px #07080e61}

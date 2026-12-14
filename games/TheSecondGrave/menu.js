@@ -110,7 +110,7 @@ $('backup').onchange=async()=>{
   try{
     const {name,slots}=await readBackup(key,file);
     await copy(name,slots);
-  }catch{show('Could not import. Choose a .wwsave file exported by this edition and check available storage.');}
+  }catch{show('Could not import. Choose a save exported by The Second Grave and check available storage.');}
 };
 $('legacy').onclick=()=>copy('Local player',old).catch(()=>show('Could not copy the save. Check browser storage.'));
 $('export').onclick=async()=>{
@@ -120,7 +120,7 @@ $('export').onclick=async()=>{
     const file=await makeBackup(key,profile,await readSlots(profile.id));
     const a=document.createElement('a');
     a.href=URL.createObjectURL(file);
-    a.download='WidowsWage-'+profile.name.replace(/[^A-Za-z0-9_-]/g,'_')+'-'+new Date().toISOString().slice(0,10)+'.wwsave';
+    a.download='TheSecondGrave-'+profile.name.replace(/[^A-Za-z0-9_-]/g,'_')+'-'+new Date().toISOString().slice(0,10)+'.tsgsave';
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
     show('Backup ready. Use Import save on the other device.');

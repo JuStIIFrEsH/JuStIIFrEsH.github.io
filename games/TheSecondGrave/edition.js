@@ -2,10 +2,10 @@ const encoder=new TextEncoder(), reader=new TextDecoder();
 export const edition=await fetch('./edition.json',{cache:'no-cache'}).then(r=>r.json());
 const dec=(key,data,tag)=>crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:encoder.encode(tag)},key,data.subarray(12));
 export async function openGame(blob){
-  if(!blob||blob.size!==edition.bytes)throw Error('Select the private WidowsWage.wwgame file.');
+  if(!blob||blob.size!==edition.bytes)throw Error('Select the private TheSecondGrave.tsg file.');
   const bytes=new Uint8Array(await blob.arrayBuffer());
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(hash!==edition.hash)throw Error('This file does not match this chapter. Please select the original .wwgame file.');
+  if(hash!==edition.hash)throw Error('Choose the original TheSecondGrave.tsg file from the private download.');
   const digest=await crypto.subtle.digest('SHA-256',bytes.subarray(6,38));
   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['encrypt','decrypt']);
   return {key,bytes};

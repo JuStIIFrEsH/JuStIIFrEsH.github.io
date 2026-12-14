@@ -1,4 +1,6 @@
 /chapter/
+*.tsg
+*.tsgsave
 *.wwgame
 *.wwsave
 *.key

@@ -142,7 +142,7 @@ export async function start(chapter,profile,slots,resume){
   };
   const hide=['restart','saveState','loadState','quickSave','quickLoad','saveSavFiles','loadSavFiles','cheat','cacheManager','exitEmulation','fullscreen','screenRecord','diskButton'];
   Object.assign(window,{
-    EJS_player:'#game',EJS_core:'pcsx_rearmed',EJS_gameName:'WidowsWage-'+profile.id,
+    EJS_player:'#game',EJS_core:'pcsx_rearmed',EJS_gameName:'TheSecondGrave-'+profile.id,
     EJS_gameUrl:'chapter-'+profile.id+'.bin',EJS_pathtodata:'./data/',
     EJS_loadStateURL:chosen?.data||chapter.initial,EJS_startOnLoaded:false,
     EJS_Buttons:Object.fromEntries(hide.map(k=>[k,false])),
