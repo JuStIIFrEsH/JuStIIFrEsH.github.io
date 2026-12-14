@@ -1,9 +1,14 @@
-import {openLibrary,profiles,readSlots,latest,scenes,create,legacy,remember,deviceKey} from './library.js';
+import {openLibrary,profiles,readSlots,latest,scenes,create,legacy,remember,deviceKey,write} from './library.js?v=sync1';
+import {account,progress} from './sync.js?v=1';
 import {openGame,readBackup,makeBackup,getChapter} from './edition.js?v=dialogue1';
-import {start} from './play.js?v=dialogue1';
+import {start} from './play.js?v=sync1';
 const $=id=>document.getElementById(id);
 const show=message=>{$('notice').textContent=message;};
-let game,key,selected,old,starting=false;
+const user=account();
+let game,key,selected,old,sync,starting=false,refreshing=false;
+function status(text){
+  $('cloud').textContent=$('sync').textContent=text;
+}
 function view(id){
   for(const panel of ['locked','picker','loading'])$(panel).hidden=id!==panel;
   $('lock').hidden=id!=='picker'||!key;
@@ -18,7 +23,7 @@ function edit(enabled,cancel=true){
   if(enabled&&cancel)$('name').focus();
 }
 async function list(wanted){
-  const all=await profiles();
+  const all=await profiles(user?.id);
   $('list').replaceChildren();
   selected=all.find(p=>p.id===wanted)||all[0];
   for(const profile of all){
@@ -32,6 +37,7 @@ async function list(wanted){
     const info=document.createElement('small');
     name.textContent=profile.name;
     info.textContent=profile.page?scenes.get(profile.page)+' · '+new Date(profile.time).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'No saves yet';
+    info.textContent+=' · '+(profile.owner?(profile.pending?'Sync pending':'Cloud'):'Local');
     text.append(name,info);btn.append(icon,text);
     btn.onclick=()=>{select(profile);show('');};
     $('list').append(btn);
@@ -42,11 +48,20 @@ function select(profile){
   selected=profile;
   for(const btn of $('list').children)btn.setAttribute('aria-pressed',String(profile.id===btn.dataset.profile));
   edit(false);
+  $('link').hidden=!user||!!profile.owner;
   $('continue').hidden=!profile.page;
   $('export').hidden=!profile.page;
   $('newgame').className=profile.page?'secondary':'primary';
 }
 async function enter(){
+  sync=progress(key,user,status);
+  if(user){
+    $('account').textContent=user.email+' · Account ↗';
+    $('account').href='../downloads/';
+    $('help').textContent='New profiles sync automatically. For an existing local profile, select it and enable cloud saves once.';
+    show('Checking cloud saves…');
+    await sync.reconcile();
+  }
   old=await legacy();
   $('legacy').hidden=!old;
   await list();
@@ -59,12 +74,24 @@ async function install(file,persist){
   await enter();
 }
 async function launch(resume){
-  if(starting||!selected)return;
+  if(starting||refreshing||!selected)return;
   if(!resume&&selected.page&&!confirm('Start over for '+selected.name+'? This replaces its automatic checkpoint. Your manual save stays available.'))return;
   starting=true;
   view('loading');
   $('detail').textContent='Preparing the chapter…';
   try{
+    if(!await sync.reserve(selected.id)){
+      starting=false;view('picker');show('This profile is playing in another tab. Close that game first.');return;
+    }
+    if(selected.owner){
+      $('detail').textContent='Checking for newer saves…';
+      const warning=await sync.reconcile();
+      const fresh=(await profiles(user.id)).find(p=>p.id===selected.id);
+      if(!fresh||warning.includes('Both devices')||(!resume&&fresh.page&&!selected.page)){
+        sync.unlock();starting=false;await list(selected.id);view('picker');show(warning||'Your saves changed. Choose a profile.');return;
+      }
+      selected=fresh;
+    }
     const slots=await readSlots(selected.id);
     if(resume&&!latest(slots))throw Error('No save found. Return to profiles and start a new game.');
     const chapter=await getChapter(game,(n,count)=>{
@@ -73,17 +100,41 @@ async function launch(resume){
     });
     $('progress').value=100;
     $('detail').textContent='Starting the game…';
-    await start(chapter,selected,slots,resume);
+    if(!selected.owner&&!(await profiles(user?.id)).some(p=>p.id===selected.id&&!p.owner))throw Error('Profile changed. Return to profiles to refresh.');
+    await start(chapter,selected,slots,resume,sync);
   }catch(error){
-    $('title').hidden=false;$('stage').hidden=true;
+    sync.unlock();$('title').hidden=false;$('stage').hidden=true;
     show(error.message||'Could not start. Check your connection and reload.');
   }
 }
 async function copy(name,slots){
-  const p=await create(name,slots);
+  const p=await create(name,slots,user?.id);
+  await sync.send(p);
   await list(p.id);
   show('Copied into '+p.name+'. Your other profiles are unchanged.');
 }
+$('link').onclick=async()=>{
+  const p=selected;
+  if(!user||!p||p.owner||refreshing||starting)return;
+  if(!confirm('Link '+p.name+' to '+user.email+'? It will sync on your devices and be hidden when signed out.'))return;
+  refreshing=true;
+  $('link').disabled=true;
+  try{
+    if(!await sync.reserve(p.id)){show('Close the other tab playing this profile first.');return;}
+    await write(p,await readSlots(p.id),{owner:user.id});
+    await sync.send(p);
+    await list(p.id);
+  }catch{show('Could not link this profile. Reload and try again.');}
+  finally{sync.unlock();refreshing=false;$('link').disabled=false;}
+};
+async function refresh(){
+  if(!user||!sync||starting||refreshing||$('picker').hidden||!$('create').hidden)return;
+  refreshing=true;
+  try{await sync.reconcile();if($('create').hidden)await list(selected?.id);}
+  finally{refreshing=false;}
+}
+window.addEventListener('online',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 $('installer').onchange=async()=>{
   const file=$('installer').files[0];if(!file)return;
   $('installer').value='';
@@ -97,7 +148,7 @@ $('lock').onclick=async()=>{await remember(null);location.reload();};
 $('create').onsubmit=async e=>{
   e.preventDefault();
   const submit=$('create').querySelector('button');submit.disabled=true;
-  try{const p=await create($('name').value);await list(p.id);show('');$('newgame').focus();}
+  try{const p=await create($('name').value,{},user?.id);await list(p.id);show('');$('newgame').focus();}
   catch(error){show(error.message);}
   finally{submit.disabled=false;}
 };

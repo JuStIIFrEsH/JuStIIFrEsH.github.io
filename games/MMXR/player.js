@@ -1,9 +1,43 @@
-'use strict';
+import {saved,onSwitch} from '../downloads/cloud.mjs?v=1';
+import {prepare} from './saves.mjs?v=1';
 const el=id=>document.getElementById(id);
 const canvas=el('canvas'), statusLine=el('status');
 const inform=message=>statusLine.textContent=message;
 const packDigest='02b709c02a5aa43ff6224e2d0b34feb538de23be4d772df1b33a074134d3fdb4';
 let activeFile, pending=false, running=false;
+const user=saved()?.user;
+onSwitch(user?.id);
+let sync,engine,timer,releaseLock,exiting=false;
+if(user){
+  el('member').textContent=user.email+' · Cloud saves on ↗';
+  el('member').href='../downloads/';
+  el('sync').hidden=false;
+}
+async function reserve(){
+  if(!navigator.locks)return;
+  await new Promise((resolve,reject)=>{
+    navigator.locks.request('jf.games.mmxr.'+user.id,{ifAvailable:true},lock=>{
+      if(!lock)return reject(Error('Close the other Regenesis tab first.'));
+      resolve();
+      return new Promise(done=>{releaseLock=done;});
+    }).catch(reject);
+  });
+}
+async function flush(){
+  await engine?.rtenv?.flushSaves?.();
+  await sync?.scan();
+}
+async function exit(){
+  if(exiting)return;
+  exiting=true;
+  clearInterval(timer);
+  try{
+    if(sync){
+      await flush();
+      await sync.scan();
+    }
+  }finally{location.reload();}
+}
 function library(file){
   return new Promise((resolve,reject)=>{
     const req=indexedDB.open('mmxr-private-player',1);
@@ -43,23 +77,36 @@ async function play(file,save){
       try{await library(file);ready(file);}
       catch{el('remember').checked=false;}
     }
+    if(user){
+      if(!Engine.profileStorage)throw Error('Reload to update the player.');
+      await reserve();
+      inform('Checking cloud saves…');
+      sync=await prepare(user,text=>{el('sync').textContent=text;});
+    }
     inform('Loading game engine…');
-    const engine=new Engine({
+    engine=new Engine({
       executable:'index',canvas,canvasResizePolicy:2,
       ensureCrossOriginIsolationHeaders:false,fileSizes:{'index.wasm':39509339},
       onProgress:(done,total)=>{if(total&&done<total)inform('Loading game engine · '+Math.floor(done*100/total)+'%');},
-      onExit:()=>location.reload()
+      onExit:exit
     });
+    if(sync)engine.profileDatabase=sync.name;
     await engine.init('index');
     await engine.preloadFile(buffer,'/Regenesis.pck');
     inform('Starting Regenesis…');
     el('game').hidden=false;
     await engine.start({args:['--main-pack','/Regenesis.pck']});
     running=true;
+    if(sync){
+      timer=setInterval(()=>sync.scan(),4000);
+      window.addEventListener('online',()=>sync.scan());
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else sync.scan();});
+    }
     document.body.classList.add('running');
     el('launcher').hidden=true;
     canvas.focus();
   }catch(e){
+    sync?.close();sync=null;releaseLock?.();
     el('game').hidden=true;
     inform('Could not start. '+(e.message||String(e)));
     el('choose').disabled=el('play').disabled=false;
@@ -115,7 +162,7 @@ function pad(show){
 }
 pad(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches);
 el('toggle').onclick=()=>{pad(el('pad').hidden);canvas.focus();};
-el('exit').onclick=()=>{if(confirm('Return to the launcher? Unsaved progress will be lost.'))location.reload();else canvas.focus();};
+el('exit').onclick=()=>{if(confirm('Return to the launcher? Only in-game saves carry over.'))exit();else canvas.focus();};
 el('full').hidden=!document.fullscreenEnabled;
 el('full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await el('game').requestFullscreen();}

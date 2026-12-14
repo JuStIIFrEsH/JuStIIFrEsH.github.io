@@ -9,7 +9,7 @@
   <title>Member library · JuStIIFrEsH</title>
   <link rel="icon" href="/assets/site-icon-v12.svg">
   <link rel="stylesheet" href="access.css">
-  <script type="module" src="access.mjs"></script>
+  <script type="module" src="access.mjs?v=sync1"></script>
 </head>
 <body>
 <main>
@@ -21,10 +21,12 @@
       <p id="instructions">Sign in with the email address you used to accept your invitation.</p>
       <label id="emailLabel">Email<input type="email" id="email" autocomplete="username" required></label>
       <label><span id="passwordLabel">Password</span><input type="password" id="password" autocomplete="current-password" required></label>
+      <p>Stay signed in on this browser to sync saves automatically. Sign out on shared devices.</p>
       <button id="submit" type="submit">Sign in</button>
     </form>
     <div id="library" hidden>
-      <p>Save the file on this device, then open the player and select <strong>Choose game file</strong>.</p>
+      <p>Signed in as <strong id="identity"></strong></p>
+      <p>Cloud saves are on. Sign in on another device to continue. Install each game once per browser with <strong>Choose game file</strong>.</p>
       <article><h2>Final Fantasy Tactics: The Second Grave</h2>
         <button type="button" data-id="0">Download · 16 MB</button>
         <a href="../TheSecondGrave/">Open player ↗</a></article>
@@ -34,8 +36,8 @@
       <p role="status" id="transfer"></p>
       <a id="save" hidden>Save file</a>
       <details id="backups">
-        <summary>The Second Grave · Save backups</summary>
-        <p>Use <strong>Export save</strong> in the game's profile picker. Upload that file here. On another device, download the backup and select <strong>Import save</strong> in the game.</p>
+        <summary>The Second Grave · Manual backups</summary>
+        <p>These optional backups are separate from automatic saves. Use <strong>Export save</strong> in the game's profile picker. Upload that file here. On another device, download the backup and select <strong>Import save</strong> in the game.</p>
         <label>Backup slot<select id="slots"></select></label>
         <input type="file" accept=".tsgsave,.wwsave,application/octet-stream" id="picker" hidden>
         <button type="button" id="upload" disabled>Upload save</button>

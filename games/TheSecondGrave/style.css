@@ -44,6 +44,9 @@ button.primary:hover:not(:disabled){background:#ffe3ac;color:#191323}
 .inline button{width:auto;padding:0 18px}
 .tools,.link{margin-top:9px;font-size:.9rem}
 .line{border-top:1px solid var(--stroke);margin-top:12px}
+#panel .member{display:block;overflow-wrap:anywhere;font-size:.9rem}
+#cloud:not(:empty){margin:5px 0 14px}
+#link{margin:0 0 10px;font:inherit}
 #panel .hint{font-size:.82rem!important;line-height:1.55}
 #panel #notice{color:#ffd39c;margin-top:15px}
 #notice:empty{display:none}
@@ -77,7 +80,7 @@ progress{width:100%;accent-color:var(--gold);height:8px;margin:12px 0}
 #bar,#controls{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.5vw,24px);background:#121522;padding-inline:8px}
 #bar{font-size:14px;flex-wrap:wrap;padding-block:4px;row-gap:0}
 #bar button{padding:0 5px}
-#bar strong{overflow:hidden;text-overflow:ellipsis;max-width:13ch;white-space:nowrap}
+#bar #sync{display:block;font-size:12px;color:#eaca8e}#bar strong{overflow:hidden;text-overflow:ellipsis;max-width:13ch;white-space:nowrap}
 #bar span{color:var(--muted)}#bar button[aria-pressed=true]{text-decoration:underline}
 #toast{position:absolute;left:50%;top:10%;z-index:100;transform:translateX(-50%);padding:10px 16px;border:1px solid var(--stroke);border-radius:6px;background:#17182a;pointer-events:none;text-align:center}
 #toast:empty{display:none}

@@ -1,5 +1,5 @@
-const id='mmxr-runtime-20261214-3';
-const assets=['index.html','index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js','manifest.webmanifest','player.js','player.css'];
+const id='mmxr-runtime-20261214-4';
+const assets=['index.html','index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js','manifest.webmanifest','player.js','player.css','saves.mjs','../downloads/cloud.mjs'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(id).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())
 ));
@@ -9,8 +9,9 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
-  if(e.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return;
-  const path=url.pathname.slice(new URL(self.registration.scope).pathname.length)||'index.html';
+  if(e.request.method!=='GET'||url.origin!==self.location.origin)return;
+  const path=assets.find(a=>new URL(a,self.registration.scope).pathname===url.pathname)||
+    (url.pathname===new URL(self.registration.scope).pathname?'index.html':null);
   if(!assets.includes(path))return;
   e.respondWith((async()=>{
     const cache=await caches.open(id);

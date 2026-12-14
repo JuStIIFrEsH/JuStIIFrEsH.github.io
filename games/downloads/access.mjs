@@ -1,7 +1,7 @@
 import {games,verifiedFile} from './files.mjs';
 const $ = id=>document.getElementById(id);
-const origin='https://vvugwxzzguyrtkyzrreu.supabase.co';
-const publicKey='sb_publishable_Ei3MOkuKmjNLpmCFb-Fozw_s_Vi4rmH';
+import {request,member,saved,remember,forget,valid} from './cloud.mjs?v=1';
+const next=new URLSearchParams(location.search).get('next');
 const status = text=>{ $('status').textContent=text; };
 const transfer = text=>{ $('transfer').textContent=text; };
 const buttons = [...document.querySelectorAll('button[data-id]')];
@@ -15,20 +15,14 @@ function clearFile(){
   $('save').removeAttribute('href');
   $('save').hidden=true;
 }
-async function request(path,{token,method='GET',body,file,replace,signal}={}){
-  const headers={apikey:publicKey};
-  if(token)headers.Authorization='Bearer '+token;
-  if(body)headers['Content-Type']='application/json';
-  if(file)headers['Content-Type']='application/octet-stream';
-  if(replace)headers['x-upsert']='true';
-  const r=await fetch(origin+path,{method,headers,body:file||JSON.stringify(body),cache:'no-store',
-    credentials:'omit',redirect:'error',signal});
-  if(!r.ok)throw Object.assign(Error('Request failed'),{status:r.status});
-  return r;
-}
-async function member(token){
-  const r=await request('/rest/v1/game_members?select=user_id&limit=1',{token});
-  return (await r.json()).length===1;
+function showLibrary(redirect=false){
+  $('password').value=$('email').value='';
+  $('login').hidden=true;
+  $('library').hidden=false;
+  $('identity').textContent=session.user.email;
+  status('');
+  if(redirect&&next==='tsg')location.replace('../TheSecondGrave/');
+  if(redirect&&next==='mmxr')location.replace('../MMXR/');
 }
 function loginForm(message=''){
   resetBackups();
@@ -48,6 +42,7 @@ function loginForm(message=''){
 function signOut(message=''){
   controller?.abort();
   const token=session?.access_token;
+  forget(session?.user.id);
   session=null;
   clearFile();
   $('email').value='';
@@ -56,6 +51,8 @@ function signOut(message=''){
 }
 $('logout').onclick=()=>signOut();
 window.addEventListener('pagehide',()=>{controller?.abort();session=null;clearFile();loginForm();});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+window.addEventListener('storage',()=>{if(!invitation&&saved()?.user.id!==session?.user.id)location.reload();});
 $('login').onsubmit=async e=>{
   e.preventDefault();
   const password=$('password').value;
@@ -77,11 +74,8 @@ $('login').onsubmit=async e=>{
       await request('/auth/v1/user',{token,method:'PUT',body:{password}});
       invitation=null;
     }
-    $('password').value='';
-    $('login').hidden=true;
-    $('library').hidden=false;
-    $('email').value='';
-    status('');
+    remember(session);
+    showLibrary(true);
   }catch(error){
     if(error.status===429)status('Too many attempts. Wait a few minutes and try again.');
     else if(invitation&&session)status('Could not set that password. Try a different password.');
@@ -95,12 +89,13 @@ $('login').onsubmit=async e=>{
 for(const button of buttons)button.onclick=async()=>{
   if(!session||controller)return;
   const game=games[Number(button.dataset.id)];
-  const token=session.access_token;
+  const uid=session.user.id;
   const {signal}=controller=new AbortController();
   clearFile();
   buttons.forEach(b=>b.disabled=true);
   transfer('Preparing '+game.name+'…');
   try{
+    const token=(await valid(uid)).access_token;
     const file=await verifiedFile(game,async path=>{
       const r=await request('/storage/v1/object/authenticated/game-downloads/'+path,{token,signal});
       return r.arrayBuffer();
@@ -155,7 +150,7 @@ async function backup(action,file){
   const uid=session.user.id;
   const path=uid+'/'+slot+'.tsgsave';
   const {signal}=job=new AbortController();
-  const ask=(part,opts={})=>request(saves+part,{...opts,signal,token:session.access_token});
+  const ask=async(part,opts={})=>request(saves+part,{...opts,signal,token:(await valid(uid)).access_token});
   const note=t=>{$('result').textContent=t;};
   enable();
   clearBackup();
@@ -203,4 +198,17 @@ $('picker').onchange=()=>{
 };
 $('restore').onclick=()=>backup('restore');
 $('remove').onclick=()=>backup('remove');
-loginForm();
+async function init(){
+  const prior=saved();
+  if(!prior||invitation)return loginForm();
+  try{
+    session=await valid(prior.user.id);
+    if(!await member(session.access_token))return signOut('This account no longer has access.');
+    showLibrary();
+  }catch(e){
+    session=null;
+    if(e.status===401)forget(prior.user.id);
+    loginForm('Could not restore your session. Sign in again or check your connection.');
+  }
+}
+await init();

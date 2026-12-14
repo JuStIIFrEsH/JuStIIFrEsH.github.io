@@ -1,4 +1,4 @@
-import {scenes,battles,inspect,latest,write} from './library.js';
+import {scenes,battles,inspect,latest,write} from './library.js?v=sync1';
 const $=id=>document.getElementById(id);
 let timer;
 function toast(message){
@@ -40,7 +40,10 @@ function display(){
   $('game').style.transform=wide?'scaleX('+Math.max(1,Math.min(4/3,ratio*.75))+')':'';
   window.EJS_emulator?.handleResize?.();
 }
-export async function start(chapter,profile,slots,resume){
+export async function start(chapter,profile,slots,resume,sync){
+  const linked=!!profile.owner;
+  $('sync').hidden=!linked;
+  let lastSave=Date.now(),leaving=false;
   const chosen=resume?latest(slots):null;
   let current=chosen?.page||0,seen=current,samples=0;
   let checkpoint=chosen&&slots.battle?.page===current?slots.battle:null;
@@ -59,11 +62,14 @@ export async function start(chapter,profile,slots,resume){
   }
   function saveRow(page,data){return {page,data,time:Date.now()};}
   async function persist(changes){
+    if(linked)$('sync').textContent='Saving…';
     await write(profile,changes);
     Object.assign(slots,changes);
+    lastSave=Date.now();
+    sync.send(profile);
   }
   async function watch(){
-    if(busy||!ready||document.hidden||emulator().paused||Date.now()<loadAfter)return;
+    if(leaving||busy||!ready||document.hidden||emulator().paused||Date.now()<loadAfter)return;
     busy=true;
     try{
       const data=emulator().gameManager.getState();
@@ -85,6 +91,8 @@ export async function start(chapter,profile,slots,resume){
         if(battles.has(p)){changes.battle=checkpoint=auto;}
         await persist(changes);
         if(changes.battle)toast('Battle checkpoint saved');
+      }else if(linked&&p&&p===current&&Date.now()-lastSave>=60000){
+        await persist({auto:saveRow(p,data)});
       }
     }catch{toast('Could not autosave. Check browser storage.');}
     finally{busy=false;}
@@ -134,12 +142,23 @@ export async function start(chapter,profile,slots,resume){
     focus();
   };
   $('profiles').onclick=async()=>{
+    if(leaving)return;
+    leaving=true;
     if(ready){
-      try{await snapshot('auto');}
-      catch{if(!confirm('Could not save the current position. Leave anyway?'))return;}
+      try{await snapshot('auto');await sync.send(profile);}
+      catch{if(!confirm('Could not save the current position. Leave anyway?')){leaving=false;return;}}
     }
     location.reload();
   };
+  if(linked){
+    window.addEventListener('online',()=>sync.send(profile));
+    setInterval(()=>{if(!document.hidden)sync.send(profile);},30000);
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden){sync.send(profile);return;}
+      if(!leaving&&ready&&!busy&&Date.now()>loadAfter&&current&&Date.now()-lastSave>5000)
+        snapshot('auto').catch(()=>toast('Could not save the current position.'));
+    });
+  }
   const hide=['restart','saveState','loadState','quickSave','quickLoad','saveSavFiles','loadSavFiles','cheat','cacheManager','exitEmulation','fullscreen','screenRecord','diskButton'];
   Object.assign(window,{
     EJS_player:'#game',EJS_core:'pcsx_rearmed',EJS_gameName:'TheSecondGrave-'+profile.id,

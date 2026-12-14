@@ -33,24 +33,43 @@ function tx(names,mode,work){
 }
 export const remember=key=>tx(['devices'],'readwrite',s=>[key?s.put(key,'access'):s.delete('access')]);
 export const deviceKey=async()=> (await tx(['devices'],'readonly',s=>[s.get('access')]))[0];
-export const profiles=async()=> (await tx(['profiles'],'readonly',s=>[s.getAll()]))[0].sort((a,b)=>b.time-a.time);
+export const profiles=async owner=> (await tx(['profiles'],'readonly',s=>[s.getAll()]))[0].filter(p=>!p.owner||p.owner===owner).sort((a,b)=>b.time-a.time);
 export async function readSlots(id){
   const rows=await tx(['slots'],'readonly',s=>slots.map(k=>s.get([id,k])));
   return Object.fromEntries(slots.map((k,i)=>[k,rows[i]]));
 }
-export async function write(profile,changes){
-  const copy={...profile};
+// Serialize local commits with acknowledgements, but never wait on the network to save.
+let writes=Promise.resolve();
+export function write(profile,changes,meta={}){
+  const task=writes.then(()=>commit(profile,changes,meta));
+  writes=task.catch(()=>{});
+  return task;
+}
+async function commit(profile,changes,meta){
+  const copy={...profile,...meta,stamp:crypto.randomUUID()};
+  if(meta.ack){if(copy.pending===meta.ack)copy.pending=null;delete copy.ack;}
   const row=latest(changes);
   if(row){copy.page=row.page;copy.time=row.time;}
+  if(copy.owner&&row&&!meta.revision)copy.pending=copy.stamp;
   await tx(['profiles','slots'],'readwrite',(p,s)=>{
-    const tasks=[p.put(copy,copy.id)];
-    for(const k of slots)if(changes[k])tasks.push(s.put(changes[k],[copy.id,k]));
-    return tasks;
+    const get=p.get(copy.id);
+    get.onsuccess=()=>{
+      // A second tab must not replace a newer profile or change its owner.
+      if(get.result?.stamp!==profile.stamp||get.result?.owner!==profile.owner){
+        p.transaction.abort();return;
+      }
+      p.put(copy,copy.id);
+      for(const k of slots){
+        if(changes[k])s.put(changes[k],[copy.id,k]);
+        else if(meta.revision&&row)s.delete([copy.id,k]);
+      }
+    };
+    return [get];
   });
   Object.assign(profile,copy);
 }
-export async function create(name,saves={}){
-  const existing=await profiles();
+export async function create(name,saves={},owner){
+  const existing=await profiles(owner);
   const taken=n=>existing.some(p=>p.name.toLowerCase()===n.toLowerCase());
   const clean=name.trim().replace(/\s+/g,' ').slice(0,24);
   if(!clean)throw Error('Enter a profile name.');
@@ -59,7 +78,7 @@ export async function create(name,saves={}){
   for(let i=2;taken(label);i++)label=clean.slice(0,20)+' '+i;
   const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
   const profile={id,name:label,page:null,time:Date.now()};
-  await write(profile,saves);
+  await write(profile,saves,{owner});
   return profile;
 }
 // Read-only transfer from the earlier signed local launcher on the same origin.
