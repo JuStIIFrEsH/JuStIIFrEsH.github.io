@@ -2,7 +2,8 @@ import {openLibrary,profiles,readSlots,latest,scenes,create,legacy,remember,devi
 import {loadGame,loadError,forgetGame} from '../downloads/install.mjs?v=1';
 import {account,progress} from './sync.js?v=2';
 import {openGame,readBackup,makeBackup,getChapter} from './edition.js?v=dialogue2';
-import {start} from './play.js?v=sync1';
+import {start} from './play.js?v=pad1';
+import {activePad} from './controller.js?v=1';
 const $=id=>document.getElementById(id);
 const show=message=>{$('notice').textContent=message;};
 const user=account();
@@ -182,8 +183,8 @@ $('newgame').onclick=()=>launch(false);
 $('continue').onclick=()=>launch(true);
 $('retry').onclick=()=>location.reload();
 function navigate(){
-  if(starting)return;
-  const pad=Array.from(navigator.getGamepads?.()||[]).find(Boolean);
+  if(!$('stage').hidden)return;
+  const pad=activePad();
   if(pad&&!$('picker').hidden&&$('create').hidden){
     const previous=navigate.held;
     const dir=(pad.buttons[13]?.pressed||pad.axes[1]>.55)?1:(pad.buttons[12]?.pressed||pad.axes[1]<-.55)?-1:0;
@@ -198,7 +199,7 @@ function navigate(){
       else $(target===$('newgame')||!selected.page?'newgame':'continue').click();
     }
     navigate.held=press||dir;
-  }
+  }else if(!pad)navigate.held=false;
   requestAnimationFrame(navigate);
 }
 export async function init(){

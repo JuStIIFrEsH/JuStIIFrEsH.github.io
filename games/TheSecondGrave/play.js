@@ -1,4 +1,5 @@
 import {scenes,battles,inspect,latest,write} from './library.js?v=sync1';
+import {connectController} from './controller.js?v=1';
 const $=id=>document.getElementById(id);
 let timer;
 function toast(message){
@@ -175,6 +176,7 @@ export async function start(chapter,profile,slots,resume,sync){
         chapter.mount(this.gameManager.FS,this.fileName);
       };
       inputControls(e);
+      connectController(e,$('keys'));
       $('game').querySelector('.ejs_start_button').click();
     },
     EJS_onGameStart:()=>{
