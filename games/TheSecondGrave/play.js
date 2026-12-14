@@ -32,13 +32,23 @@ function inputControls(e){
   }
   window.addEventListener('blur',()=>{for(const id of active.keys())release(id);});
 }
+function fitPicture(){
+  // Safari can change the space between the controls without a window resize.
+  // Give the core a 4:3 surface even when the available area is much wider.
+  const {width,height}=$('screen').getBoundingClientRect();
+  if(!width||!height)return;
+  const pictureWidth=Math.min(width,height*4/3);
+  const wide=$('wide').getAttribute('aria-pressed')==='true';
+  const style=$('game').style;
+  style.setProperty('--picture-width',pictureWidth+'px');
+  style.setProperty('--picture-height',pictureWidth*.75+'px');
+  style.setProperty('--picture-scale',String(wide?Math.min(4/3,width/pictureWidth):1));
+}
 function display(){
   const touch=$('stage').classList.contains('touch');
   $('controls').hidden=!touch;
   $('pad').setAttribute('aria-pressed',String(touch));
-  const wide=$('wide').getAttribute('aria-pressed')==='true';
-  const ratio=$('screen').clientWidth/Math.max(1,$('screen').clientHeight);
-  $('game').style.transform=wide?'scaleX('+Math.max(1,Math.min(4/3,ratio*.75))+')':'';
+  fitPicture();
   window.EJS_emulator?.handleResize?.();
 }
 export async function start(chapter,profile,slots,resume,sync){
@@ -116,6 +126,7 @@ export async function start(chapter,profile,slots,resume,sync){
     catch{toast('Full screen is unavailable on this device.');}
     focus();
   };
+  if(window.ResizeObserver)new ResizeObserver(fitPicture).observe($('screen'));
   window.addEventListener('resize',display);
   document.addEventListener('fullscreenchange',display);
   display();

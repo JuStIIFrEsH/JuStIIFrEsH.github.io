@@ -75,7 +75,11 @@ progress{width:100%;accent-color:var(--gold);height:8px;margin:12px 0}
 #stage{position:fixed;inset:0;display:flex;flex-direction:column;background:#070910;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #screen{position:relative;min-height:0;overflow:hidden;flex:1}
 #game{height:100%;width:100%}
-#game canvas{image-rendering:pixelated}
+#game .ejs_canvas_parent{display:flex;align-items:center;justify-content:center}
+#game canvas.ejs_canvas{
+  flex:none;width:var(--picture-width,100%);height:var(--picture-height,100%);
+  image-rendering:pixelated;transform:scaleX(var(--picture-scale,1))
+}
 #game .ejs_virtualGamepad_parent,#game .ejs_start_button{display:none!important}
 #bar,#controls{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.5vw,24px);background:#121522;padding-inline:8px}
 #bar{font-size:14px;flex-wrap:wrap;padding-block:4px;row-gap:0}

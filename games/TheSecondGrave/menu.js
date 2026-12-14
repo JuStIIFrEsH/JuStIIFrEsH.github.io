@@ -2,7 +2,7 @@ import {openLibrary,profiles,readSlots,latest,scenes,create,legacy,remember,devi
 import {loadGame,loadError,forgetGame} from '../downloads/install.mjs?v=1';
 import {account,progress} from './sync.js?v=2';
 import {openGame,readBackup,makeBackup,getChapter} from './edition.js?v=dialogue2';
-import {start} from './play.js?v=pad1';
+import {start} from './play.js?v=fit1';
 import {activePad} from './controller.js?v=1';
 const $=id=>document.getElementById(id);
 const show=message=>{$('notice').textContent=message;};
