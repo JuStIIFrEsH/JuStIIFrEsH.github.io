@@ -53,7 +53,7 @@ function render(){
   list.replaceChildren();
   const empty=slots.find(id=>!book.get(id));
   $('import').disabled=!empty;
-  $('import').hidden=$('rule').hidden=false;
+  $('windows').hidden=$('import').hidden=$('rule').hidden=false;
   for(const id of [...slots,...book.extras()]){
     const p=book.get(id);
     const copy=!slots.includes(id);
@@ -210,7 +210,7 @@ $('leave').onclick=async()=>{
 async function start(){
   if(!user?.id){
     text('heading','Play SaltWorn');
-    text('intro','Use your JuStIIFrEsH game library account to play and keep your saves across devices.');
+    text('intro','Sign in to play in your browser or download SaltWorn for Windows. Your five chronicles travel with your JuStIIFrEsH account.');
     $('signin').hidden=false;
     notice('');return;
   }

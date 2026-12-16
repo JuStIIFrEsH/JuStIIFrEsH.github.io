@@ -22,6 +22,9 @@ h1 img{width:min(100%,570px);display:block;margin:auto}
 .bell{display:flex;align-items:center;gap:1rem;justify-content:center;font-size:clamp(.75rem,1.3vw,1.15rem)}
 .bell:before,.bell:after{content:'';width:15%;height:1px;background:var(--gold)}
 header p{max-width:22em;margin:1.35em auto;font-size:clamp(1rem,1.6vw,1.38rem);line-height:1.4;text-wrap:balance}
+#windows{margin:1.2rem auto 0}
+#windows a{display:inline-flex;gap:.65rem;align-items:center;justify-content:center;padding:.8rem 1.45rem;font-size:1.14rem}
+#windows small{margin:.75rem auto 0;color:#fff1d9;text-shadow:0 1px 3px #060411,0 0 9px #060411;text-wrap:balance}
 section,dialog{position:relative;color:#fff3dc;background:linear-gradient(145deg,#291e32fa,#101225fa);border:1px solid #dfb471;border-radius:12px;
  outline:1px solid #b48960;outline-offset:-6px;padding:clamp(1.15rem,2.4vw,2rem);box-shadow:0 24px 85px #080412bb}
 .heading img,dialog img{width:38px;border-radius:50%;border:1px solid var(--fine)}
@@ -59,6 +62,9 @@ aside{display:none}
   section{width:min(100%,470px)}
   header{max-width:370px;padding:0 5%}
   header p{display:none}
+  #windows{margin-top:.7rem}
+  #windows a{font-size:1rem;padding:.6rem 1rem}
+  #windows small{font-size:.74rem}
   footer{font-size:.7rem}
 }
 @media(orientation:portrait) and (pointer:coarse){
@@ -66,7 +72,9 @@ aside{display:none}
 }
 @media(max-height:500px) and (orientation:landscape){
   .spread{display:grid;grid-template-columns:1fr 55%;gap:1rem;align-items:start}
-  header{position:sticky;top:20vh}
+  header{position:sticky;top:1rem}
+  #windows a{font-size:1rem;padding:.55rem .8rem}
+  #windows small{font-size:.74rem}
   header p{display:none}
   #player{grid-template-rows:32px minmax(0,1fr)}
   #toolbar button{height:30px}

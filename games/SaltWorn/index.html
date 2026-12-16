@@ -11,8 +11,8 @@
 <link rel="canonical" href="https://justiifresh.com/games/SaltWorn/">
 <link rel="icon" href="index.icon.png">
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
-<link rel="stylesheet" href="player.css?v=1">
-<script type="module" src="player.mjs?v=3"></script>
+<link rel="stylesheet" href="player.css?v=2">
+<script type="module" src="player.mjs?v=4"></script>
 </head>
 <body>
 <main id="lobby">
@@ -22,10 +22,17 @@
       <h1><img src="title.png" alt="SaltWorn"></h1>
       <div class="bell">The Seventh Bell</div>
       <p>The king is dead. Tonight the city will hear the last words he heard.</p>
+      <div id="windows" hidden>
+        <a class="primary" href="windows/SaltWornSetup.msi" download="SaltWornSetup.msi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg>
+          Download for Windows
+        </a>
+        <small>Windows 10/11 x64 &nbsp; · &nbsp; 4.6 MB installer<br>Sign in with this account to download the game<br>and sync your chronicles. First download ~444 MB.</small>
+      </div>
     </header>
     <section aria-labelledby="heading">
       <div class="heading"><img src="index.icon.png" alt=""><h2 id="heading">Chronicles</h2></div>
-      <p class="sub" id="intro">Choose a save to play the prologue.</p>
+      <p class="sub" id="intro">Choose a chronicle to play in your browser.</p>
       <div id="profiles"></div>
       <p id="info" role="status">Checking your account…</p>
       <div id="links"><a id="signin" class="primary" href="../downloads/?next=SaltWorn" hidden>Sign in or register</a>
@@ -35,7 +42,7 @@
       <noscript>Enable JavaScript to sign in and play.</noscript>
     </section>
   </div>
-  <footer><span>Prologue &nbsp; · &nbsp; 0.5.6</span><a href="THIRD_PARTY_NOTICES.txt">Credits</a></footer>
+  <footer><span>Prologue &nbsp; · &nbsp; Web 0.5.6</span><a href="THIRD_PARTY_NOTICES.txt">Credits</a></footer>
 </main>
 <dialog id="edit">
   <h2 id="ask">Name your chronicle</h2>
