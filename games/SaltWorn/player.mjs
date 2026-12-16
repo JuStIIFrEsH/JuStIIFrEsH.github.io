@@ -53,7 +53,7 @@ function render(){
   list.replaceChildren();
   const empty=slots.find(id=>!book.get(id));
   $('import').disabled=!empty;
-  $('windows').hidden=$('import').hidden=$('rule').hidden=false;
+  $('import').hidden=$('rule').hidden=false;
   for(const id of [...slots,...book.extras()]){
     const p=book.get(id);
     const copy=!slots.includes(id);
@@ -170,7 +170,7 @@ async function play(id){
     // The portal owns persistence. Never mount a shared guest save directory.
     window.SaltWornProfile={read:()=>book.get(slot).auto,save:raw=>store(raw)};
     const game=new Engine({canvas:$('canvas'),executable:'index',canvasResizePolicy:0,
-      persistentPaths:[],ensureCrossOriginIsolationHeaders:false,onExit:()=>location.reload(),
+      persistentPaths:[],ensureCrossOriginIsolationHeaders:false,onExit:returnToSaves,
       fileSizes:{'index.wasm':32012415},onProgress:(n,total)=>{
         if(total&&n<total)update('Loading the game engine · '+Math.floor(n*100/total)+'%');
       }});
@@ -189,7 +189,12 @@ async function play(id){
     if([401,403].includes(e.status))$('dismiss').onclick=()=>location.assign('../downloads/?next=SaltWorn');
   }
 }
-$('dismiss').onclick=$('retry').onclick=()=>location.reload();
+// A reload tears down Godot. Keep the player's choice for that return only.
+function returnToSaves(){
+  if(!$('chronicles').hidden)history.replaceState({cloudFor:user.id},'');
+  location.reload();
+}
+$('dismiss').onclick=$('retry').onclick=returnToSaves;
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=async()=>{
   if(document.fullscreenElement)await document.exitFullscreen();
@@ -205,18 +210,9 @@ $('save').onclick=async()=>{
 $('leave').onclick=async()=>{
   $('leave').disabled=true;
   await book.flush();
-  location.reload();
+  returnToSaves();
 };
-async function start(){
-  if(!user?.id){
-    text('heading','Play SaltWorn');
-    text('intro','Sign in to play in your browser or download SaltWorn for Windows. Your five chronicles travel with your JuStIIFrEsH account.');
-    $('signin').hidden=false;
-    notice('');return;
-  }
-  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
-  onSwitch(user.id);
-  $('identity').textContent=user.email+' ↗';
+async function loadChronicles(){
   book=library(user,notice);
   try{
     const count=await book.refresh();
@@ -226,13 +222,49 @@ async function start(){
     notice('Offline · Showing device saves');
   }
   render();
-  window.addEventListener('online',()=>{if(active)book.flush();else if(!busy)location.reload()});
+  if(!$('chronicles').hidden)alignChronicles();
+  window.addEventListener('online',()=>{if(active)book.flush();else if(!busy)returnToSaves()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)book.flush()});
 }
-if(user?.id&&navigator.locks){
-  navigator.locks.request('jf.games.saltworn.'+user.id,{ifAvailable:true},async lock=>{
+async function openLibrary(){
+  notice('Checking your saves…');
+  if(!navigator.locks)return loadChronicles();
+  await navigator.locks.request('jf.games.saltworn.'+user.id,{ifAvailable:true},async lock=>{
     if(!lock){notice('Close the other SaltWorn tab, then reload.');$('retry').hidden=false;return}
-    await start();
+    await loadChronicles();
     await new Promise(done=>window.addEventListener('pagehide',done,{once:true}));
-  }).catch(recover);
-}else start().catch(recover);
+  });
+}
+let libraryOpened=false;
+function alignChronicles(){
+  const bounds=$('chronicles').getBoundingClientRect();
+  if(bounds.top<0||bounds.bottom>innerHeight)$('chronicles').scrollIntoView({block:'start'});
+}
+function showCloud(open){
+  $('spread').classList.toggle('choosing',!open);
+  $('cloud').setAttribute('aria-expanded',String(open));
+  $('chronicles').hidden=!open;
+  if(!open){$('cloud').focus();return}
+  $('heading').focus({preventScroll:true});
+  if(!libraryOpened){
+    libraryOpened=true;
+    openLibrary().catch(recover);
+  }else alignChronicles();
+}
+if(user?.id){
+  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
+  onSwitch(user.id);
+  $('identity').textContent=user.email+' ↗';
+  $('editions').hidden=$('quality').hidden=$('close').hidden=false;
+  $('heading').setAttribute('aria-describedby','quality');
+  $('cloud').onclick=()=>showCloud($('chronicles').hidden);
+  $('close').onclick=()=>showCloud(false);
+  if(history.state?.cloudFor===user.id){
+    history.replaceState(null,'');
+    showCloud(true);
+  }
+}else{
+  $('spread').classList.remove('choosing');
+  $('chronicles').hidden=$('intro').hidden=$('signin').hidden=false;
+  text('heading','Play SaltWorn');
+}

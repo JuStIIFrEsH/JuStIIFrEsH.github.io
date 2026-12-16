@@ -11,35 +11,47 @@
 <link rel="canonical" href="https://justiifresh.com/games/SaltWorn/">
 <link rel="icon" href="index.icon.png">
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
-<link rel="stylesheet" href="player.css?v=2">
-<script type="module" src="player.mjs?v=4"></script>
+<link rel="stylesheet" href="player.css?v=3">
+<script type="module" src="player.mjs?v=5"></script>
 </head>
 <body>
 <main id="lobby">
   <nav><a href="../">‹ &nbsp; Games</a><a id="identity" href="../downloads/">Game library ↗</a></nav>
-  <div class="spread">
+  <div class="spread choosing" id="spread">
     <header>
       <h1><img src="title.png" alt="SaltWorn"></h1>
       <div class="bell">The Seventh Bell</div>
       <p>The king is dead. Tonight the city will hear the last words he heard.</p>
-      <div id="windows" hidden>
-        <a class="primary" href="windows/SaltWornSetup.msi" download="SaltWornSetup.msi">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg>
-          Download for Windows
-        </a>
-        <small>Windows 10/11 x64 &nbsp; · &nbsp; 4.6 MB installer<br>Sign in with this account to download the game<br>and sync your chronicles. First download ~444 MB.</small>
+      <div id="editions" hidden>
+        <div class="actions">
+          <button class="primary" id="cloud" type="button" aria-expanded="false" aria-controls="chronicles">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19a5 5 0 0 1-.9-9.92A6.6 6.6 0 0 1 18.5 10a4.5 4.5 0 0 1 0 9Z"/><path fill="currentColor" stroke="none" d="M10 8.7v7.1l5.5-3.55Z"/></svg>
+            Play cloud version
+          </button>
+          <a class="primary" href="windows/SaltWornSetup.msi" download="SaltWornSetup.msi">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg>
+            Download for Windows
+          </a>
+        </div>
+        <small>Windows 10/11 x64 &nbsp; · &nbsp; 4.6 MB installer<br>First download ~444 MB. Sign in with the same account to sync your chronicles.</small>
       </div>
+      <noscript>Enable JavaScript to sign in and play.</noscript>
     </header>
-    <section aria-labelledby="heading">
-      <div class="heading"><img src="index.icon.png" alt=""><h2 id="heading">Chronicles</h2></div>
-      <p class="sub" id="intro">Choose a chronicle to play in your browser.</p>
+    <section id="chronicles" aria-labelledby="heading" hidden>
+      <div class="heading">
+        <img src="index.icon.png" alt=""><h2 id="heading" tabindex="-1">Chronicles</h2>
+        <button id="close" aria-label="Close chronicles" type="button" hidden>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>
+        </button>
+      </div>
+      <p class="sub" id="intro" hidden>Sign in to play in your browser or download SaltWorn for Windows. Your five chronicles travel with your JuStIIFrEsH account.</p>
+      <p class="sub" id="quality" hidden>The cloud version has lower visual quality than the Windows version.</p>
       <div id="profiles"></div>
-      <p id="info" role="status">Checking your account…</p>
+      <p id="info" role="status"></p>
       <div id="links"><a id="signin" class="primary" href="../downloads/?next=SaltWorn" hidden>Sign in or register</a>
       <button id="retry" hidden>Reload</button><button id="import" hidden>Import save</button>
       <input id="file" type="file" accept=".SaltWorn,.json" hidden></div>
       <small id="rule" hidden>Autosaves after dialogue and at the start of your turns. Wait for “Cloud saved” before changing devices.</small>
-      <noscript>Enable JavaScript to sign in and play.</noscript>
     </section>
   </div>
   <footer><span>Prologue &nbsp; · &nbsp; Web 0.5.6</span><a href="THIRD_PARTY_NOTICES.txt">Credits</a></footer>
