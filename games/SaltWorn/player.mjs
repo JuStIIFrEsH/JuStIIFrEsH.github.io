@@ -1,5 +1,5 @@
 import {saved,onSwitch,message} from '../downloads/cloud.mjs?v=salt1';
-import {loadGame,loadError} from '../downloads/install.mjs?v=salt1';
+import {loadGame,loadError} from '../downloads/install.mjs?v=salt2';
 import {library,slots,cleanName,describe,decode} from './saves.mjs?v=1';
 
 const $=id=>document.getElementById(id);
@@ -176,7 +176,7 @@ async function play(id){
       }});
     await game.init('index');
     await game.preloadFile(await file.arrayBuffer(),'/Saltworn.pck');
-    update('Preparing the streets of Orris…');
+    update('Preparing the prologue…');
     $('player').hidden=false;$('lobby').hidden=true;
     fit();new ResizeObserver(fit).observe($('board'));
     await game.start({args:['--main-pack','/Saltworn.pck']});
