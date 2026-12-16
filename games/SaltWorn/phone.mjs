@@ -2,7 +2,8 @@ import {saved,valid,member,locked} from '../downloads/cloud.mjs?v=salt1';
 import {download} from './delivery.mjs?v=1';
 
 const release='e0f836528232', store='saltworn-local-'+release, shell='saltworn-shell-'+release+'-1';
-const shellFiles=['./','player.css?v=4','player.mjs?v=6','phone.mjs?v=1','phone.json?v='+release,
+const menuFiles=['./','player.css?v=5','player.mjs?v=7','phone.mjs?v=2','music.mjs?v=1'];
+const shellFiles=['phone.json?v='+release,
   'index.icon.png','index.apple-touch-icon.png','title.png','harbor.png','delivery.mjs?v=1',
   'full-engine.js','index.wasm','index.audio.position.worklet.js','index.audio.worklet.js',
   'saves.mjs?v=1','../downloads/cloud.mjs?v=1','../downloads/cloud.mjs?v=salt1',
@@ -31,13 +32,27 @@ async function verify(block,bytes){
 export async function localStatus(){
   if(!globalThis.caches||!await caches.has(store))return 'empty';
   const data=await caches.open(store);
-  if(await data.match(installed))return 'ready';
+  if(await data.match(installed)){
+    // Bring an existing offline install up to date without fetching the game again.
+    if(navigator.onLine&&await caches.has(shell))caches.open(shell).then(cache=>cacheMenu(cache)).catch(()=>{});
+    return 'ready';
+  }
   return (await data.keys()).length?'partial':'empty';
+}
+async function cacheMenu(cache,signal){
+  const request=name=>new Request(new URL(name,location.href),{signal,credentials:'omit',redirect:'error'});
+  // Replace the page and its dependencies together. Keep the old page on failure.
+  const files=menuFiles.map(request);
+  if(!(await Promise.all(files.map(file=>cache.match(file)))).every(Boolean))await cache.addAll(files);
+  // An unavailable soundtrack must never block a game install.
+  const music=request('dusk.mp3');
+  if(!await cache.match(music))await cache.add(music).catch(()=>{});
 }
 async function cachePlayer(signal){
   if(!navigator.serviceWorker)return false;
   const urls=shellFiles.map(name=>new URL(name,location.href).href);
   const cache=await caches.open(shell);
+  await cacheMenu(cache,signal);
   for(const url of urls){
     signal.throwIfAborted();
     if(await cache.match(url))continue;

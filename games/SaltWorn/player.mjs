@@ -1,7 +1,8 @@
 import {saved,onSwitch,message} from '../downloads/cloud.mjs?v=salt1';
 import {loadGame,loadError} from '../downloads/install.mjs?v=salt4';
 import {download as fetchPackage} from './delivery.mjs?v=1';
-import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=1';
+import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=2';
+import {menuMusic} from './music.mjs?v=1';
 import {library,slots,cleanName,describe,decode} from './saves.mjs?v=1';
 
 const $=id=>document.getElementById(id);
@@ -153,6 +154,7 @@ function store(raw,manual=false){
 async function play(id){
   const update=value=>text('progress',value);
   $('loading').showModal();
+  menuMusic.pause();
   update('Checking your save…');
   try{
     // Reconcile again in case another device played while the picker was idle.
@@ -160,7 +162,7 @@ async function play(id){
     try{
       const conflicts=await book.refresh();
       if(conflicts||book.get(id)!==before){
-        render();$('loading').close();notice('Saves updated. Select the version to play.');return;
+        render();$('loading').close();menuMusic.resume();notice('Saves updated. Select the version to play.');return;
       }
     }catch(e){if(e.status&&e.status<500)throw e}
     slot=id;
@@ -184,6 +186,7 @@ async function play(id){
     if(full)game.copyToFS(path,file);
     else await game.preloadFile(await file.arrayBuffer(),path);
     update('Preparing the prologue…');
+    menuMusic.close();
     $('player').hidden=false;$('lobby').hidden=true;
     fit();new ResizeObserver(fit).observe($('board'));
     await game.start({args:['--main-pack',path]});

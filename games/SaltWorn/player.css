@@ -6,13 +6,19 @@ body,h1,h2,p{margin:0}
  background:linear-gradient(0deg,#080818ef,transparent 48%,#0d0e205c 70%,#060a1de6),linear-gradient(90deg,#110d2277,transparent 60%,#110d2266),url(harbor.png) center/cover}
 nav,footer,.heading,.slot,#links,dialog div,#toolbar{display:flex;align-items:center;gap:.65rem}
 nav,footer{justify-content:space-between;text-shadow:0 2px 4px #000}
-nav a:last-child{max-width:68%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav a:first-child{flex:none}
+#identity{margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 a,button{color:var(--gold);text-decoration:none;cursor:pointer;touch-action:manipulation}
 a:hover,button:hover,summary:hover{color:white}
 button,input,.primary{font:inherit;border:1px solid #927354;background:#211d34;padding:.48rem .9rem;border-radius:4px}
 button:hover{background:#3a3247;border-color:#ffe7c5}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+#music{display:flex;align-items:center;justify-content:center;gap:.45rem;flex:none;min-width:44px;min-height:44px;border-radius:24px;background:#100f21ad}
+#music:hover{background:#30283b}
+#music[aria-pressed=true]{color:var(--sea);border-color:#75ac9b}
+#music[aria-pressed=true] .quiet,#music[aria-pressed=false] .sound{display:none}
+@media(max-width:540px){#music{padding:0}#music span{display:none}}
 .primary{background:linear-gradient(#245052,#162934);border-color:#dfb97e;color:#fff0ce;box-shadow:inset 0 0 0 2px #152032}
 .primary:hover{background:#29575b}
 .spread{display:grid;grid-template-columns:1fr minmax(360px,460px);align-items:center;gap:6vw;max-width:1290px;width:100%;margin:3vh auto}
