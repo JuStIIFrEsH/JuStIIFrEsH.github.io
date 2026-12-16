@@ -1,6 +1,7 @@
 export const games = [
   {name:'TheSecondGrave.tsg', bytes:16295935, hash:'4c2f83dec0592a84c69ab006434b4d31585c0d16c77da648fc2291993784f3a8'},
-  {name:'Regenesis.pck', bytes:86450817, hash:'02b709c02a5aa43ff6224e2d0b34feb538de23be4d772df1b33a074134d3fdb4'}
+  {name:'Regenesis.pck', bytes:86450817, hash:'02b709c02a5aa43ff6224e2d0b34feb538de23be4d772df1b33a074134d3fdb4'},
+  {name:'Saltworn-0af49b3422fe.pck', bytes:65260076, hash:'0af49b3422fee205988b21f0e91457cae793a679b399df6497ed9b716e22dd0f'}
 ];
 export function parts(game) {
   const size = 44_000_000;

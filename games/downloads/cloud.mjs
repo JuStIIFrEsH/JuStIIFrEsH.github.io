@@ -66,7 +66,9 @@ export function cloud(game,id){
     if(saved()?.user.id!==id)throw failure(401);
     return data;
   }
-  const query='game_progress?game=eq.'+game+'&select=slot,revision,updated_at';
+  const table=game==='saltworn'?'saltworn_progress':'game_progress';
+  const sync=game==='saltworn'?'sync_saltworn_save':'sync_game_save';
+  const query=table+'?game=eq.'+game+'&select=slot,revision,updated_at';
   return {
     async list(){
       if(!await member((await valid(id)).access_token))throw failure(403);
@@ -84,7 +86,7 @@ export function cloud(game,id){
       const bytes=new Uint8Array(await file.arrayBuffer());
       let raw='';
       for(let i=0;i<bytes.length;i+=32768)raw+=String.fromCharCode(...bytes.subarray(i,i+32768));
-      const ok=await api('rpc/sync_game_save',{p_game:game,p_slot:slot,
+      const ok=await api('rpc/'+sync,{p_game:game,p_slot:slot,
         p_expected:expected||null,p_revision:revision,p_payload:btoa(raw)});
       if(!ok)throw Object.assign(failure(409),{conflict:true});
     }

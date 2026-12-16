@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#100f21">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; connect-src 'self' data: blob: https://vvugwxzzguyrtkyzrreu.supabase.co; worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Saltworn · The Seventh Bell | JuStIIFrEsH</title>
+<link rel="canonical" href="https://justiifresh.com/games/SaltWorn/">
+<link rel="icon" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<link rel="stylesheet" href="player.css?v=1">
+<script type="module" src="player.mjs?v=1"></script>
+</head>
+<body>
+<main id="lobby">
+  <nav><a href="../">‹ &nbsp; Games</a><a id="identity" href="../downloads/">Game library ↗</a></nav>
+  <div class="spread">
+    <header>
+      <h1><img src="title.png" alt="Saltworn"></h1>
+      <div class="bell">The Seventh Bell</div>
+      <p>The king is dead. By nightfall, all of Orris will hear his last words.</p>
+    </header>
+    <section aria-labelledby="heading">
+      <div class="heading"><img src="index.icon.png" alt=""><h2 id="heading">Chronicles</h2></div>
+      <p class="sub" id="intro">Choose a save to play the prologue.</p>
+      <div id="profiles"></div>
+      <p id="info" role="status">Checking your account…</p>
+      <div id="links"><a id="signin" class="primary" href="../downloads/?next=saltworn" hidden>Sign in or register</a>
+      <button id="retry" hidden>Reload</button><button id="import" hidden>Import save</button>
+      <input id="file" type="file" accept=".saltworn,.json" hidden></div>
+      <small id="rule" hidden>Autosaves after dialogue and at the start of your turns. Wait for “Cloud saved” before changing devices.</small>
+      <noscript>Enable JavaScript to sign in and play.</noscript>
+    </section>
+  </div>
+  <footer><span>Prologue &nbsp; · &nbsp; 0.5.6</span><a href="THIRD_PARTY_NOTICES.txt">Credits</a></footer>
+</main>
+<dialog id="edit">
+  <h2 id="ask">Name your chronicle</h2>
+  <label for="name">Save name</label><input id="name" maxlength="32" autocomplete="off">
+  <div><button id="cancel">Cancel</button><button class="primary" id="ok">Save</button></div>
+</dialog>
+<dialog id="loading">
+  <img src="index.icon.png" alt=""><h2>Saltworn</h2>
+  <p id="progress" role="status"></p>
+  <button id="dismiss" hidden>Return to saves</button>
+</dialog>
+<div id="player" hidden>
+  <div id="toolbar"><button id="leave">‹ &nbsp; Saves</button><span id="sync" role="status"></span>
+  <button id="save" title="Keep a manual copy of your current checkpoint">Save</button>
+  <button id="full" aria-label="Toggle fullscreen">⛶</button></div>
+  <div id="board"><canvas id="canvas" tabindex="0" aria-label="Saltworn"></canvas></div>
+  <aside>Turn your device sideways for a larger view.</aside>
+</div>
+</body>
+</html>

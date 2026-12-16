@@ -1,4 +1,4 @@
-import {accountControls} from './account.mjs?v=1';
+import {accountControls} from './account.mjs?v=salt1';
 import {request,member,saved,remember,forget,valid} from './cloud.mjs?v=1';
 const $=id=>document.getElementById(id);
 const next=new URLSearchParams(location.search).get('next');
@@ -21,6 +21,7 @@ function showLibrary(){
   $('password').value=$('email').value='';
   if(next==='tsg')return location.replace('../TheSecondGrave/');
   if(next==='mmxr')return location.replace('../MMXR/');
+  if(next==='saltworn')return location.replace('../SaltWorn/');
   $('heading').textContent='Your games';
   $('login').hidden=true;
   $('library').hidden=false;

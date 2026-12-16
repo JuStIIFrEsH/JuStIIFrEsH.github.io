@@ -1,10 +1,11 @@
-import {games,verifiedFile} from './files.mjs';
+import {games,verifiedFile} from './files.mjs?v=salt1';
 import {saved,valid,member,locked,request} from './cloud.mjs?v=1';
 
 // Reuse an existing manual install, but keep automatic copies out of guest mode.
 const devices=[
   ['widows-wage-profiles-v1',['devices','profiles','slots'],'devices','access'],
-  ['mmxr-private-player',['games'],'games','pack']
+  ['mmxr-private-player',['games'],'games','pack'],
+  ['saltworn-player-v1',['games'],'games','pack']
 ];
 function cache(index,action,file){
   const [name,stores,store,manual]=devices[index];
