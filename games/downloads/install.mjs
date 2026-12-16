@@ -29,6 +29,9 @@ function cache(index,action,file){
 // Clear only game files. Save slots, profiles, controls and account data use other keys.
 export const forgetGame=index=>locked('install.'+index,async()=>{
   const removed=await cache(index,'forget');
+  if(index===2&&globalThis.caches){
+    for(const name of await caches.keys())if(name.startsWith('saltworn-local-')||name.startsWith('saltworn-shell-'))await caches.delete(name);
+  }
   if(index===1&&globalThis.caches){
     const names=await caches.keys();
     for(const name of names)if(name.startsWith('mmxr-runtime-'))await caches.delete(name);
@@ -50,7 +53,7 @@ function ensure(id,signal){
   signal?.throwIfAborted();
   if(!id||saved()?.user.id!==id)throw Object.assign(Error('Please sign in again.'),{status:401});
 }
-export function loadGame(index,id,notify=()=>{},signal){
+export function loadGame(index,id,notify=()=>{},signal,download){
   return locked('install.'+index,async()=>{
     ensure(id,signal);
     notify('Checking this device…');
@@ -70,7 +73,7 @@ export function loadGame(index,id,notify=()=>{},signal){
     notify('Downloading · 0%');
     const file=await verifiedFile(game,async path=>{
       const token=(await valid(id)).access_token;
-      const r=await request('/storage/v1/object/authenticated/game-downloads/'+path,{token,signal});
+      const r=download?await download(path,token,signal):await request('/storage/v1/object/authenticated/game-downloads/'+path,{token,signal});
       if(!r.body)return r.arrayBuffer();
       const reader=r.body.getReader(),chunks=[];
       while(true){

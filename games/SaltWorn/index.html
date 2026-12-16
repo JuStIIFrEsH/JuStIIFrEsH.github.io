@@ -11,8 +11,8 @@
 <link rel="canonical" href="https://justiifresh.com/games/SaltWorn/">
 <link rel="icon" href="index.icon.png">
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
-<link rel="stylesheet" href="player.css?v=3">
-<script type="module" src="player.mjs?v=5"></script>
+<link rel="stylesheet" href="player.css?v=4">
+<script type="module" src="player.mjs?v=6"></script>
 </head>
 <body>
 <main id="lobby">
@@ -27,6 +27,10 @@
           <button class="primary" id="cloud" type="button" aria-expanded="false" aria-controls="chronicles">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19a5 5 0 0 1-.9-9.92A6.6 6.6 0 0 1 18.5 10a4.5 4.5 0 0 1 0 9Z"/><path fill="currentColor" stroke="none" d="M10 8.7v7.1l5.5-3.55Z"/></svg>
             Play cloud version
+          </button>
+          <button class="primary" id="phone" type="button" aria-expanded="false" aria-controls="chronicles">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="1.8" width="13" height="20.4" rx="2.5"/><path d="M12 6v8m-3-3 3 3 3-3m-4 5.4h2"/></svg>
+            <span id="phoneLabel">Download for phone</span>
           </button>
           <a class="primary" href="windows/SaltWornSetup.msi" download="SaltWornSetup.msi">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg>
@@ -44,17 +48,42 @@
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>
         </button>
       </div>
-      <p class="sub" id="intro" hidden>Sign in to play in your browser or download SaltWorn for Windows. Your five chronicles travel with your JuStIIFrEsH account.</p>
+      <p class="sub" id="intro" hidden>Sign in to play in your browser or download SaltWorn for your phone or Windows. Your five chronicles travel with your JuStIIFrEsH account.</p>
       <p class="sub" id="quality" hidden>The cloud version has lower visual quality than the Windows version.</p>
+      <div id="device" hidden>
+        <div id="installPanel">
+          <p class="sub">Play the full prologue on this device with the Windows artwork, 3D battlefields and touch controls.</p>
+          <p class="package">175 MB game &nbsp;·&nbsp; 32 MB player</p>
+          <small>High graphics settings need more memory. If your phone struggles, you can use the cloud version with the same saves.</small>
+          <div class="phoneActions">
+            <button id="install" class="primary">Download full game</button>
+            <button id="importPack">Load from Files</button>
+            <input type="file" id="gameFile" hidden>
+          </div>
+          <small>Already have the full .pck file? Choose it from Files to install it in this browser.</small>
+        </div>
+        <progress id="transfer" max="100" hidden></progress>
+        <button id="cancelTransfer" hidden>Pause download</button>
+        <p id="deviceStatus" role="status"></p>
+        <details id="packageTools" hidden>
+          <summary>Manage download</summary>
+          <button id="exportPack">Save game to Files</button>
+          <button id="removePack">Remove download</button>
+          <a id="backupLink" hidden>Download .pck backup</a>
+          <small>Keep a .pck backup in Files to reinstall if your browser clears storage. Saves sync separately when connected.</small>
+        </details>
+      </div>
+      <div id="library">
       <div id="profiles"></div>
       <p id="info" role="status"></p>
       <div id="links"><a id="signin" class="primary" href="../downloads/?next=SaltWorn" hidden>Sign in or register</a>
       <button id="retry" hidden>Reload</button><button id="import" hidden>Import save</button>
       <input id="file" type="file" accept=".SaltWorn,.json" hidden></div>
       <small id="rule" hidden>Autosaves after dialogue and at the start of your turns. Wait for “Cloud saved” before changing devices.</small>
+      </div>
     </section>
   </div>
-  <footer><span>Prologue &nbsp; · &nbsp; Web 0.5.6</span><a href="THIRD_PARTY_NOTICES.txt">Credits</a></footer>
+  <footer><span id="version">Prologue &nbsp; · &nbsp; Web 0.5.6</span><a href="THIRD_PARTY_NOTICES.txt">Credits</a></footer>
 </main>
 <dialog id="edit">
   <h2 id="ask">Name your chronicle</h2>

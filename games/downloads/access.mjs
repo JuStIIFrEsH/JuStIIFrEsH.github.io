@@ -1,4 +1,4 @@
-import {accountControls} from './account.mjs?v=salt3';
+import {accountControls} from './account.mjs?v=salt4';
 import {request,member,saved,remember,forget,valid} from './cloud.mjs?v=1';
 const $=id=>document.getElementById(id);
 const next=new URLSearchParams(location.search).get('next');

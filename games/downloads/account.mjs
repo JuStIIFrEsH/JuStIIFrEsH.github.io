@@ -1,5 +1,5 @@
 import {request,saved,forget,valid} from './cloud.mjs?v=1';
-import {forgetGame} from './install.mjs?v=salt3';
+import {forgetGame} from './install.mjs?v=salt4';
 
 const $=id=>document.getElementById(id);
 const post=async(path,body,token)=>(await request(path,{method:'POST',body,token})).json();

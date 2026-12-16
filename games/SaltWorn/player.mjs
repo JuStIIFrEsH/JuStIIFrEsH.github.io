@@ -1,10 +1,13 @@
 import {saved,onSwitch,message} from '../downloads/cloud.mjs?v=salt1';
-import {loadGame,loadError} from '../downloads/install.mjs?v=salt3';
+import {loadGame,loadError} from '../downloads/install.mjs?v=salt4';
+import {download as fetchPackage} from './delivery.mjs?v=1';
+import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=1';
 import {library,slots,cleanName,describe,decode} from './saves.mjs?v=1';
 
 const $=id=>document.getElementById(id);
 const user=saved()?.user;
 let book,slot,active=false,busy=false;
+let edition='',transfer=null,phoneState='empty';
 const text=(id,value)=>{$(id).textContent=value};
 const notice=value=>{text('info',value);text('sync',value)};
 const when=value=>new Date(value).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
@@ -126,7 +129,8 @@ function fit(){
   const scale=Math.min(box.clientWidth/16,box.clientHeight/9);
   if(!scale)return;
   const mobile=matchMedia('(pointer: coarse)').matches;
-  const unit=Math.max(1,Math.min(mobile?100:240,Math.round(scale*Math.min(devicePixelRatio,mobile?2:4))));
+  const compact=mobile&&edition!=='phone';
+  const unit=Math.max(1,Math.min(compact?100:240,Math.round(scale*Math.min(devicePixelRatio,compact?2:4))));
   surface.style.width=scale*16+'px';
   surface.style.height=scale*9+'px';
   if(surface.width!==unit*16||surface.height!==unit*9){
@@ -136,7 +140,7 @@ function fit(){
 function engineScript(){
   return new Promise((resolve,reject)=>{
     const s=element('script');
-    s.src='index.js';s.onload=resolve;s.onerror=reject;document.head.append(s);
+    s.src=edition==='phone'?'full-engine.js':'index.js';s.onload=resolve;s.onerror=reject;document.head.append(s);
   });
 }
 function store(raw,manual=false){
@@ -160,7 +164,8 @@ async function play(id){
       }
     }catch(e){if(e.status&&e.status<500)throw e}
     slot=id;
-    const file=await loadGame(2,user.id,update);
+    const full=edition==='phone';
+    const file=full?await readPhone(user.id,update):await loadGame(2,user.id,update,undefined,fetchPackage);
     update('Loading the game engine…');
     await engineScript();
     if(Engine.getMissingFeatures({threads:false}).length){
@@ -175,23 +180,25 @@ async function play(id){
         if(total&&n<total)update('Loading the game engine · '+Math.floor(n*100/total)+'%');
       }});
     await game.init('index');
-    await game.preloadFile(await file.arrayBuffer(),'/SaltWorn.pck');
+    const path=full?'/SaltWorn-full.pck':'/SaltWorn.pck';
+    if(full)game.copyToFS(path,file);
+    else await game.preloadFile(await file.arrayBuffer(),path);
     update('Preparing the prologue…');
     $('player').hidden=false;$('lobby').hidden=true;
     fit();new ResizeObserver(fit).observe($('board'));
-    await game.start({args:['--main-pack','/SaltWorn.pck']});
+    await game.start({args:['--main-pack',path]});
     active=true;
     $('loading').close();
     $('canvas').focus();
   }catch(e){
     console.error('SaltWorn startup',e.status||e.message||'Engine loading failed');
-    update(loadError(e));$('dismiss').hidden=false;
+    update(e.playerMessage||loadError(e));$('dismiss').hidden=false;
     if([401,403].includes(e.status))$('dismiss').onclick=()=>location.assign('../downloads/?next=SaltWorn');
   }
 }
 // A reload tears down Godot. Keep the player's choice for that return only.
 function returnToSaves(){
-  if(!$('chronicles').hidden)history.replaceState({cloudFor:user.id},'');
+  if(edition)history.replaceState({cloudFor:user.id,edition},'');
   location.reload();
 }
 $('dismiss').onclick=$('retry').onclick=returnToSaves;
@@ -218,7 +225,7 @@ async function loadChronicles(){
     const count=await book.refresh();
     if(count||book.extras().length)notice('Both versions kept. Look for the device copy.');
   }catch(e){
-    if(e.status===401||e.status===403||!slots.some(s=>book.get(s)))throw e;
+    if(e.status===401||e.status===403||(edition!=='phone'&&!slots.some(s=>book.get(s))))throw e;
     notice('Offline · Showing device saves');
   }
   render();
@@ -240,29 +247,111 @@ function alignChronicles(){
   const bounds=$('chronicles').getBoundingClientRect();
   if(bounds.top<0||bounds.bottom>innerHeight)$('chronicles').scrollIntoView({block:'start'});
 }
-function showCloud(open){
-  $('spread').classList.toggle('choosing',!open);
-  $('cloud').setAttribute('aria-expanded',String(open));
-  $('chronicles').hidden=!open;
-  if(!open){$('cloud').focus();return}
+function showMode(next){
+  if(transfer||busy)return;
+  const previous=edition;
+  edition=next;
+  text('version',edition==='phone'?'Prologue · Full 0.5.7':'Prologue · Web 0.5.6');
+  const phone=edition==='phone',ready=phoneState==='ready';
+  $('spread').classList.toggle('choosing',!edition);
+  for(const id of ['cloud','phone'])$(id).setAttribute('aria-expanded',String(edition===id));
+  $('chronicles').hidden=!edition;
+  if(!edition){$(previous||'cloud').focus();return}
+  $('quality').hidden=phone;
+  $('device').hidden=!phone;
+  $('installPanel').hidden=ready;
+  $('library').hidden=phone&&!ready;
+  $('heading').setAttribute('aria-describedby',phone?'deviceStatus':'quality');
+  text('heading',phone&&!ready?'Full game':'Chronicles');
   $('heading').focus({preventScroll:true});
+  if(phone&&!ready){alignChronicles();return}
   if(!libraryOpened){
     libraryOpened=true;
     openLibrary().catch(recover);
   }else alignChronicles();
 }
+function phoneUI(state,note=''){
+  phoneState=state;
+  const ready=state==='ready';
+  text('phoneLabel',ready?'Play full quality':state==='partial'?'Resume download':'Download for phone');
+  text('install',state==='partial'?'Resume download':'Download full game');
+  $('packageTools').hidden=state==='empty';
+  $('exportPack').hidden=!ready;
+  text('deviceStatus',note||(ready?'Full quality · Installed on this device':''));
+}
+function transferring(value){
+  transfer=value;
+  for(const id of ['install','importPack','phone','cloud','close','exportPack','removePack'])$(id).disabled=!!value;
+  $('transfer').hidden=$('cancelTransfer').hidden=!value;
+  $('transfer').value=0;
+}
+async function install(file){
+  if(transfer||busy)return;
+  const controller=new AbortController();
+  transferring(controller);
+  text('cancelTransfer',file?'Cancel import':'Pause download');
+  text('deviceStatus','Checking storage and membership…');
+  let message='',installed=false;
+  try{
+    navigator.storage?.persist?.().catch(()=>{});
+    const offline=await installPhone(user.id,file,(label,n,total)=>{
+      $('transfer').value=n/total*100;
+      text('deviceStatus',label+' · '+Math.floor(n/1e6)+' / '+Math.round(total/1e6)+' MB');
+    },controller.signal);
+    installed=true;
+    message=offline?'Full quality · Ready to play offline':'Full quality · Connect to open the player';
+  }catch(e){message=phoneError(e)}
+  finally{transferring(null)}
+  phoneUI(installed?'ready':await localStatus().catch(()=>'empty'),message);
+  if(installed)showMode('phone');
+}
+$('install').onclick=()=>install(null);
+$('cancelTransfer').onclick=()=>transfer?.abort();
+$('importPack').onclick=()=>$('gameFile').click();
+$('gameFile').onchange=()=>{
+  const file=$('gameFile').files[0];$('gameFile').value='';
+  if(file)install(file);
+};
+$('exportPack').onclick=async()=>{
+  if(busy)return;
+  busy=true;
+  try{
+    const file=await readPhone(user.id,label=>text('deviceStatus',label),true);
+    const a=$('backupLink');
+    if(a.href)URL.revokeObjectURL(a.href);
+    a.href=URL.createObjectURL(file);a.download=file.name;
+    a.hidden=false;a.click();
+    const url=a.href;
+    setTimeout(()=>{URL.revokeObjectURL(url);if(a.href===url)a.hidden=true},120000);
+    text('deviceStatus','Full quality · Save the .pck file in Files to reinstall later.');
+  }catch(e){text('deviceStatus',phoneError(e))}
+  finally{busy=false}
+};
+$('removePack').onclick=async()=>{
+  if(busy||!confirm('Remove the full game from this browser? Your chronicles and exported files will stay.'))return;
+  busy=true;
+  try{await removePhone();$('backupLink').hidden=true;phoneUI('empty','Removed from this browser. Your saves are unchanged.')}
+  catch(e){text('deviceStatus',phoneError(e))}
+  finally{busy=false}
+  showMode('phone');
+};
 if(user?.id){
   window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
   onSwitch(user.id);
   $('identity').textContent=user.email+' ↗';
-  $('editions').hidden=$('quality').hidden=$('close').hidden=false;
-  $('heading').setAttribute('aria-describedby','quality');
-  $('cloud').onclick=()=>showCloud($('chronicles').hidden);
-  $('close').onclick=()=>showCloud(false);
-  if(history.state?.cloudFor===user.id){
-    history.replaceState(null,'');
-    showCloud(true);
-  }
+  $('editions').hidden=$('close').hidden=false;
+  $('cloud').onclick=()=>showMode(edition==='cloud'?'':'cloud');
+  $('phone').onclick=()=>showMode(edition==='phone'?'':'phone');
+  $('close').onclick=()=>showMode('');
+  $('phone').disabled=true;
+  localStatus().catch(()=>'empty').then(state=>{
+    phoneUI(state);$('phone').disabled=false;
+    if(history.state?.cloudFor===user.id){
+      const target=history.state.edition==='phone'?'phone':'cloud';
+      history.replaceState(null,'');
+      showMode(target);
+    }
+  });
 }else{
   $('spread').classList.remove('choosing');
   $('chronicles').hidden=$('intro').hidden=$('signin').hidden=false;
