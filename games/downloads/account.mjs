@@ -1,5 +1,5 @@
 import {request,saved,forget,valid} from './cloud.mjs?v=1';
-import {forgetGame} from './install.mjs?v=salt1';
+import {forgetGame} from './install.mjs?v=salt3';
 
 const $=id=>document.getElementById(id);
 const post=async(path,body,token)=>(await request(path,{method:'POST',body,token})).json();
@@ -159,7 +159,7 @@ export function accountControls({login,library,changed}){
     try{await navigator.clipboard.writeText(input.value);note('issueNote','Copied. Store it in your password manager.');}
     catch{input.select();note('issueNote','Copy the selected code and store it privately.');}
   };
-  for(const [index,title] of ['The Second Grave','Mega Man X Regenesis','Saltworn'].entries()){
+  for(const [index,title] of ['The Second Grave','Mega Man X Regenesis','SaltWorn'].entries()){
     const button=$('clear'+index);
     button.onclick=async()=>{
       if(!confirm('Remove '+title+' from this browser for all players? Profiles and saves will stay. Playing again downloads the game.'))return;

@@ -1,4 +1,4 @@
-Saltworn prologue audio and art
+SaltWorn prologue audio and art
 
 The two preserved voices were synthesized offline using Kokoro-82M v1.0
 by hexgrad and the ONNX Community conversion. The stock voice data and
@@ -208,7 +208,7 @@ Steps in wood floor, mikeask
 https://opengameart.org/content/steps-in-wood-floor
 Footsteps Leather, Cloth, Armor, HaelDB (CC0 option)
 https://opengameart.org/content/footsteps-leather-cloth-armor
-Edited, layered and mixed for Saltworn.
+Edited, layered and mixed for SaltWorn.
 
 DIALOGUE SOUND EFFECTS  /  CC0 1.0
 Various Sound Effects, laleksic

@@ -1,5 +1,5 @@
 import {saved,onSwitch,message} from '../downloads/cloud.mjs?v=salt1';
-import {loadGame,loadError} from '../downloads/install.mjs?v=salt2';
+import {loadGame,loadError} from '../downloads/install.mjs?v=salt3';
 import {library,slots,cleanName,describe,decode} from './saves.mjs?v=1';
 
 const $=id=>document.getElementById(id);
@@ -44,7 +44,7 @@ function ask(name,title){
 function download(profile){
   const a=element('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(profile)],{type:'application/octet-stream'}));
-  a.download=profile.name.replace(/[^a-z0-9 -]+/gi,'').trim().slice(0,32)+'.saltworn';
+  a.download=profile.name.replace(/[^a-z0-9 -]+/gi,'').trim().slice(0,32)+'.SaltWorn';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
@@ -117,7 +117,7 @@ $('file').onchange=async()=>{
     if(p.deleted)throw Error();
     const name=await ask(p.name,'Import into slot '+dest);
     if(name){book.put(dest,{...p,name});render()}
-  }catch{notice('Choose a Saltworn export and an empty save slot.')}
+  }catch{notice('Choose a SaltWorn export and an empty save slot.')}
   finally{busy=false}
 };
 
@@ -164,29 +164,29 @@ async function play(id){
     update('Loading the game engine…');
     await engineScript();
     if(Engine.getMissingFeatures({threads:false}).length){
-      update('Open Saltworn in a browser with WebGL 2 and WebAssembly.');
+      update('Open SaltWorn in a browser with WebGL 2 and WebAssembly.');
       $('dismiss').hidden=false;return;
     }
     // The portal owns persistence. Never mount a shared guest save directory.
-    window.SaltwornProfile={read:()=>book.get(slot).auto,save:raw=>store(raw)};
+    window.SaltWornProfile={read:()=>book.get(slot).auto,save:raw=>store(raw)};
     const game=new Engine({canvas:$('canvas'),executable:'index',canvasResizePolicy:0,
       persistentPaths:[],ensureCrossOriginIsolationHeaders:false,onExit:()=>location.reload(),
       fileSizes:{'index.wasm':32012415},onProgress:(n,total)=>{
         if(total&&n<total)update('Loading the game engine · '+Math.floor(n*100/total)+'%');
       }});
     await game.init('index');
-    await game.preloadFile(await file.arrayBuffer(),'/Saltworn.pck');
+    await game.preloadFile(await file.arrayBuffer(),'/SaltWorn.pck');
     update('Preparing the prologue…');
     $('player').hidden=false;$('lobby').hidden=true;
     fit();new ResizeObserver(fit).observe($('board'));
-    await game.start({args:['--main-pack','/Saltworn.pck']});
+    await game.start({args:['--main-pack','/SaltWorn.pck']});
     active=true;
     $('loading').close();
     $('canvas').focus();
   }catch(e){
-    console.error('Saltworn startup',e.status||e.message||'Engine loading failed');
+    console.error('SaltWorn startup',e.status||e.message||'Engine loading failed');
     update(loadError(e));$('dismiss').hidden=false;
-    if([401,403].includes(e.status))$('dismiss').onclick=()=>location.assign('../downloads/?next=saltworn');
+    if([401,403].includes(e.status))$('dismiss').onclick=()=>location.assign('../downloads/?next=SaltWorn');
   }
 }
 $('dismiss').onclick=$('retry').onclick=()=>location.reload();
@@ -209,7 +209,7 @@ $('leave').onclick=async()=>{
 };
 async function start(){
   if(!user?.id){
-    text('heading','Play Saltworn');
+    text('heading','Play SaltWorn');
     text('intro','Use your JuStIIFrEsH game library account to play and keep your saves across devices.');
     $('signin').hidden=false;
     notice('');return;
@@ -231,7 +231,7 @@ async function start(){
 }
 if(user?.id&&navigator.locks){
   navigator.locks.request('jf.games.saltworn.'+user.id,{ifAvailable:true},async lock=>{
-    if(!lock){notice('Close the other Saltworn tab, then reload.');$('retry').hidden=false;return}
+    if(!lock){notice('Close the other SaltWorn tab, then reload.');$('retry').hidden=false;return}
     await start();
     await new Promise(done=>window.addEventListener('pagehide',done,{once:true}));
   }).catch(recover);
