@@ -1,4 +1,4 @@
-import {games,verifiedFile} from './files.mjs?v=salt5';
+import {games,verifiedFile} from './files.mjs?v=salt6';
 import {saved,valid,member,locked,request} from './cloud.mjs?v=1';
 
 // Reuse an existing manual install, but keep automatic copies out of guest mode.

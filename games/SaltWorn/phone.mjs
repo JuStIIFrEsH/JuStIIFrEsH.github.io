@@ -3,18 +3,24 @@ import {download} from './delivery.mjs?v=2';
 
 // Retain the original cache names across compatible updates. Blocks are keyed
 // by hash, so an interruption leaves the previous offline installation intact.
-const release='76d9252b8556';
+const release='2e7157a73d6e';
 const store='saltworn-local-e0f836528232',shell='saltworn-shell-e0f836528232-1';
-const menuFiles=['./','delivery.mjs?v=2','player.css?v=5','player.mjs?v=10','phone.mjs?v=5','music.mjs?v=2',
-  'phone.json?v='+release,'../downloads/files.mjs?v=salt5','../downloads/install.mjs?v=salt5'];
+const menuFiles=['./','delivery.mjs?v=2','player.css?v=5','player.mjs?v=11','phone.mjs?v=6','music.mjs?v=2',
+  'phone.json?v='+release,'../downloads/files.mjs?v=salt6','../downloads/install.mjs?v=salt6'];
 const shellFiles=[
   'index.icon.png','index.apple-touch-icon.png','title.png','harbor.png',
   'full-engine.js','index.wasm','index.audio.position.worklet.js','index.audio.worklet.js',
   'saves.mjs?v=1','../downloads/cloud.mjs?v=1','../downloads/cloud.mjs?v=salt1'];
-// The middle twelve 0.5.7 blocks are identical, also for a backup in Files.
+// Files backups from both prior versions share the twelve middle blocks.
 const previous={
+ 175010828:{
+  0:{sha:'850c86cb9a167d01db06549ee09fc73cdb199202b377918b5429f76a3d9c4781',length:12582912},
+  13:{sha:'9d440e06349ef427fc624cd47438177aee1731f853153716e75ee62ce17038ff',length:11432972}
+ },
+ 175009260:{
   0:{sha:'e93ca87cde484b933cea1633421911001613f1661f3412c06d06e8bf5fa88d04',length:12582912},
   13:{sha:'05e3f1b1bb0d84e830ac2cf1752bc221fbacedb75f879b56d014cadc8240d6ac',length:11431404}
+ }
 };
 const key=block=>new URL('./.phone/'+block.sha,location.href).href;
 const installed=new URL('./.phone/installed',location.href).href;
@@ -89,7 +95,7 @@ export async function installPhone(id,file,progress,signal){
   return locked('install.2',async()=>{
     if(!globalThis.caches)throw issue('Allow browser storage and reopen SaltWorn in a regular tab.');
     const m=await pack();
-    const oldFile=file?.size===175009260;
+    const oldFile=file&&previous[file.size];
     if(file&&!oldFile&&file.size!==m.bytes)throw issue('Choose the full SaltWorn '+m.version+' .pck file. The Windows installer and save files cannot be loaded here.');
     await access(id,false);
     const data=await caches.open(store);
@@ -99,7 +105,7 @@ export async function installPhone(id,file,progress,signal){
       const target=key(b);
       const cached=await data.match(target);
       if(!cached||!await verify(b,await cached.arrayBuffer())){
-        const replace=oldFile&&previous[i];
+        const replace=oldFile?.[i];
         if(replace&&!await verify(replace,await file.slice(offset,offset+replace.length).arrayBuffer()))
           throw issue('That file does not match the previous full game.');
         const bytes=file&&!replace?await file.slice(offset,offset+b.length).arrayBuffer():
@@ -115,7 +121,9 @@ export async function installPhone(id,file,progress,signal){
     const offline=await cachePlayer(signal);
     signal.throwIfAborted();checkUser(id);
     await data.put(installed,new Response(m.hash));
-    for(const part of Object.values(previous))await data.delete(key(part)).catch(()=>{});
+    for(const version of Object.values(previous)){
+      for(const part of Object.values(version))await data.delete(key(part)).catch(()=>{});
+    }
     for(const name of await caches.keys()){
       if((name.startsWith('saltworn-local-')&&name!==store)||(name.startsWith('saltworn-shell-')&&name!==shell))await caches.delete(name);
     }
