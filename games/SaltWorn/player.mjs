@@ -1,7 +1,7 @@
 import {saved,onSwitch,message} from '../downloads/cloud.mjs?v=salt1';
-import {loadGame,loadError} from '../downloads/install.mjs?v=salt4';
+import {loadGame,loadError} from '../downloads/install.mjs?v=salt5';
 import {download as fetchPackage} from './delivery.mjs?v=2';
-import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=4';
+import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=5';
 import {menuMusic} from './music.mjs?v=2';
 import {library,slots,cleanName,describe,decode} from './saves.mjs?v=1';
 
@@ -254,7 +254,7 @@ function showMode(next){
   if(transfer||busy)return;
   const previous=edition;
   edition=next;
-  text('version',edition==='phone'?'Prologue · Full 0.5.7':'Prologue · Web 0.5.6');
+  text('version',edition==='phone'?'Prologue · Full 0.5.8':'Prologue · Web 0.5.8');
   const phone=edition==='phone',ready=phoneState==='ready';
   $('spread').classList.toggle('choosing',!edition);
   for(const id of ['cloud','phone'])$(id).setAttribute('aria-expanded',String(edition===id));
@@ -276,8 +276,10 @@ function showMode(next){
 function phoneUI(state,note=''){
   phoneState=state;
   const ready=state==='ready';
-  text('phoneLabel',ready?'Play full quality':state==='partial'?'Resume download':'Download for phone');
-  text('install',state==='partial'?'Resume download':'Download full game');
+  const upgrade=state==='update';
+  text('phoneLabel',ready?'Play full quality':upgrade?'Update full game':state==='partial'?'Resume download':'Download for phone');
+  text('install',upgrade?'Install update':state==='partial'?'Resume download':'Download full game');
+  text('packSize',upgrade?'About 24 MB to update · Your saves stay in place':'175 MB game · 32 MB player');
   $('packageTools').hidden=state==='empty';
   $('exportPack').hidden=!ready;
   text('deviceStatus',note||(ready?'Full quality · Installed on this device':''));
