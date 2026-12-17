@@ -1,10 +1,10 @@
 import {saved,valid,member,locked} from '../downloads/cloud.mjs?v=salt1';
-import {download} from './delivery.mjs?v=1';
+import {download} from './delivery.mjs?v=2';
 
 const release='e0f836528232', store='saltworn-local-'+release, shell='saltworn-shell-'+release+'-1';
-const menuFiles=['./','player.css?v=5','player.mjs?v=8','phone.mjs?v=3','music.mjs?v=2'];
+const menuFiles=['./','delivery.mjs?v=2','player.css?v=5','player.mjs?v=9','phone.mjs?v=4','music.mjs?v=2'];
 const shellFiles=['phone.json?v='+release,
-  'index.icon.png','index.apple-touch-icon.png','title.png','harbor.png','delivery.mjs?v=1',
+  'index.icon.png','index.apple-touch-icon.png','title.png','harbor.png',
   'full-engine.js','index.wasm','index.audio.position.worklet.js','index.audio.worklet.js',
   'saves.mjs?v=1','../downloads/cloud.mjs?v=1','../downloads/cloud.mjs?v=salt1',
   '../downloads/files.mjs?v=salt3','../downloads/install.mjs?v=salt4'];
