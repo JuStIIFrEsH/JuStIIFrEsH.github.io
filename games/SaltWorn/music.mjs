@@ -3,7 +3,7 @@
 const button=document.getElementById('music');
 const Audio=window.AudioContext||window.webkitAudioContext;
 const key='jf.saltworn.menuMusic.v1';
-const level=.308; // Title screen at the default Music setting (7 × .044).
+const level=1; // Play the recording at its original level in the lobby.
 let muted=false,away=false,loading=false,closed=false;
 let context,gain,source,decoding=false,fadeTimer;
 try{muted=localStorage.getItem(key)==='off'}catch{}

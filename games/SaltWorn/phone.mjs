@@ -2,7 +2,7 @@ import {saved,valid,member,locked} from '../downloads/cloud.mjs?v=salt1';
 import {download} from './delivery.mjs?v=1';
 
 const release='e0f836528232', store='saltworn-local-'+release, shell='saltworn-shell-'+release+'-1';
-const menuFiles=['./','player.css?v=5','player.mjs?v=7','phone.mjs?v=2','music.mjs?v=1'];
+const menuFiles=['./','player.css?v=5','player.mjs?v=8','phone.mjs?v=3','music.mjs?v=2'];
 const shellFiles=['phone.json?v='+release,
   'index.icon.png','index.apple-touch-icon.png','title.png','harbor.png','delivery.mjs?v=1',
   'full-engine.js','index.wasm','index.audio.position.worklet.js','index.audio.worklet.js',
