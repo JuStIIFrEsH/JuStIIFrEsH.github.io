@@ -157,6 +157,8 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
 .download svg { color: var(--ice) }
 .download:hover, .download:focus-visible { background-color: #577acd36; color: white; text-shadow: 0 0 14px #96dfff }
 #platform { margin-top: 7px }
+#platform a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px }
+#platform a:hover { color: white }
 .notes, .utility { color: #d8e4fc; gap: .65rem; min-height: 44px; transition: color .2s, text-shadow .2s }
 .notes { margin-top: 1rem; font: 500 1.03rem var(--display); letter-spacing: .075em }
 :is(.notes,.utility):hover { color: white; text-shadow: 0 0 14px #96dfff }
