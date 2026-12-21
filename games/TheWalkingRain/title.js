@@ -71,52 +71,54 @@ if (ctx) {
   weather()
 }
 
-// Synthesize a quiet wash and scattered droplets only after a user gesture.
+// Audible autoplay may require a gesture. Keep the invitation visible until
+// playback actually begins, and leave the visual rain switch independent.
 const sound = $('#sound')
-let audio
-function rainSound() {
-  const a = new AudioContext()
-  const source = a.createBufferSource()
-  const buffer = a.createBuffer(2, a.sampleRate * 8, a.sampleRate)
-  for (let side = 0; side < 2; side++) {
-    const data = buffer.getChannelData(side)
-    let low = 0, splash = 0
-    for (let i = 0; i < data.length; i++) {
-      if (Math.random() < 24 / a.sampleRate) splash = Math.random() ** 2
-      const noise = 2 * Math.random() - 1
-      low += (noise - low) * .055
-      data[i] = .31 * low + noise * (.014 + splash * .18)
-      splash *= .998
-    }
-  }
-  source.buffer = buffer
-  source.loop = true
-  const gain = a.createGain()
-  gain.gain.setValueAtTime(0, a.currentTime)
-  gain.gain.linearRampToValueAtTime(.55, a.currentTime + 1.3)
-  source.connect(gain).connect(a.destination)
-  source.start()
-  return a
+const enter = $('.enter')
+const score = new Audio()
+score.loop = true
+score.volume = .56
+score.preload = 'none'
+score.src = 'unwritten.mp3'
+const key = 'walking-rain-music'
+let choice = null
+try { choice = localStorage.getItem(key) } catch {}
+function remember(enabled) {
+  choice = enabled ? 'on' : 'off'
+  try { localStorage.setItem(key, choice) } catch {}
+  enter.hash = 'music=' + choice
 }
-if (window.AudioContext) {
-  sound.hidden = false
-  sound.onclick = async () => {
-    if (audio) {
-      audio.close()
-      audio = null
-    } else {
-      audio = rainSound()
-      await audio.resume()
-    }
-    sound.setAttribute('aria-pressed', String(!!audio))
+function showMusic(playing, message) {
+  sound.setAttribute('aria-pressed', String(playing))
+  sound.querySelector('span').textContent = message || (playing ? 'Music on' : 'Play music')
+  sound.title = (playing ? 'Mute' : 'Play') + ' · A World Unwritten'
+}
+async function playMusic() {
+  if (document.hidden || choice === 'off' || !score.paused) return
+  try {
+    if (score.error) score.load()
+    await score.play()
+  } catch (error) {
+    if (error.name !== 'AbortError') showMusic(false, error.name === 'NotAllowedError' ? 'Play music' : 'Retry music')
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) audio?.suspend()
-    else audio?.resume()
-  })
-  window.addEventListener('pagehide', () => {
-    audio?.close()
-    audio = null
-    sound.setAttribute('aria-pressed', 'false')
-  })
+}
+if (score.canPlayType('audio/mpeg')) {
+  if (choice) enter.hash = 'music=' + choice
+  sound.hidden = false
+  score.onplaying = () => showMusic(true)
+  score.onpause = () => showMusic(false)
+  sound.onclick = () => {
+    remember(score.paused)
+    if (score.paused) playMusic()
+    else score.pause()
+  }
+  const unlock = event => {
+    if (!event.target.closest?.('#sound, a') && !event.ctrlKey && !event.metaKey) playMusic()
+  }
+  document.addEventListener('click', unlock)
+  document.addEventListener('keydown', unlock)
+  document.addEventListener('visibilitychange', () => document.hidden ? score.pause() : playMusic())
+  window.addEventListener('pagehide', () => score.pause())
+  window.addEventListener('pageshow', playMusic)
+  playMusic()
 }

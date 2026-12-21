@@ -162,6 +162,9 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   border-radius: 50%;
 }
 .controls button:hover { border-color: var(--ice); background: #242c55 }
+#sound { padding: 0 17px; border-radius: 24px; gap: 9px; font-size: 15px; min-width: 133px }
+#sound[aria-pressed="true"] { color: var(--ice); border-color: #a8ddffa1 }
+#sound[aria-pressed="true"] ellipse { fill: currentColor }
 [aria-pressed="true"] .off, [aria-pressed="false"] .on { display: none }
 dialog {
   background: linear-gradient(155deg, #171d39f7, #060918fa 80%);
