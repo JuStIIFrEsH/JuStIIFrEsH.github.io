@@ -1,6 +1,6 @@
 {
-  "version": "0.5.9",
-  "hash": "2e7157a73d6e75f687c8659bb46247011177e3103711ddfa23c8f3dfbdf6b49b",
+  "version": "0.5.10",
+  "hash": "d14673c6e01eef876de953628e5263c85e356970396a179c0b48523a403fb645",
   "bytes": 175083132,
   "blocks": [
     {
@@ -56,7 +56,7 @@
       "length": 12582912
     },
     {
-      "sha": "4cd6292788b536324ab95c56fc219671f863c6d2e32c61bb4fc2da21a101fa39",
+      "sha": "9d0c7347eaf92d59320815dbbbaaef88703bedc88e1bfb4a9d5d7f4f8cc1b501",
       "length": 11505276
     }
   ]

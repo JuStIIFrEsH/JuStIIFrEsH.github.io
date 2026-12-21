@@ -3,16 +3,19 @@ import {download} from './delivery.mjs?v=2';
 
 // Retain the original cache names across compatible updates. Blocks are keyed
 // by hash, so an interruption leaves the previous offline installation intact.
-const release='2e7157a73d6e';
+const release='d14673c6e01e';
 const store='saltworn-local-e0f836528232',shell='saltworn-shell-e0f836528232-1';
-const menuFiles=['./','delivery.mjs?v=2','player.css?v=5','player.mjs?v=11','phone.mjs?v=6','music.mjs?v=2',
-  'phone.json?v='+release,'../downloads/files.mjs?v=salt6','../downloads/install.mjs?v=salt6'];
+const menuFiles=['./','delivery.mjs?v=2','player.css?v=5','player.mjs?v=12','phone.mjs?v=7','music.mjs?v=2',
+  'phone.json?v='+release,'../downloads/files.mjs?v=salt7','../downloads/install.mjs?v=salt7'];
 const shellFiles=[
   'index.icon.png','index.apple-touch-icon.png','title.png','harbor.png',
   'full-engine.js','index.wasm','index.audio.position.worklet.js','index.audio.worklet.js',
   'saves.mjs?v=1','../downloads/cloud.mjs?v=1','../downloads/cloud.mjs?v=salt1'];
-// Files backups from both prior versions share the twelve middle blocks.
+// Older backups share the middle blocks. 0.5.9 also shares the first one.
 const previous={
+ 175083132:{
+  13:{sha:'4cd6292788b536324ab95c56fc219671f863c6d2e32c61bb4fc2da21a101fa39',length:11505276}
+ },
  175010828:{
   0:{sha:'850c86cb9a167d01db06549ee09fc73cdb199202b377918b5429f76a3d9c4781',length:12582912},
   13:{sha:'9d440e06349ef427fc624cd47438177aee1731f853153716e75ee62ce17038ff',length:11432972}
@@ -106,10 +109,11 @@ export async function installPhone(id,file,progress,signal){
       const cached=await data.match(target);
       if(!cached||!await verify(b,await cached.arrayBuffer())){
         const replace=oldFile?.[i];
-        if(replace&&!await verify(replace,await file.slice(offset,offset+replace.length).arrayBuffer()))
-          throw issue('That file does not match the previous full game.');
-        const bytes=file&&!replace?await file.slice(offset,offset+b.length).arrayBuffer():
-          await (await download('phone-v1/'+b.sha+'.bin',(await valid(id)).access_token,signal)).arrayBuffer();
+        // A patch can preserve the file size. Only replace a supplied block
+        // when its contents match the older release, then verify the result.
+        let bytes=file&&await file.slice(offset,offset+Math.max(b.length,replace?.length||0)).arrayBuffer();
+        if(replace&&await verify(replace,bytes))bytes=null;
+        if(!bytes)bytes=await (await download('phone-v1/'+b.sha+'.bin',(await valid(id)).access_token,signal)).arrayBuffer();
         if(!await verify(b,bytes))throw issue(file?'That file does not match this full release.':'A file was damaged in transit. Resume to try again.');
         signal.throwIfAborted();checkUser(id);
         await data.put(target,new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}));

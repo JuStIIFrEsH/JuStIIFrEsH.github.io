@@ -1,7 +1,7 @@
 import {saved,onSwitch,message} from '../downloads/cloud.mjs?v=salt1';
-import {loadGame,loadError} from '../downloads/install.mjs?v=salt6';
+import {loadGame,loadError} from '../downloads/install.mjs?v=salt7';
 import {download as fetchPackage} from './delivery.mjs?v=2';
-import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=6';
+import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=7';
 import {menuMusic} from './music.mjs?v=2';
 import {library,slots,cleanName,describe,decode} from './saves.mjs?v=1';
 
@@ -254,7 +254,7 @@ function showMode(next){
   if(transfer||busy)return;
   const previous=edition;
   edition=next;
-  text('version',edition==='phone'?'Prologue · Full 0.5.9':'Prologue · Web 0.5.9');
+  text('version',edition==='phone'?'Prologue · Full 0.5.10':'Prologue · Web 0.5.10');
   const phone=edition==='phone',ready=phoneState==='ready';
   $('spread').classList.toggle('choosing',!edition);
   for(const id of ['cloud','phone'])$(id).setAttribute('aria-expanded',String(edition===id));
