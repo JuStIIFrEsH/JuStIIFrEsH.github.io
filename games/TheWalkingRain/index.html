@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="tines.svg" type="image/svg+xml">
   <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="title.css?v=score1">
-  <script src="title.js?v=score1" defer></script>
+  <link rel="stylesheet" href="title.css?v=viewer3">
+  <script src="title.js?v=viewer3" defer></script>
 </head>
 <body>
   <div class="landscape">
@@ -36,7 +36,12 @@
         <a class="enter" href="https://walking-rain-observer.lucavi126.workers.dev/" aria-describedby="access">
           <span>Enter World</span>
         </a>
-        <p id="access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Live observer · No sign-in needed</p>
+        <p id="access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Live in browser · No sign-in needed</p>
+        <a class="download" href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.3.0/The-Walking-Rain-0.3.0-Windows-x64.zip" aria-describedby="platform" title="Extract all files, then open The Walking Rain.exe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Download 3D Viewer
+        </a>
+        <p id="platform">Windows x64 · 85 MB ZIP</p>
         <button class="notes" aria-haspopup="dialog" aria-controls="journal" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Z M12 6v14"/></svg>
           Field Notes
@@ -45,10 +50,14 @@
     </div>
   </main>
   <div class="controls">
-    <button id="sound" class="utility" aria-label="Title music" title="A World Unwritten" aria-pressed="false" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v11M8 10l12-3"/><ellipse cx="5" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="14.5" rx="3" ry="2.5"/></svg>
-      <span>Play music</span>
-    </button>
+    <div class="music" hidden>
+      <button id="sound" class="utility" aria-label="Title music" title="A World Unwritten" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6l12-3v11M8 10l12-3"/><ellipse cx="5" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="14.5" rx="3" ry="2.5"/></svg>
+        <span>Play music</span>
+      </button>
+      <input type="range" id="volume" min="0" max="100" step="1" value="56" aria-label="Title music volume">
+      <output for="volume" id="level" aria-live="off">56%</output>
+    </div>
     <button id="motion" class="utility" aria-label="Rain animation" title="Rain animation" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 5v14m6-14v14" stroke-width="2.5"/><path class="off" d="M7 5v14l11-7Z"/></svg>
     </button>

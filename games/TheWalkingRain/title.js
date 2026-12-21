@@ -74,19 +74,52 @@ if (ctx) {
 // Audible autoplay may require a gesture. Keep the invitation visible until
 // playback actually begins, and leave the visual rain switch independent.
 const sound = $('#sound')
+const volume = $('#volume')
+const level = $('#level')
 const enter = $('.enter')
 const score = new Audio()
 score.loop = true
-score.volume = .56
 score.preload = 'none'
 score.src = 'unwritten.mp3'
 const key = 'walking-rain-music'
 let choice = null
-try { choice = localStorage.getItem(key) } catch {}
+let percent = 56
+try {
+  choice = localStorage.getItem(key)
+  const saved = Number(localStorage.getItem(key + '-volume'))
+  if (Number.isInteger(saved) && saved > 0 && saved <= 100) percent = saved
+} catch {}
+// Some mobile browsers keep media volume at the system level.
+let context, gain
+function applyVolume() {
+  const value = choice === 'off' ? 0 : percent
+  volume.value = value
+  level.textContent = value + '%'
+  volume.setAttribute('aria-valuetext', level.textContent)
+  volume.style.setProperty('--level', level.textContent)
+  if (!gain) {
+    try { score.volume = value / 100 } catch {}
+    if (Math.abs(score.volume - value / 100) > .001) {
+      const Context = window.AudioContext || window.webkitAudioContext
+      if (Context) {
+        try {
+          context = new Context()
+          gain = context.createGain()
+          context.createMediaElementSource(score).connect(gain).connect(context.destination)
+        } catch {
+          context?.close().catch(() => {})
+          context = gain = null
+        }
+      }
+    }
+  }
+  if (gain) gain.gain.value = value / 100
+}
 function remember(enabled) {
   choice = enabled ? 'on' : 'off'
   try { localStorage.setItem(key, choice) } catch {}
   enter.hash = 'music=' + choice
+  applyVolume()
 }
 function showMusic(playing, message) {
   sound.setAttribute('aria-pressed', String(playing))
@@ -94,7 +127,9 @@ function showMusic(playing, message) {
   sound.title = (playing ? 'Mute' : 'Play') + ' · A World Unwritten'
 }
 async function playMusic() {
-  if (document.hidden || choice === 'off' || !score.paused) return
+  if (document.hidden || choice === 'off') return
+  if (context?.state === 'suspended') context.resume().catch(() => {})
+  if (!score.paused) return
   try {
     if (score.error) score.load()
     await score.play()
@@ -104,7 +139,19 @@ async function playMusic() {
 }
 if (score.canPlayType('audio/mpeg')) {
   if (choice) enter.hash = 'music=' + choice
-  sound.hidden = false
+  applyVolume()
+  $('.music').hidden = false
+  volume.onclick = playMusic
+  volume.oninput = () => {
+    const value = Number(volume.value)
+    if (value > 0) {
+      percent = value
+      try { localStorage.setItem(key + '-volume', String(percent)) } catch {}
+    }
+    remember(value > 0)
+    if (value > 0) playMusic()
+    else score.pause()
+  }
   score.onplaying = () => showMusic(true)
   score.onpause = () => showMusic(false)
   sound.onclick = () => {
@@ -113,7 +160,7 @@ if (score.canPlayType('audio/mpeg')) {
     else score.pause()
   }
   const unlock = event => {
-    if (!event.target.closest?.('#sound, a') && !event.ctrlKey && !event.metaKey) playMusic()
+    if (!event.target.closest?.('#sound, #volume, a') && !event.ctrlKey && !event.metaKey) playMusic()
   }
   document.addEventListener('click', unlock)
   document.addEventListener('keydown', unlock)
