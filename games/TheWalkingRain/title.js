@@ -1,26 +1,4 @@
 const $ = selector => document.querySelector(selector)
-const journal = $('#journal')
-const pages = [...journal.querySelectorAll('section')]
-let leaf = 0
-function turn(step) {
-  leaf = (leaf + step + pages.length) % pages.length
-  pages.forEach((page, i) => { page.hidden = i !== leaf })
-  $('#folio').textContent = (leaf + 1) + ' / ' + pages.length
-  journal.scrollTop = 0
-}
-if (journal.showModal) {
-  $('.notes').hidden = false
-  $('.notes').onclick = () => journal.showModal()
-  $('#previous').onclick = () => turn(-1)
-  $('#next').onclick = () => turn(1)
-  journal.onkeydown = event => {
-    if (event.key === 'ArrowRight') turn(1)
-    if (event.key === 'ArrowLeft') turn(-1)
-  }
-  journal.onclick = event => {
-    if (event.target === journal) journal.close()
-  }
-}
 
 // A sparse, low-resolution layer of rain. The illustration stays still.
 const canvas = $('canvas')
