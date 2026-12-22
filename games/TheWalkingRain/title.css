@@ -148,8 +148,8 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   #signin { margin-block: 12px 9px }
 }
 #platform { color: #c1cce4; font: 13px/1.4 system-ui, sans-serif }
-#platform a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px }
-#platform a:hover { color: white }
+#platform a, .welcome p a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px }
+#platform a:hover, .welcome p a:hover { color: white }
 .utility, .controls { display: flex; align-items: center; justify-content: center }
 .utility { color: #d8e4fc; gap: .65rem; min-height: 44px; transition: color .2s, text-shadow .2s }
 .utility:hover { color: white; text-shadow: 0 0 14px #96dfff }
