@@ -103,7 +103,7 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   margin: clamp(28px, 6vh, 92px) auto 0;
   gap: clamp(7px, 1.2vh, 14px);
 }
-.actions > a {
+.actions > a, #signin {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,10 +117,35 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   font: 500 clamp(15px, 1.08vw, 20px) var(--display);
   letter-spacing: .045em;
 }
-.actions > a svg { flex: none; color: var(--ice) }
-.actions > a:is(:hover, :focus-visible) { background-color: #577acd36; color: white; text-shadow: 0 0 14px #96dfff }
+.actions > a svg, #signin svg { flex: none; color: var(--ice) }
+:is(.actions > a, #signin):is(:hover, :focus-visible) { background-color: #577acd36; color: white; text-shadow: 0 0 14px #96dfff }
 @media (pointer: coarse) and (hover: none) {
   .actions > .desktop { display: none }
+}
+.welcome {
+  width: min(91%, 422px);
+  margin: clamp(20px, 5vh, 58px) auto 0;
+  background: linear-gradient(135deg, #111a38da, #080c22eb);
+  border: 1px solid #acbbf64d;
+  box-shadow: 0 12px 42px #05082082;
+  border-radius: 18px;
+  padding: 21px clamp(16px, 3vw, 26px) 16px;
+  font: 15px/1.45 system-ui, sans-serif;
+  color: #d3ddf4;
+  text-wrap: pretty;
+}
+.welcome h2 { color: var(--ice); margin: 0 0 12px; font: 500 19px/1.3 var(--display) }
+.welcome p + p { margin-top: 9px }
+#signin { margin-block: 17px 12px; background-color: #748cd622 }
+#access-status { color: #c8c6e7; font-size: 13px }
+.account { min-width: 0; font: 13px/1.4 system-ui, sans-serif }
+#identity { display: inline-flex; gap: 5px; color: var(--ice); max-width: 100%; white-space: nowrap }
+#identity span { overflow: hidden; text-overflow: ellipsis }
+#identity:hover { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 940px), (max-height: 740px) {
+  .welcome { margin-top: 18px; font-size: 14px; padding: 15px }
+  .welcome h2 { font-size: 17px; margin-bottom: 8px }
+  #signin { margin-block: 12px 9px }
 }
 #platform { color: #c1cce4; font: 13px/1.4 system-ui, sans-serif }
 #platform a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px }
@@ -150,7 +175,7 @@ html:has(#game-info[open]) { overflow: hidden }
 #game-info {
   --pad: clamp(16px, 5vw, 30px);
   --gap: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
-  width: min(560px, 100% - 24px);
+  width: min(604px, 100% - 24px);
   max-width: none;
   max-height: none;
   padding: 0;
@@ -197,17 +222,46 @@ html:has(#game-info[open]) { overflow: hidden }
   letter-spacing: .07em;
 }
 .guide h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #cdb8ff99, transparent) }
-.guide dl { margin: 16px 0 0; display: grid; gap: 14px }
-.guide dt { color: var(--ice); font-weight: 600; display: flex; align-items: center; gap: 10px }
-.guide dt svg { flex: none }
-.guide dd { margin: 2px 0 0 30px; font-size: 14px }
+.census {
+  border: 1px solid #86cfff45;
+  background: linear-gradient(135deg, #112b45b3, #11132b99);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.basin-now, #basin-status { display: flex; align-items: center }
+.basin-now { justify-content: space-between; border-bottom: 1px solid #9cbcdb33; padding: 9px 16px }
+#basin-status { gap: 8px; color: #cbc9f9; font-size: 13px; font-weight: 600 }
+#basin-status.live { color: #98f4d5 }
+#basin-status.live::before { content: ""; width: 7px; height: 7px; background: currentColor; border-radius: 50%; box-shadow: 0 0 9px #83ffdc99 }
+#basin-clock { font: 600 16px/1.35 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #f2f8ff }
+.census dl { margin: 14px 0; display: grid; grid-template-columns: 1.15fr 1.2fr .85fr .85fr; text-align: center }
+.census dl div { display: flex; flex-direction: column-reverse; gap: 4px }
+.census dl div + div { border-left: 1px solid #9cbcdb33 }
+.census dd { margin: 0; font: 500 24px/1.1 var(--display); color: var(--ice) }
+.census dt, .basin-note { font-size: 13px; color: #bfcee9 }
+.basin-note { margin-top: 8px; line-height: 1.4 }
+@media (max-width: 460px) {
+  .basin-now { padding: 8px 11px }
+  .census dl { margin: 11px 0 }
+  .census dd { font-size: 21px }
+  .census dt, .basin-note { font-size: 12px }
+}
+@media (max-width: 374px) {
+  .census dl { grid-template-columns: repeat(2, 1fr); row-gap: 12px }
+  .census dl div:nth-child(3) { border: 0 }
+  #basin-clock { font-size: 14px }
+}
+.viewers { margin: 16px 0 0; display: grid; gap: 14px }
+.viewers dt { color: var(--ice); font-weight: 600; display: flex; align-items: center; gap: 10px }
+.viewers dt svg { flex: none }
+.viewers dd { margin: 2px 0 0 30px; font-size: 14px }
 @media (max-width: 460px), (max-height: 640px) {
   .guide { font-size: 14px; line-height: 1.4 }
   .guide header { padding-block: 8px; gap: 8px }
   .guide header img { width: 30px; height: 30px }
   .guide-body { padding-block: 14px 20px }
   .guide h3 { margin-top: 16px; font-size: 15px }
-  .guide dl { margin-top: 12px; gap: 12px }
+  .viewers { margin-top: 12px; gap: 12px }
 }
 .controls {
   right: max(var(--margin), env(safe-area-inset-right));
@@ -272,14 +326,20 @@ html:has(#game-info[open]) { overflow: hidden }
   .landscape img { height: 45svh }
   main { padding-top: 39svh }
 }
+@media (max-height: 710px) {
+  .welcome { padding: 12px; margin-top: 12px; line-height: 1.35 }
+  .welcome p + p { margin-top: 6px }
+  #signin { margin-block: 9px 6px }
+}
 @media (max-height: 620px) and (max-aspect-ratio: 10/9) {
   .landscape img { height: 40svh }
   main { padding-top: 33svh }
+  .welcome { padding-block: 8px; margin-top: 10px }
   .actions { margin-top: 12px; gap: 5px }
-  .actions > a { min-height: 44px }
+  .actions > a, #signin { min-height: 44px }
 }
 @media (max-width: 365px) {
-  .actions > a { font-size: 14px; letter-spacing: .025em }
+  .actions > a, #signin { font-size: 14px; letter-spacing: .025em }
 }
 @media (max-width: 365px), (aspect-ratio > 10/9) and (max-width: 765px) {
   #sound { min-width: 50px; padding: 0 13px }
@@ -289,9 +349,10 @@ html:has(#game-info[open]) { overflow: hidden }
 @media (aspect-ratio > 10/9) and (max-height: 540px) {
   main { padding-block: 56px 12px }
   .back, #info { top: 4px }
+  .welcome { margin-top: 10px; padding-block: 9px }
   .actions { margin-top: 14px; gap: 5px }
   #platform { font-size: 12px }
-  .actions > a { min-height: 44px; font-size: clamp(12px, 2.25vw, 15px); letter-spacing: .025em }
+  .actions > a, #signin { min-height: 44px; font-size: clamp(12px, 2.25vw, 15px); letter-spacing: .025em }
 }
 @media (aspect-ratio > 10/9) and (max-height: 355px) {
   main { padding-block: 42px 4px }
@@ -301,7 +362,7 @@ html:has(#game-info[open]) { overflow: hidden }
 }
 @media (forced-colors: active) {
   .name { color: CanvasText }
-  .actions > a { border: 1px solid LinkText; border-image: none }
+  .actions > a, #signin { border: 1px solid LinkText; border-image: none }
 }
 
 @media (min-aspect-ratio: 10/9) and (max-height: 740px) and (pointer: fine) {

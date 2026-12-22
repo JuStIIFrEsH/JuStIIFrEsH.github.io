@@ -5,12 +5,90 @@ const guide = $('#game-info')
 info.onclick = () => {
   guide.showModal()
   guide.querySelector('.guide-body').scrollTop = 0
+  syncCensus()
 }
 // The panel fills the dialog, so only a backdrop click targets the dialog itself.
 guide.onclick = event => {
   if (event.target === guide) guide.close()
 }
-guide.onclose = () => info.focus({preventScroll: true})
+guide.onclose = () => {
+  stopCensus()
+  info.focus({preventScroll: true})
+}
+
+// Keep the clock moving at the server's rate between small census requests.
+// Stop both timers and discard any pending response when the guide is hidden.
+const fields = ['population', 'settlements', 'births', 'deaths']
+const clock = $('#basin-clock')
+const statusLabel = $('#basin-status')
+const formatNumber = new Intl.NumberFormat('en-US')
+let request, refresh, tick, hasStats = false
+
+function stopCensus() {
+  clearTimeout(refresh)
+  clearTimeout(tick)
+  request?.abort()
+  request = null
+}
+function runClock(data, received) {
+  const [hours, minutes] = data.time.split(':').map(Number)
+  const next = received + data.nextIn
+  function render() {
+    const now = performance.now()
+    const passed = Math.max(0, Math.floor((now - next) / data.delay) + 1)
+    const total = hours * 60 + minutes + passed
+    const two = n => String(n).padStart(2, '0')
+    clock.textContent = 'Day ' + (data.day + Math.floor(total / 1440)) +
+      ' · ' + two(Math.floor(total / 60) % 24) + ':' + two(total % 60)
+    tick = setTimeout(render, Math.max(10, next + passed * data.delay - now))
+  }
+  clearTimeout(tick)
+  render()
+}
+async function syncCensus() {
+  stopCensus()
+  if (!guide.open || document.hidden) return
+  statusLabel.textContent = hasStats ? 'Updating…' : 'Connecting…'
+  statusLabel.classList.remove('live')
+  await readCensus()
+}
+async function readCensus() {
+  const pending = request = new AbortController()
+  const timeout = setTimeout(() => pending.abort(), 10000)
+  let retry = 30000
+  try {
+    const res = await fetch('https://walking-rain-observer.lucavi126.workers.dev/api/stats', {
+      credentials: 'omit', cache: 'no-store', signal: pending.signal
+    })
+    if (!res.ok) throw Error('Census unavailable')
+    const data = await res.json()
+    if (request !== pending) return
+    if (![...fields, 'day', 'delay', 'nextIn'].every(k => Number.isSafeInteger(data[k]) && data[k] >= 0)
+        || !data.day || !data.delay || data.nextIn > data.delay || !/^([01]\d|2[0-3]):[0-5]\d$/.test(data.time)) {
+      throw Error('Incomplete census')
+    }
+    for (const key of fields) $('#' + key).textContent = formatNumber.format(data[key])
+    runClock(data, performance.now())
+    hasStats = true
+    if (statusLabel.textContent !== 'Live') statusLabel.textContent = 'Live'
+    statusLabel.classList.add('live')
+  } catch {
+    if (request !== pending) return
+    clearTimeout(tick)
+    statusLabel.textContent = hasStats ? 'Last known' : 'Unavailable'
+    statusLabel.classList.remove('live')
+    retry = 15000
+  } finally {
+    clearTimeout(timeout)
+    if (request === pending) {
+      request = null
+      refresh = setTimeout(readCensus, retry)
+    }
+  }
+}
+document.addEventListener('visibilitychange', syncCensus)
+window.addEventListener('pagehide', stopCensus)
+window.addEventListener('pageshow', e => { if (e.persisted) syncCensus() })
 
 // A sparse, low-resolution layer of rain. The illustration stays still.
 const canvas = $('canvas')

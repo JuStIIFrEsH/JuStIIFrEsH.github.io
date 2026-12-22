@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#060917">
   <title>The Walking Rain — A World Unwritten</title>
   <meta name="description" content="Watch people wake without memories and learn to survive in Antler Basin, a shared world where giant Carriers bring the rain.">
@@ -15,8 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="tines.svg" type="image/svg+xml">
   <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="title.css?v=info1">
-  <script src="title.js?v=info1" defer></script>
+  <link rel="stylesheet" href="title.css?v=basin1">
+  <script src="title.js?v=basin1" defer></script>
+  <script type="module" src="account.mjs?v=basin1"></script>
 </head>
 <body>
   <div class="landscape">
@@ -36,7 +38,18 @@
         <h1><span class="article">The</span> <span class="name">Walking Rain</span></h1>
         <p class="subtitle">A World Unwritten</p>
       </div>
-      <div class="actions">
+      <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
+        <h2 id="welcome-heading">Why do I need an account?</h2>
+        <p>Sign in to watch or download the Windows viewer. One free account works for every game on this site.</p>
+        <p>Supabase handles sign-in. Everyone watches the same world.</p>
+        <a id="signin" href="../downloads/?next=TheWalkingRain">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h12m-5-5 5 5-5 5"/></svg>
+          Sign in or register
+        </a>
+        <p id="access-status" role="status">Game info and live stats are public.</p>
+        <noscript>Enable JavaScript to sign in and view the live world.</noscript>
+      </section>
+      <div class="actions" hidden>
         <a class="enter" href="https://walking-rain-observer.lucavi126.workers.dev/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><g id="icon-enter"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/></g></svg>
           <span>Low res 2D map view</span>
@@ -54,6 +67,7 @@
           <span>Download full res 3D launcher</span>
         </a>
         <p id="platform">Windows x64 · Auto-updates · <a href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.21.0/The-Walking-Rain-0.21.0-Windows-x64.zip" title="Version 0.21.0 · 177 MB · Extract all files, then open The Walking Rain.exe">Full ZIP</a></p>
+        <div class="account"><a id="identity" href="../downloads/" title="Game library and account settings">Game library · <span></span> ↗</a></div>
       </div>
     </div>
   </main>
@@ -82,18 +96,35 @@
         </form>
       </header>
       <div class="guide-body" tabindex="0">
-        <p>Giant Carriers roam Antler Basin with forests in their antlers. Their rain reshapes rivers and brings dry land to life. People wake without memories. They find water, learn from each other and choose where to build their homes.</p>
-        <p>You’re an observer. Follow anyone to see their actions, thoughts and goals. The world keeps running while you’re away. Each game day lasts two real hours.</p>
+        <section class="census" aria-label="Antler Basin statistics">
+          <div class="basin-now">
+            <span id="basin-status" role="status">Connecting…</span>
+            <span id="basin-clock" role="timer">Day — · —:—</span>
+          </div>
+          <dl>
+            <div><dt>Population</dt><dd id="population">—</dd></div>
+            <div><dt>Settlements</dt><dd id="settlements">—</dd></div>
+            <div><dt>Births</dt><dd id="births">—</dd></div>
+            <div><dt>Deaths</dt><dd id="deaths">—</dd></div>
+          </dl>
+        </section>
+        <p class="basin-note">Only inhabited sites count as settlements. Groups still looking for a home are excluded. Births and deaths are all-time totals.</p>
+        <h3>Life in Antler Basin</h3>
+        <p>Antler Basin spans 15,000 square miles, from mountain lakes to a southern sea. Giant Carriers cross it with forests growing from their antlers. Rain follows them. When they change course, a river can spill over its banks, carve a new channel and turn dry ground into farmland.</p>
+        <p>Scattered groups wake without memories. They don’t know who else is out there, where to find water or even how to fish. One person might learn to twist fibre into cord. Another might shape a hook. If they share what they know, they can try to catch their first fish.</p>
+        <p>Watch a footpath form as people return to a favourite foraging spot. Follow a search party when someone goes missing, or see a group split as food runs short. People can teach skills, write books and pass discoveries on to their children. Death is permanent.</p>
+        <h3>Watching the world</h3>
+        <p>You’re an observer. Select someone to follow their actions, read their thoughts and see which skills they’re practising. Check back later to find out where their choices led. Each game day lasts two real hours, and time keeps moving while you’re away.</p>
         <h3>Choose your view</h3>
         <p>All four views show the same live world.</p>
-        <dl>
+        <dl class="viewers">
           <div>
             <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg>Low res 2D map view</dt>
             <dd>See the whole basin, track settlements and follow one person’s decisions.</dd>
           </div>
           <div>
             <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-mobile"/></svg>Low res 3D first person</dt>
-            <dd>Explore at ground level with touch controls and lighter graphics for phones and tablets.</dd>
+            <dd>Fly over the basin or descend for a closer look. Touch controls and lighter graphics suit phones and tablets.</dd>
           </div>
           <div>
             <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-desktop"/></svg>Full res 3D in browser</dt>

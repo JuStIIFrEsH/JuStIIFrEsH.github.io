@@ -2,6 +2,7 @@ import {accountControls} from './account.mjs?v=salt4';
 import {request,member,saved,remember,forget,valid} from './cloud.mjs?v=1';
 const $=id=>document.getElementById(id);
 const next=new URLSearchParams(location.search).get('next');
+const walkingRain=next?.toLowerCase()==='thewalkingrain';
 const status=text=>{ $('status').textContent=text; };
 const fragment=new URLSearchParams(location.hash.slice(1));
 let invitation=fragment.get('invite');
@@ -22,6 +23,7 @@ function showLibrary(){
   if(next==='tsg')return location.replace('../TheSecondGrave/');
   if(next==='mmxr')return location.replace('../MMXR/');
   if(next?.toLowerCase()==='saltworn')return location.replace('../SaltWorn/');
+  if(walkingRain)return location.replace('../TheWalkingRain/');
   $('heading').textContent='Your games';
   $('login').hidden=true;
   $('library').hidden=false;
@@ -39,6 +41,7 @@ function loginForm(message=''){
   const creating=invitation||signup;
   $('instructions').textContent=invitation?'Set a password with at least '+minimumPasswordLength+' characters.':signup?
     'Use your email and a password of at least '+minimumPasswordLength+' characters.':
+    walkingRain?'Sign in to return to The Walking Rain and choose a view of the shared world.':
     'Choose a game and sync your saves across devices.';
   $('passwordLabel').textContent=creating?'New password':'Password';
   $('password').autocomplete=creating?'new-password':'current-password';
