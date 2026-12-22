@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; connect-src 'self' data: blob: https://vvugwxzzguyrtkyzrreu.supabase.co; worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Final Fantasy Tactics: The Second Grave · Chapter I</title>
 <link rel="icon" href="/assets/site-icon-v12.svg">
-<link rel="stylesheet" href="./style.css?v=fit1">
+<link rel="stylesheet" href="./style.css?v=account1">
 <script src="entry.js?v=fit1"></script>
 </head>
 <body>
@@ -27,8 +27,13 @@
     <section id="panel" aria-label="Game access and profiles">
       <div id="locked">
         <h2>Open Chapter I</h2>
-        <a id="signin" class="primary" style="display:grid;place-items:center" href="../downloads/?next=tsg">Sign in to play</a>
-        <p id="installNote" class="hint" style="margin-top:14px">Sign in or create an account to load the game automatically and sync saves.</p>
+        <div id="installNote">
+          <h3>Why use an account?</h3>
+          <p>Creating an account is free. Use the same account for every game on this site.</p>
+          <p>Sign in to load The Second Grave automatically and sync your saves across devices.</p>
+          <p class="hint"><a href="https://supabase.com/" target="_blank" rel="noopener noreferrer">Supabase</a>, our trusted account manager, handles sign-in.</p>
+        </div>
+        <a id="signin" class="primary" href="../downloads/?next=tsg">Sign in or register</a>
         <button id="again" class="secondary" hidden>Retry download</button>
         <details style="margin-top:18px"><summary style="cursor:pointer">Open a local copy</summary>
         <input id="installer" type="file" hidden>
