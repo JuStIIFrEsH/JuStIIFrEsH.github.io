@@ -11,14 +11,20 @@
 <link rel="canonical" href="https://justiifresh.com/games/SaltWorn/">
 <link rel="icon" href="index.icon.png">
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
-<link rel="stylesheet" href="player.css?v=5">
-<script type="module" src="player.mjs?v=12"></script>
+<link rel="stylesheet" href="player.css?v=6">
+<script type="module" src="player.mjs?v=13"></script>
 </head>
 <body>
 <main id="lobby">
   <nav>
     <a href="../">‹ &nbsp; Games</a>
     <a id="identity" href="../downloads/">Game library ↗</a>
+    <button type="button" id="aboutButton" aria-label="About SaltWorn" aria-haspopup="dialog" aria-controls="about" title="About SaltWorn and ways to play">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.25"/><path d="M10.5 11h1.5v6m-1.5 0h3"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>About</span>
+    </button>
     <button type="button" id="music" aria-label="Menu music" aria-pressed="false" title="Play music" hidden>
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
         <path d="M3 9h4l5-4v14l-5-4H3Z"/>
@@ -36,15 +42,15 @@
       <div id="editions" hidden>
         <div class="actions">
           <button class="primary" id="cloud" type="button" aria-expanded="false" aria-controls="chronicles">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19a5 5 0 0 1-.9-9.92A6.6 6.6 0 0 1 18.5 10a4.5 4.5 0 0 1 0 9Z"/><path fill="currentColor" stroke="none" d="M10 8.7v7.1l5.5-3.55Z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><g id="cloudIcon"><path d="M6.5 19a5 5 0 0 1-.9-9.92A6.6 6.6 0 0 1 18.5 10a4.5 4.5 0 0 1 0 9Z"/><path fill="currentColor" stroke="none" d="M10 8.7v7.1l5.5-3.55Z"/></g></svg>
             Play cloud version
           </button>
           <button class="primary" id="phone" type="button" aria-expanded="false" aria-controls="chronicles">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="1.8" width="13" height="20.4" rx="2.5"/><path d="M12 6v8m-3-3 3 3 3-3m-4 5.4h2"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="phoneIcon"><rect x="5.5" y="1.8" width="13" height="20.4" rx="2.5"/><path d="M12 6v8m-3-3 3 3 3-3m-4 5.4h2"/></g></svg>
             <span id="phoneLabel">Download for phone</span>
           </button>
           <a class="primary" href="windows/SaltWornSetup.msi" download="SaltWornSetup.msi">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><g id="windowsIcon"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></g></svg>
             Download for Windows
           </a>
         </div>
@@ -96,6 +102,30 @@
   </div>
   <footer><span id="version">Prologue &nbsp; · &nbsp; Web 0.5.10</span><a href="THIRD_PARTY_NOTICES.txt">Credits</a></footer>
 </main>
+<dialog id="about" aria-labelledby="aboutTitle" closedby="any">
+  <form method="dialog">
+    <img src="index.icon.png" alt=""><h2 id="aboutTitle">About SaltWorn</h2>
+    <button aria-label="Close About SaltWorn" autofocus>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>
+    </button>
+  </form>
+  <article tabindex="0" aria-labelledby="aboutTitle">
+    <p class="premise">In Orris, salt preserves the last sentence a person heard before death. At the king’s wake, the whole city will hear it too.</p>
+    <p>Lead Captain Mara Venn and her company through three turn-based battles in this tactical RPG. Choose your route and decide whom to protect.</p>
+    <div class="versions">
+      <h3>Ways to play</h3>
+      <dl>
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cloudIcon"/></svg>Cloud</dt>
+        <dd>Play online in your browser with lower visual quality. No installation needed.</dd>
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#phoneIcon"/></svg>Phone</dt>
+        <dd>Download the full-quality game to your browser (about 207 MB) for offline play with touch controls.</dd>
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#windowsIcon"/></svg>Windows</dt>
+        <dd>Install the full-quality PC game on 64-bit Windows 10 or 11. Updates are automatic.</dd>
+      </dl>
+    </div>
+    <p class="shared">All three versions include the same prologue. Sign in with the same account to sync your five save slots.</p>
+  </article>
+</dialog>
 <dialog id="edit">
   <h2 id="ask">Name your chronicle</h2>
   <label for="name">Save name</label><input id="name" maxlength="32" autocomplete="off">
