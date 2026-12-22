@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="tines.svg" type="image/svg+xml">
   <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="title.css?v=launcher1">
-  <script src="title.js?v=viewer3" defer></script>
+  <link rel="stylesheet" href="title.css?v=touch1">
+  <script src="title.js?v=touch1" defer></script>
 </head>
 <body>
   <div class="landscape">
@@ -33,9 +33,12 @@
         <p class="subtitle">A World Unwritten</p>
       </div>
       <div class="actions">
-        <a class="enter" href="https://walking-rain-observer.lucavi126.workers.dev/" aria-describedby="access">
-          <span>Enter World</span>
-        </a>
+        <div class="worlds">
+          <a class="mobile" href="https://walking-rain-observer.lucavi126.workers.dev/3d" aria-describedby="access" title="Explore in 3D with touch or keyboard">
+            <span>Mobile 3D</span>
+          </a>
+          <a class="enter" href="https://walking-rain-observer.lucavi126.workers.dev/" aria-describedby="access"><span>2D World Map</span></a>
+        </div>
         <p id="access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Live in browser · No sign-in needed</p>
         <a class="download" href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.4.0/The-Walking-Rain-Launcher.exe" aria-describedby="platform" title="Open the launcher to install the viewer (123 MB) and get automatic updates">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
@@ -82,6 +85,7 @@
         </section>
         <section hidden>
           <h2>The observer</h2>
+          <p>In Mobile 3D, drag to look around, use the stick to fly and tap a person to follow. Pinch to zoom. Tap the location to visit a camp or a Carrier.</p>
           <p>Point at someone on the map to see their thoughts. Click or tap to keep watching them. Open <em>Learning</em> to see what they’ve tried and what their camp has discovered.</p>
           <p>Everyone watches the same world. You can freeze your own view while the river flows, a fire burns down and a scout makes the long walk home.</p>
         </section>

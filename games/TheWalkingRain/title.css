@@ -98,8 +98,8 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   margin: .6em 0 0 .33em;
 }
 .actions { display: grid; justify-items: center; margin-top: clamp(28px, 6.5vh, 96px) }
-.enter, .download { width: clamp(238px, 20vw, 358px) }
-.enter {
+:is(.enter,.mobile), .download { width: clamp(238px, 20vw, 358px) }
+:is(.enter,.mobile) {
   padding: 5px 0;
   background: linear-gradient(90deg, #80b8ff55, #d9f3ff, #cebfff, #a477fb55);
   clip-path: polygon(0 50%, 15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%);
@@ -109,7 +109,7 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   letter-spacing: .1em;
   transition: background-color .2s;
 }
-.enter::before {
+:is(.enter,.mobile)::before {
   content: "";
   position: absolute;
   inset: 1px 1.4px;
@@ -118,7 +118,7 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   background: radial-gradient(ellipse at bottom, #3d538e, #1b254d 67%, #10172e);
   transition: filter .2s;
 }
-.enter span {
+:is(.enter,.mobile) span {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -127,7 +127,7 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   padding-left: .1em;
   margin-inline: 16px;
 }
-.enter span::before, .enter span::after {
+:is(.enter,.mobile) span::before, :is(.enter,.mobile) span::after {
   content: "";
   width: .31em;
   height: .31em;
@@ -135,8 +135,8 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
   transform: rotate(45deg);
   box-shadow: 0 0 10px #80daff;
 }
-.enter:hover::before, .enter:focus-visible::before { filter: brightness(1.5) }
-.enter:focus-visible { background: white }
+:is(.enter,.mobile):hover::before, :is(.enter,.mobile):focus-visible::before { filter: brightness(1.5) }
+:is(.enter,.mobile):focus-visible { background: white }
 #access, .notes, .utility, .controls { display: flex; align-items: center; justify-content: center }
 #access, #platform { color: #c1cce4; gap: 5px; font: 13px/1.4 system-ui, sans-serif; margin-top: 10px }
 #access svg { width: 14px; height: 14px }
@@ -272,7 +272,7 @@ nav { display: flex; justify-content: space-between; align-items: center; margin
   .actions { margin-top: 14px }
   .download { margin-top: 10px; min-height: 40px; font-size: 14px; width: 216px }
   #platform { margin-top: 4px; font-size: 12px }
-  .enter { font-size: 15px; width: 205px }
+  :is(.enter,.mobile) { font-size: 15px; width: 205px }
   #access { margin-top: 6px; font-size: 12px }
 }
 @media (aspect-ratio > 10/9) and (max-height: 355px) {
@@ -285,5 +285,16 @@ nav { display: flex; justify-content: space-between; align-items: center; margin
 }
 @media (forced-colors: active) {
   .name { color: CanvasText }
-  .enter { clip-path: none; border: 1px solid LinkText }
+  :is(.enter,.mobile) { clip-path: none; border: 1px solid LinkText }
+}
+.worlds { display:flex; width:min(94%, clamp(330px,30vw,460px)); gap:6px; align-items:center; justify-content:center }
+.worlds a { width:50%; font-size:clamp(14px,1.1vw,18px); letter-spacing:.04em }
+.worlds span { margin-inline:12px; min-height:2.75em }
+.worlds .enter::before { background:linear-gradient(110deg, #1d2448ee, #111930e6) }
+.worlds .mobile::before { background:radial-gradient(ellipse at bottom, #5165a5, #293568 68%, #172646) }
+@media (max-width:430px) { .worlds span::before,.worlds span::after { display:none } }
+@media (max-width:355px), (max-height:540px) and (orientation:landscape) {
+  .worlds { width:min(100%,300px); gap:2px }
+  .worlds a { font-size:13px; letter-spacing:.02em }
+  .worlds span::before,.worlds span::after { display:none }
 }

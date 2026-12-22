@@ -77,6 +77,7 @@ const sound = $('#sound')
 const volume = $('#volume')
 const level = $('#level')
 const enter = $('.enter')
+const mobile = $('.mobile')
 const score = new Audio()
 score.loop = true
 score.preload = 'none'
@@ -118,7 +119,7 @@ function applyVolume() {
 function remember(enabled) {
   choice = enabled ? 'on' : 'off'
   try { localStorage.setItem(key, choice) } catch {}
-  enter.hash = 'music=' + choice
+  mobile.hash = enter.hash = 'music=' + choice
   applyVolume()
 }
 function showMusic(playing, message) {
@@ -138,7 +139,7 @@ async function playMusic() {
   }
 }
 if (score.canPlayType('audio/mpeg')) {
-  if (choice) enter.hash = 'music=' + choice
+  if (choice) mobile.hash = enter.hash = 'music=' + choice
   applyVolume()
   $('.music').hidden = false
   volume.onclick = playMusic
