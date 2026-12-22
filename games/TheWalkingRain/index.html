@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060917">
   <title>The Walking Rain — A World Unwritten</title>
-  <meta name="description" content="Watch ten settlements grow across nine shifting habitats in Antler Basin. Follow the rain carriers and the people learning to live in their wake.">
+  <meta name="description" content="Watch people wake without memories and learn to survive in Antler Basin, a shared world where giant Carriers bring the rain.">
   <link rel="canonical" href="https://justiifresh.com/games/TheWalkingRain/">
   <meta property="og:title" content="The Walking Rain — A World Unwritten">
-  <meta property="og:description" content="A forest walks through Antler Basin. Where its rain falls, ten communities begin to build a world.">
+  <meta property="og:description" content="Watch people wake without memories and learn to survive in Antler Basin, a shared world where giant Carriers bring the rain.">
   <meta property="og:url" content="https://justiifresh.com/games/TheWalkingRain/">
   <meta property="og:image" content="https://justiifresh.com/games/TheWalkingRain/carrier.webp">
   <meta property="og:image:alt" content="Two travelers watch a colossal stag carrying a forest through the blue mist of Antler Basin.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="tines.svg" type="image/svg+xml">
   <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="title.css?v=menu2">
-  <script src="title.js?v=menu2" defer></script>
+  <link rel="stylesheet" href="title.css?v=info1">
+  <script src="title.js?v=info1" defer></script>
 </head>
 <body>
   <div class="landscape">
@@ -26,6 +26,10 @@
   <a class="back utility" href="/games/">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Games
   </a>
+  <button type="button" id="info" class="utility" aria-haspopup="dialog" aria-controls="game-info">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10.5 11h1.6v5.5M10 16.5h4.2M12 7.3v.2" stroke-width="2"/></svg>
+    Game info
+  </button>
   <main>
     <div class="menu">
       <div class="wordmark">
@@ -34,19 +38,19 @@
       </div>
       <div class="actions">
         <a class="enter" href="https://walking-rain-observer.lucavi126.workers.dev/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g id="icon-enter"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/></g></svg>
           <span>Low res 2D map view</span>
         </a>
         <a class="mobile" href="https://walking-rain-observer.lucavi126.workers.dev/3d">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g id="icon-mobile"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></g></svg>
           <span>Low res 3D first person</span>
         </a>
         <a class="desktop" href="https://walking-rain-observer.lucavi126.workers.dev/desktop" title="Play with a keyboard and mouse">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g id="icon-desktop"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></g></svg>
           <span>Full res 3D in browser</span>
         </a>
         <a class="download" href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.21.0/The-Walking-Rain-Launcher.exe" aria-describedby="platform" title="Open the launcher to install the viewer (177 MB) and get automatic updates">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g id="icon-download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></g></svg>
           <span>Download full res 3D launcher</span>
         </a>
         <p id="platform">Windows x64 · Auto-updates · <a href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.21.0/The-Walking-Rain-0.21.0-Windows-x64.zip" title="Version 0.21.0 · 177 MB · Extract all files, then open The Walking Rain.exe">Full ZIP</a></p>
@@ -66,5 +70,42 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 5v14m6-14v14" stroke-width="2.5"/><path class="off" d="M7 5v14l11-7Z"/></svg>
     </button>
   </div>
+  <dialog id="game-info" aria-labelledby="info-heading">
+    <div class="guide">
+      <header>
+        <img src="tines.svg" width="38" height="38" alt="">
+        <h2 id="info-heading">The Walking Rain</h2>
+        <form method="dialog">
+          <button class="utility" aria-label="Close game info" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </form>
+      </header>
+      <div class="guide-body" tabindex="0">
+        <p>Giant Carriers roam Antler Basin with forests in their antlers. Their rain reshapes rivers and brings dry land to life. People wake without memories. They find water, learn from each other and choose where to build their homes.</p>
+        <p>You’re an observer. Follow anyone to see their actions, thoughts and goals. The world keeps running while you’re away. Each game day lasts two real hours.</p>
+        <h3>Choose your view</h3>
+        <p>All four views show the same live world.</p>
+        <dl>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg>Low res 2D map view</dt>
+            <dd>See the whole basin, track settlements and follow one person’s decisions.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-mobile"/></svg>Low res 3D first person</dt>
+            <dd>Explore at ground level with touch controls and lighter graphics for phones and tablets.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-desktop"/></svg>Full res 3D in browser</dt>
+            <dd>Fly with a keyboard and mouse in a desktop browser. Requires WebGL 2.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-download"/></svg>Download full res 3D launcher</dt>
+            <dd>Install the Windows x64 viewer with automatic updates. The full ZIP bundles the viewer and launcher.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

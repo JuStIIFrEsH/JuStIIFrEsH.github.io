@@ -1,5 +1,17 @@
 const $ = selector => document.querySelector(selector)
 
+const info = $('#info')
+const guide = $('#game-info')
+info.onclick = () => {
+  guide.showModal()
+  guide.querySelector('.guide-body').scrollTop = 0
+}
+// The panel fills the dialog, so only a backdrop click targets the dialog itself.
+guide.onclick = event => {
+  if (event.target === guide) guide.close()
+}
+guide.onclose = () => info.focus({preventScroll: true})
+
 // A sparse, low-resolution layer of rain. The illustration stays still.
 const canvas = $('canvas')
 const ctx = canvas.getContext('2d')
@@ -140,7 +152,7 @@ if (score.canPlayType('audio/mpeg')) {
     else score.pause()
   }
   const unlock = event => {
-    if (!event.target.closest?.('#sound, #volume, a') && !event.ctrlKey && !event.metaKey) playMusic()
+    if (!event.target.closest?.('#sound, #volume, #info, #game-info, a') && !event.ctrlKey && !event.metaKey) playMusic()
   }
   document.addEventListener('click', unlock)
   document.addEventListener('keydown', unlock)

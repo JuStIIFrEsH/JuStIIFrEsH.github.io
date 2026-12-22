@@ -129,12 +129,85 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
 .utility { color: #d8e4fc; gap: .65rem; min-height: 44px; transition: color .2s, text-shadow .2s }
 .utility:hover { color: white; text-shadow: 0 0 14px #96dfff }
 .utility { min-width: 44px; text-shadow: 0 1px 4px #040518 }
-.back, .controls { position: absolute; z-index: 1 }
-.back {
+.back, #info, .controls { position: absolute; z-index: 1 }
+.back { left: max(var(--margin), env(safe-area-inset-left)) }
+.back, #info {
   top: max(14px, 3.2vh, env(safe-area-inset-top));
-  left: max(var(--margin), env(safe-area-inset-left));
   font: 500 14px var(--display);
   letter-spacing: .085em;
+}
+#info {
+  -webkit-tap-highlight-color: transparent;
+  right: max(var(--margin), env(safe-area-inset-right));
+  gap: .5rem;
+  background: #04091db8;
+  border: 1px solid #b9cdff73;
+  border-radius: 24px;
+  padding: 0 16px 0 12px;
+}
+#info:active, #info:hover, .guide button:hover { background: #171f3ce6; border-color: var(--ice) }
+html:has(#game-info[open]) { overflow: hidden }
+#game-info {
+  --pad: clamp(16px, 5vw, 30px);
+  --gap: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  width: min(560px, 100% - 24px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  color: #eaf2ff;
+  border: 1px solid #adcbff73;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 85% 0, #30285288, transparent 55%), linear-gradient(155deg, #121f3b, #070b1e 72%);
+  box-shadow: 0 24px 80px #000a;
+}
+#game-info::backdrop { background: #000419b8; backdrop-filter: blur(5px) }
+.guide {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 26px);
+  max-height: calc(100dvh - 2 * var(--gap) - 2px);
+  font: 15px/1.48 system-ui, sans-serif;
+  color: #cedaf1;
+}
+.guide header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px calc(var(--pad) - 8px) 14px var(--pad);
+  border-bottom: 1px solid #bbd5ff33;
+}
+.guide h2, .guide h3 {
+  color: #f3f6ff;
+  margin: 0;
+  font: 500 clamp(18px, 5.6vw, 26px)/1.25 var(--display);
+}
+.guide form { margin-left: auto }
+.guide button { border-radius: 50%; border: 1px solid #b9cdff52 }
+.guide-body { overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--pad) 24px; scrollbar-color: #849cc0 transparent }
+.guide-body:focus-visible { outline-offset: -3px }
+.guide p + p { margin-top: .75em }
+.guide h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 4px;
+  color: #e0d5ff;
+  font-size: 17px;
+  letter-spacing: .07em;
+}
+.guide h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #cdb8ff99, transparent) }
+.guide dl { margin: 16px 0 0; display: grid; gap: 14px }
+.guide dt { color: var(--ice); font-weight: 600; display: flex; align-items: center; gap: 10px }
+.guide dt svg { flex: none }
+.guide dd { margin: 2px 0 0 30px; font-size: 14px }
+@media (max-width: 460px), (max-height: 640px) {
+  .guide { font-size: 14px; line-height: 1.4 }
+  .guide header { padding-block: 8px; gap: 8px }
+  .guide header img { width: 30px; height: 30px }
+  .guide-body { padding-block: 14px 20px }
+  .guide h3 { margin-top: 16px; font-size: 15px }
+  .guide dl { margin-top: 12px; gap: 12px }
 }
 .controls {
   right: max(var(--margin), env(safe-area-inset-right));
@@ -215,14 +288,14 @@ h1 { font-size: min(5.63vw, 11vh); font-weight: inherit; line-height: 1.16 }
 }
 @media (aspect-ratio > 10/9) and (max-height: 540px) {
   main { padding-block: 56px 12px }
-  .back { top: 4px }
+  .back, #info { top: 4px }
   .actions { margin-top: 14px; gap: 5px }
   #platform { font-size: 12px }
   .actions > a { min-height: 44px; font-size: clamp(12px, 2.25vw, 15px); letter-spacing: .025em }
 }
 @media (aspect-ratio > 10/9) and (max-height: 355px) {
   main { padding-block: 42px 4px }
-  .back { top: 0 }
+  .back, #info { top: 0 }
   .actions { margin-top: 8px }
   .controls { bottom: 8px }
 }
