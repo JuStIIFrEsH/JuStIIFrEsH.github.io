@@ -43,6 +43,8 @@ h2{font-weight:normal;letter-spacing:.05em;font-size:1.6rem;color:var(--gold)}
 .sub,small,.slot p,#info,#sync,#toolbar{font:14px/1.5 system-ui,sans-serif}
 .sub{margin:.45rem 0 1rem;color:#f0d8bb}
 #chronicles{scroll-margin-top:1rem}
+#intro h3{margin:1rem 0 .35rem;color:var(--sea);font:normal 1.12rem/1.3 Georgia,serif}
+#intro p{text-wrap:pretty}
 #heading:focus{outline:none}
 #close,#about button{display:grid;place-items:center;margin-left:auto;min-width:44px;min-height:44px;padding:0;background:transparent;border-color:transparent}
 #close:hover,#about button:hover{color:white;border-color:var(--fine)}

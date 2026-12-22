@@ -5,7 +5,7 @@ import {download} from './delivery.mjs?v=2';
 // by hash, so an interruption leaves the previous offline installation intact.
 const release='d14673c6e01e';
 const store='saltworn-local-e0f836528232',shell='saltworn-shell-e0f836528232-1';
-const menuFiles=['./','delivery.mjs?v=2','player.css?v=6','player.mjs?v=15','phone.mjs?v=10','music.mjs?v=2',
+const menuFiles=['./','delivery.mjs?v=2','player.css?v=7','player.mjs?v=16','phone.mjs?v=11','music.mjs?v=2',
   'phone.json?v='+release,'../downloads/files.mjs?v=salt7','../downloads/install.mjs?v=salt7'];
 const shellFiles=[
   'index.icon.png','index.apple-touch-icon.png','title.png','harbor.png',
