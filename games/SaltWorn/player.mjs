@@ -1,7 +1,7 @@
 import {saved,onSwitch,message} from '../downloads/cloud.mjs?v=salt1';
 import {loadGame,loadError} from '../downloads/install.mjs?v=salt7';
 import {download as fetchPackage} from './delivery.mjs?v=2';
-import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=8';
+import {installPhone,localStatus,readPhone,removePhone,phoneError} from './phone.mjs?v=9';
 import {menuMusic} from './music.mjs?v=2';
 import {library,slots,cleanName,describe,decode} from './saves.mjs?v=1';
 
