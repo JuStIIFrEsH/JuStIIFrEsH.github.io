@@ -20,12 +20,39 @@ async function showViewers() {
     actions.hidden = false
     localStorage.setItem('jf.rain.observer', 'active')
     identify()
+    checkAdmin()
   } catch (error) {
     status.textContent = [401, 403].includes(error.status)
       ? 'Your session has expired. Please sign in again.'
       : 'Couldn’t check your account. Check your connection and reload.'
   }
 }
+
+async function adminRead(name,body){
+  const token=(await valid(userId)).access_token
+  const result=await (await request('/rest/v1/rpc/'+name,{method:'POST',token,body})).json()
+  if(saved()?.user?.id!==userId)throw Object.assign(Error(),{status:401})
+  return result
+}
+let showAdmin
+function denyAdmin(){
+  document.getElementById('admin-button')?.remove()
+  document.getElementById('rain-admin')?.close()
+}
+async function checkAdmin(){
+  try{
+    if(await adminRead('rain_is_admin',{})!==true)return denyAdmin()
+    const {adminPanel}=await import('./admin.mjs?v=1')
+    if(saved()?.user?.id!==userId||document.getElementById('admin-button'))return
+    showAdmin??=adminPanel(adminRead,denyAdmin)
+    const button=document.createElement('button')
+    button.id='admin-button'
+    button.textContent='Admin'
+    button.onclick=showAdmin
+    document.getElementById('windows').after(button)
+  }catch{denyAdmin()}
+}
+window.addEventListener('pagehide',denyAdmin)
 
 const label = document.getElementById('observer')
 const connect = document.getElementById('windows')
@@ -74,6 +101,7 @@ window.addEventListener('pageshow', event => {
   if (event.persisted && !actions.hidden) {
     launching = false
     identify()
+    checkAdmin()
   }
 })
 
