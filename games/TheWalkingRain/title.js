@@ -230,7 +230,7 @@ if (score.canPlayType('audio/mpeg')) {
     else score.pause()
   }
   const unlock = event => {
-    if (!event.target.closest?.('#sound, #volume, #info, #game-info, a') && !event.ctrlKey && !event.metaKey) playMusic()
+    if (!event.target.closest?.('#sound, #volume, #info, #game-info, #windows, #link-viewer, a') && !event.ctrlKey && !event.metaKey) playMusic()
   }
   document.addEventListener('click', unlock)
   document.addEventListener('keydown', unlock)

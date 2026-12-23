@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="tines.svg" type="image/svg+xml">
   <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="title.css?v=basin2">
-  <script src="title.js?v=basin1" defer></script>
-  <script type="module" src="account.mjs?v=basin1"></script>
+  <link rel="stylesheet" href="title.css?v=observer1">
+  <script src="title.js?v=observer1" defer></script>
+  <script type="module" src="account.mjs?v=observer1"></script>
 </head>
 <body>
   <div class="landscape">
@@ -40,7 +40,7 @@
       </div>
       <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
         <h2 id="welcome-heading">Why do I need an account?</h2>
-        <p>Sign in to watch or download the Windows viewer. One free account works for every game on this site.</p>
+        <p>One free account works across this site. In The Walking Rain, you get a unique observer ID and return to your last location.</p>
         <p><a href="https://supabase.com/" target="_blank" rel="noopener noreferrer">Supabase</a> handles sign-in. Everyone watches the same world.</p>
         <a id="signin" href="../downloads/?next=TheWalkingRain">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h12m-5-5 5 5-5 5"/></svg>
@@ -62,15 +62,24 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><g id="icon-desktop"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></g></svg>
           <span>Full res 3D in browser</span>
         </a>
-        <a class="download" href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.21.0/The-Walking-Rain-Launcher.exe" aria-describedby="platform" title="Open the launcher to install the viewer (177 MB) and get automatic updates">
+        <a class="download" href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.22.0/The-Walking-Rain-Launcher.exe" aria-describedby="platform" title="Open the launcher to install the viewer (178 MB) and get automatic updates">
           <svg viewBox="0 0 24 24" aria-hidden="true"><g id="icon-download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></g></svg>
           <span>Download full res 3D launcher</span>
         </a>
-        <p id="platform">Windows x64 · Auto-updates · <a href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.21.0/The-Walking-Rain-0.21.0-Windows-x64.zip" title="Version 0.21.0 · 177 MB · Extract all files, then open The Walking Rain.exe">Full ZIP</a></p>
+        <p id="platform">Windows x64 · Auto-updates · <a href="https://github.com/JuStIIFrEsH/JuStIIFrEsH.github.io/releases/download/walking-rain-v0.22.0/The-Walking-Rain-0.22.0-Windows-x64.zip" title="Version 0.22.0 · 178 MB · Extract all files, then open The Walking Rain.exe">Full ZIP</a></p>
+        <div class="account"><span id="observer" role="status">Finding observer…</span> · <button type="button" id="windows">Link Windows</button></div>
         <div class="account"><a id="identity" href="../downloads/" title="Game library and account settings">Game library · <span></span> ↗</a></div>
       </div>
     </div>
   </main>
+  <dialog id="link-viewer" aria-labelledby="link-heading">
+    <h2 id="link-heading">Link Windows</h2>
+    <p>Copy this code on your PC. In the Windows viewer, open the Esc menu and choose <strong>Paste link code</strong>.</p>
+    <p>Your viewer will resume at your account’s last position and save future visits there. On a shared PC, choose <strong>Unlink account</strong> before leaving.</p>
+    <input id="code" aria-label="One-time Windows link code" readonly spellcheck="false">
+    <p id="link-status" role="status"></p>
+    <form method="dialog"><button id="copy" type="button" disabled>Copy code</button><button>Close</button></form>
+  </dialog>
   <div class="controls">
     <div class="music" hidden>
       <button id="sound" class="utility" aria-label="Title music" title="A World Unwritten" aria-pressed="false">
@@ -117,6 +126,7 @@
         <p>You’re an observer. Select someone to follow their actions, read their thoughts and see which skills they’re practising. Check back later to find out where their choices led. Each game day lasts two real hours, and time keeps moving while you’re away.</p>
         <h3>Choose your view</h3>
         <p>All four views show the same live world.</p>
+        <p>Your observer ID belongs to your account. The map and both browser viewers remember your last location. Choose Link Windows to share it with the downloadable viewer.</p>
         <dl class="viewers">
           <div>
             <dt><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-enter"/></svg>Low res 2D map view</dt>

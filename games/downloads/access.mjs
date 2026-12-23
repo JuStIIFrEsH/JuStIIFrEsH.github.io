@@ -59,7 +59,13 @@ function signOut(message=''){
   session=null;
   $('email').value='';
   loginForm(message);
-  if(token)request('/auth/v1/logout?scope=local',{token,method:'POST'}).catch(()=>{});
+  if(token){
+    if(localStorage.getItem('jf.rain.observer')==='active'){
+      localStorage.removeItem('jf.rain.observer');
+      request('/rest/v1/rpc/rain_launch',{token,method:'POST',body:{p_action:'logout'}}).catch(()=>{});
+    }
+    request('/auth/v1/logout?scope=local',{token,method:'POST'}).catch(()=>{});
+  }
 }
 $('logout').onclick=()=>signOut();
 window.addEventListener('pagehide',()=>{session=null;loginForm();});

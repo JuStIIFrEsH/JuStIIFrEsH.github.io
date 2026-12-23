@@ -369,3 +369,23 @@ html:has(#game-info[open]) { overflow: hidden }
   main { padding-block: 54px 14px }
   .actions { margin-top: 20px }
 }
+
+#observer { color: #c0cbe4; font-variant-numeric: tabular-nums }
+#windows { padding: 5px 2px; color: var(--ice); text-decoration: underline; text-underline-offset: 3px }
+#link-viewer {
+  width: min(430px, 94vw);
+  padding: clamp(16px, 5vw, 28px);
+  color: #ecf4ff;
+  border: 1px solid #adcbff73;
+  border-radius: 18px;
+  font: 15px/1.5 system-ui, sans-serif;
+  background: linear-gradient(155deg, #182743, #070b1e);
+}
+#link-viewer::backdrop { background: #000419b8; backdrop-filter: blur(5px) }
+#link-viewer h2 { margin: 0; font: 22px var(--display) }
+#link-viewer p { margin: 14px 0; color: #cad6ed }
+#link-viewer input { width: 100%; background: #070e20; border: 1px solid #52638c; padding: 11px 8px; border-radius: 8px; font: 14px monospace }
+#link-viewer form { display: flex; gap: 10px }
+#link-viewer button { flex: 1; min-height: 44px; padding: 8px; border: 1px solid #52638c; border-radius: 8px }
+#link-viewer #copy { background: #304875; border-color: #94bcf8 }
+#link-viewer button:disabled { opacity: .5 }
