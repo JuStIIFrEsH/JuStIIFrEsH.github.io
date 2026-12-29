@@ -39,16 +39,15 @@ async function exit(){
     }
   }finally{location.replace('./');}
 }
-function library(file){
+function savedLocalGame(){
   return new Promise((resolve,reject)=>{
     const req=indexedDB.open('mmxr-private-player',1);
     req.onupgradeneeded=()=>req.result.createObjectStore('games');
     req.onerror=()=>reject(req.error);
     req.onsuccess=()=>{
       const db=req.result;
-      const tx=db.transaction('games',file?'readwrite':'readonly');
-      const store=tx.objectStore('games');
-      const op=file?store.put(file,'pack'):store.get('pack');
+      const tx=db.transaction('games','readonly');
+      const op=tx.objectStore('games').get('pack');
       tx.oncomplete=()=>{db.close();resolve(op.result);};
       tx.onabort=()=>{db.close();reject(tx.error);};
     };
@@ -68,10 +67,10 @@ async function loadEngine(){
     document.head.append(script);
   });
 }
-async function play(getFile,save=false){
+async function play(getFile){
   if(pending)return;
   pending=true;
-  el('choose').disabled=el('play').disabled=true;
+  el('play').disabled=true;
   try{
     const file=await getFile();
     if(!file)return;
@@ -80,14 +79,10 @@ async function play(getFile,save=false){
     const missing=Engine.getMissingFeatures({threads:false});
     if(missing.length)throw Error(missing.join(' · '));
     inform('Checking game file…');
-    if(file.size!==86450817)throw Error('Choose Regenesis.pck or sign in to load the game automatically.');
+    if(file.size!==86450817)throw Error('This game file is incomplete. Sign in to load a fresh copy.');
     const buffer=await file.arrayBuffer();
     const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),n=>n.toString(16).padStart(2,'0')).join('');
     if(actual!==packDigest)throw Error('This file does not match the browser build. Sign in to fetch the current game.');
-    if(save){
-      try{await library(file);}
-      catch{el('remember').checked=false;}
-    }
     if(user){
       if(!Engine.profileStorage)throw Error('Reload to update the player.');
       await reserve();
@@ -122,23 +117,17 @@ async function play(getFile,save=false){
     inform('Could not start. '+(e.message||String(e)));
   }finally{
     if(!running){
-      el('choose').disabled=el('play').disabled=false;
+      el('play').disabled=false;
       pending=false;
     }
   }
 }
-el('choose').onclick=()=>el('file').click();
-el('file').onchange=()=>{
-  const file=el('file').files[0];
-  el('file').value='';
-  if(file)play(()=>file,el('remember').checked);
-};
 el('play').onclick=()=>play(async()=>{
   if(user){
     try{return await loadGame(1,user.id,inform);}
     catch(e){inform(loadError(e));return null;}
   }
-  const file=await library().catch(()=>null);
+  const file=await savedLocalGame().catch(()=>null);
   if(!file)location.assign(el('member').href);
   return file;
 });
