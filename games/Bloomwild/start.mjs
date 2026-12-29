@@ -52,20 +52,20 @@ animate(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.conn
 $('info').onclick=()=>$('guide').showModal();
 // One player survives the transition from the landing page into Unity.
 const theme=$('theme'),music=$('music'),musicKey='jf.bloomwild.music';
-let enabled=localStorage.getItem(musicKey)!=='off',atTitle=true,started=false,fade;
+let enabled=localStorage.getItem(musicKey)!=='off',atTitle=true,fade;
 function musicLabel(){
-  const on=enabled&&started&&!theme.paused;
+  const on=enabled&&!theme.paused;
   music.setAttribute('aria-pressed',String(on));
   music.querySelector('span').textContent=on?'Mute music':'Play music';
 }
 function soundtrack(){
   cancelAnimationFrame(fade);
-  const play=enabled&&started&&atTitle&&!document.hidden;
+  const play=enabled&&atTitle&&!document.hidden;
   if(document.hidden||!enabled){
     theme.pause();musicLabel();return;
   }
   if(play&&theme.paused){
-    theme.volume=0;
+    theme.volume=.01;
     theme.play().catch(musicLabel);
   }
   const from=theme.volume,to=play?.63:0,start=performance.now();
@@ -82,7 +82,7 @@ window.bloomTitle=action=>{
   if(action<0)return Number(enabled);
   if(action<2)atTitle=!!action;
   else{
-    started=true;enabled=action===3;
+    enabled=action===3;
     localStorage.setItem(musicKey,enabled?'on':'off');
   }
   soundtrack();
@@ -91,10 +91,18 @@ window.bloomTitle=action=>{
 music.onclick=()=>window.bloomTitle(theme.paused?3:2);
 document.addEventListener('visibilitychange',soundtrack);
 addEventListener('pagehide',()=>{cancelAnimationFrame(fade);theme.pause()});
-addEventListener('pointerdown',()=>{
-  if(enabled&&started&&atTitle&&theme.paused&&$('title').hidden)soundtrack();
+// A blocked autoplay attempt is temporary. Only explicit toggles change the preference.
+function resumeTheme(event){
+  if(enabled&&atTitle&&theme.paused&&!music.contains(event.target))soundtrack();
+}
+addEventListener('click',resumeTheme,true);
+addEventListener('keydown',resumeTheme,true);
+addEventListener('storage',event=>{
+  if(event.key!==musicKey)return;
+  enabled=event.newValue!=='off';
+  soundtrack();
 });
-if(localStorage.getItem(musicKey)==='on'){started=true;soundtrack()}
+soundtrack();
 let syncTimer;
 function notify(text){
   clearTimeout(syncTimer);$('sync').textContent=text;
@@ -179,7 +187,6 @@ async function prepare(){
   status('');
   $('play').disabled=false;
   $('play').onclick=async()=>{
-    started=true;soundtrack();
     const other=current();
     if(other&&other!==tab&&other!==takeover){
       takeover=other;
