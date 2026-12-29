@@ -119,14 +119,40 @@
       gap: clamp(14px, 2vw, 22px);
     }
 
+    .glass-panel {
+      display: grid;
+      align-content: start;
+      gap: clamp(12px, 1.5vw, 18px);
+      min-width: 0;
+      padding: clamp(12px, 1.8vw, 24px);
+      border: 1px solid rgba(125, 211, 252, .16);
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(88,217,255,.028), transparent 38%),
+        linear-gradient(315deg, rgba(166,108,255,.022), transparent 46%),
+        rgba(5, 9, 16, .24);
+      box-shadow:
+        0 24px 70px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.03);
+      -webkit-backdrop-filter: blur(8px) saturate(108%);
+      backdrop-filter: blur(8px) saturate(108%);
+    }
+
+    .panel-title {
+      margin: 0 0 2px;
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      line-height: 1.2;
+      letter-spacing: -.03em;
+    }
+
     .game {
       position: relative;
       isolation: isolate;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      min-height: 230px;
-      aspect-ratio: 1.94;
+      min-height: 190px;
+      aspect-ratio: 2.1;
       width: 100%;
       overflow: hidden;
       padding: clamp(20px, 2.4vw, 30px);
@@ -175,7 +201,7 @@
       background: currentColor;
     }
 
-    h2 {
+    .game h3 {
       margin: 8px 0 5px;
       font-size: clamp(1.45rem, 2.8vw, 2rem);
       line-height: 1.1;
@@ -223,7 +249,7 @@
       header { padding: 14px 0; }
       h1 { margin-top: 20px; font-size: 3.2rem; }
       p { margin: 6px 0 18px; }
-      .game { max-height: 32vh; padding-bottom: 20px; }
+      .game { padding-bottom: 20px; }
       .game::after { bottom: 28px; }
     }
 
@@ -231,6 +257,7 @@
       header, main { max-width: 540px; }
       header { padding: 14px 0; }
       .games { grid-template-columns: minmax(0, 1fr); }
+      .glass-panel { border-radius: 20px; }
       .game { min-height: 214px; }
       p { font-size: .95rem; margin-bottom: 20px; }
     }
@@ -269,35 +296,41 @@
     <h1>Games</h1>
     <p>One free account works across all games.</p>
     <nav class="games" aria-label="Games">
-      <a class="game" href="/games/Bloomwild/" style="--accent: #ffe3a0; --focus: 58% top">
-        <img src="/assets/bloomwild-title.webp" alt="">
-        <span class="genre">Creature RPG</span>
-        <h2>Bloomwild</h2>
-      </a>
-      <a class="game" href="/games/MMXR/" style="--accent: #d7b7ff; --focus: 68% top">
-        <img src="/assets/mmxr.webp" alt="">
-        <span class="genre">MMX:R</span>
-        <h2>Mega Man X Regenesis</h2>
-        <span class="subtitle">Keyboard and touch controls</span>
-      </a>
-      <a class="game" href="/games/SaltWorn/" style="--accent: #ffcf87; --focus: 30% top">
-        <img src="/assets/saltworn.webp" alt="">
-        <span class="genre">Tactical mystery</span>
-        <h2>SaltWorn</h2>
-        <span class="subtitle">The Seventh Bell</span>
-      </a>
-      <a class="game" href="/games/TheSecondGrave/" style="--accent: #ffb4a8; --focus: 76% top">
-        <img src="/assets/second-grave.webp" alt="">
-        <span class="genre">Final Fantasy Tactics</span>
-        <h2>The Second Grave</h2>
-        <span class="subtitle">Chapter I · A Widow’s Wage</span>
-      </a>
-      <a class="game" href="/games/TheWalkingRain/" style="--accent: #93e3ff; --focus: 62% top">
-        <img src="/assets/walking-rain.webp" alt="">
-        <span class="genre">World simulation</span>
-        <h2>The Walking Rain</h2>
-        <span class="subtitle">A World Unwritten</span>
-      </a>
+      <section class="glass-panel" aria-labelledby="fresh-games">
+        <h2 class="panel-title" id="fresh-games">Fresh Games</h2>
+        <a class="game" href="/games/Bloomwild/" style="--accent: #ffe3a0; --focus: 58% top">
+          <img src="/assets/bloomwild-title.webp" alt="">
+          <span class="genre">Creature RPG</span>
+          <h3>Bloomwild</h3>
+        </a>
+        <a class="game" href="/games/SaltWorn/" style="--accent: #ffcf87; --focus: 30% top">
+          <img src="/assets/saltworn.webp" alt="">
+          <span class="genre">Tactical mystery</span>
+          <h3>SaltWorn</h3>
+          <span class="subtitle">The Seventh Bell</span>
+        </a>
+        <a class="game" href="/games/TheWalkingRain/" style="--accent: #93e3ff; --focus: 62% top">
+          <img src="/assets/walking-rain.webp" alt="">
+          <span class="genre">World simulation</span>
+          <h3>The Walking Rain</h3>
+          <span class="subtitle">A World Unwritten</span>
+        </a>
+      </section>
+      <section class="glass-panel" aria-labelledby="fresh-remakes">
+        <h2 class="panel-title" id="fresh-remakes">Fresh Remakes</h2>
+        <a class="game" href="/games/MMXR/" style="--accent: #d7b7ff; --focus: 68% top">
+          <img src="/assets/mmxr.webp" alt="">
+          <span class="genre">MMX:R</span>
+          <h3>Mega Man X Regenesis</h3>
+          <span class="subtitle">Keyboard and touch controls</span>
+        </a>
+        <a class="game" href="/games/TheSecondGrave/" style="--accent: #ffb4a8; --focus: 76% top">
+          <img src="/assets/second-grave.webp" alt="">
+          <span class="genre">Final Fantasy Tactics</span>
+          <h3>The Second Grave</h3>
+          <span class="subtitle">Chapter I · A Widow’s Wage</span>
+        </a>
+      </section>
     </nav>
   </main>
 </body>
