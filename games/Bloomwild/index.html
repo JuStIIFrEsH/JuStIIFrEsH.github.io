@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://justiifresh.com/games/Bloomwild/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="bloom.svg">
-<link rel="stylesheet" href="wood.css?v=theme1">
+<link rel="stylesheet" href="wood.css?v=windows1">
 <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="start.mjs?v=title1"></script>
+<script type="module" src="start.mjs?v=windows1"></script>
 </head>
 <body>
 <audio id="theme" src="theme.mp3" loop preload="none"></audio>
@@ -31,24 +31,34 @@
 <section id="panel">
 <div id="intro">
 <h2>Begin your journey</h2>
-<p>One free account works across all our games. Each of your eight spirits has its own cloud save.</p>
+<p>Sign in to play in your browser or download the game. One free account keeps all eight journeys in sync.</p>
 <a class="primary" id="signin" href="../downloads/?next=Bloomwild">Sign in or register <span>›</span></a>
-<small>Sign-in and saves by <a href="https://supabase.com/" rel="noopener noreferrer" target="_blank">Supabase</a></small>
 </div>
 <div id="member" hidden>
 <h2 id="journey">Choose your spirit</h2>
 <p id="summary"></p>
-<button class="primary" id="play">Play in browser <span>›</span></button>
-<a class="library" href="../downloads/">Game library &amp; account ↗</a>
+<button class="primary" id="play"><strong>Play in browser<small id="browserSize"></small></strong><span>›</span></button>
 </div>
+<button id="windows" class="primary windows" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+<span>Download for Windows<small id="installerSize">64-bit · MSI installer</small></span>
+</button>
 <progress hidden max="1" value="0"></progress>
 <p role="status" id="status"></p>
+<a class="library" href="../downloads/">Game library &amp; account ↗</a>
 <noscript>Please enable JavaScript to play.</noscript>
 </section>
 </main>
 <button id="music" type="button" class="utility" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span>Play music</span></button>
 <button id="motion" class="utility" aria-label="Pause forest animation"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
 </div>
+<dialog id="windowsInfo" aria-labelledby="windowsTitle">
+<form method="dialog"><button aria-label="Close" class="utility">×</button></form>
+<h2 id="windowsTitle">Windows installer</h2>
+<p>Sign in with a free game library account, then choose Download for Windows. The 64-bit installer includes the full game.</p>
+<p>Launch Bloomwild from the Start menu. Choose Cloud saves on the spirit screen to resume a browser journey.</p>
+<a class="primary" href="../downloads/?next=Bloomwild">Sign in or register <span>›</span></a>
+</dialog>
 <dialog id="guide">
 <form method="dialog"><button aria-label="Close" class="utility">×</button></form>
 <h2>Bloomwild</h2>

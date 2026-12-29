@@ -108,11 +108,12 @@ function notify(text){
   clearTimeout(syncTimer);$('sync').textContent=text;
   if(text==='Cloud saved')syncTimer=setTimeout(()=>$('sync').textContent='',3500);
 }
-const endpoint='https://bloomwild-downloads.cigarwatcher.workers.dev/web-v1/';
+const endpoint='https://bloomwild-downloads.cigarwatcher.workers.dev/';
 const bytes=n=>(n/1e6).toFixed(1)+' MB';
-async function gameFile({size,hash},progress){
-  const url=endpoint+hash+'.gz';
-  const cache=await window.caches?.open('jf.bloomwild.build.v1').catch(()=>null);
+async function gameFile({size,hash},progress,windows=false){
+  if(!/^[a-f0-9]{64}$/.test(hash)||!Number.isSafeInteger(size)||size<=0)throw Error('Invalid release');
+  const url=endpoint+(windows?'windows-v1/'+hash+'.msi':'web-v1/'+hash+'.gz');
+  const cache=windows?null:await window.caches?.open('jf.bloomwild.build.v1').catch(()=>null);
   const verified=async file=>{
     if(!file||file.size!==size)return false;
     const sum=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
@@ -135,6 +136,40 @@ async function gameFile({size,hash},progress){
   await cache?.put(url,new Response(file)).catch(()=>{});
   return file;
 }
+const windows=$('windows');
+async function installerInfo(){
+  const response=await fetch('windows.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('Installer unavailable');
+  const info=await response.json();
+  $('installerSize').textContent='64-bit MSI · '+bytes(info.size);
+  return info;
+}
+installerInfo().catch(()=>{}); // Browser play remains independent of Windows releases.
+windows.onclick=async()=>{
+  if(!owner||!$('intro').hidden){$('windowsInfo').showModal();return;}
+  windows.disabled=$('play').disabled=true;
+  progress.value=0;progress.hidden=false;
+  status('Preparing installer…');
+  try{
+    const info=await installerInfo();
+    let loaded=0;
+    const file=await gameFile(info,n=>{
+      loaded+=n;progress.value=loaded/info.size;
+      status(loaded===info.size?'Verifying installer…':'Downloading · '+bytes(loaded)+' / '+bytes(info.size));
+    },true);
+    if(saved()?.user?.id!==owner)throw Error('Account changed');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(file);link.download='BloomwildSetup.msi';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    status('Open BloomwildSetup.msi from your downloads to install.');
+  }catch(e){
+    status(e.status===401?'Sign in again to download.':'Installer download failed. Check your connection and try again.');
+  }finally{
+    progress.hidden=true;progress.value=0;
+    windows.disabled=$('play').disabled=false;
+  }
+};
 async function launch(){
   const build=await (await fetch('build.json?v=title1',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
@@ -179,11 +214,15 @@ async function launch(){
 async function prepare(){
   status('Checking your game account…');
   const rows=await cloud('bloomwild',owner).list();
-  $('intro').hidden=true;$('member').hidden=false;$('play').disabled=true;
   const count=rows.size;
-  const build=await (await fetch('build.json?v=title1',{cache:'no-cache'})).json();
-  const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
-  $('summary').textContent=(count?count+' of 8 journeys started':'Eight spirits · One save each')+' · '+bytes(total)+' first download';
+  $('summary').textContent=count?count+' of 8 journeys started':'Eight spirits · One save each';
+  const sizeLabel=$('browserSize');
+  fetch('build.json?v=title1',{cache:'no-cache'}).then(r=>r.json()).then(build=>{
+    const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
+    sizeLabel.textContent=bytes(total)+' first download';
+  }).catch(()=>{});
+  $('intro').hidden=true;$('member').hidden=false;
+  $('windowsInfo').close();
   status('');
   $('play').disabled=false;
   $('play').onclick=async()=>{
@@ -194,7 +233,7 @@ async function prepare(){
       status('A previous session was found. Continue here from the last save?');
       return;
     }
-    $('play').disabled=true;
+    windows.disabled=$('play').disabled=true;
     try{
       localStorage.setItem(sessionKey,tab);playing=true;
       if(!window.WebAssembly||!document.createElement('canvas').getContext('webgl2'))throw Error('Enable WebGL 2 to play.');
@@ -203,7 +242,7 @@ async function prepare(){
       release();
       console.error(e);$('player').hidden=true;
       status('Could not load the game. Check your connection and enable WebGL 2, then retry.');
-      $('play').disabled=false;
+      windows.disabled=$('play').disabled=false;
     }
   };
 }

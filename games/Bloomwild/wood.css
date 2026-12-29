@@ -29,6 +29,17 @@ p{margin-top:10px;color:#e0ebe2}
 .primary:disabled{opacity:.7;cursor:wait}
 small,.library,#status{font:14px/1.4 system-ui;color:#c0d7cd}
 #status:empty{display:none}
+#browserSize{display:block;color:#2c382e;font-size:13px}
+#browserSize:empty{display:none}
+.windows{margin-top:0;background:linear-gradient(#193839,#0b232b);border-color:var(--line);box-shadow:inset 0 0 0 3px #071820;color:var(--gold);padding:9px 20px}
+.windows span{position:static;font:bold 18px/1.25 Georgia,serif}
+.windows small{display:block;margin-top:2px;font-size:13px}
+.windows svg{position:absolute;left:20px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.windows:hover,.windows:focus-visible{border-color:var(--gold)}
+#status{margin:6px auto 10px}
+#title{position:relative}
+@media(max-width:380px){.windows svg{display:none}.windows span{font-size:16px}}
+@media(min-height:561px) and (max-height:820px){main{padding:70px 16px 72px;gap:3vh}header{width:min(94vw,92vh)}#panel{padding:20px 26px}}
 progress{width:100%;accent-color:var(--gold)}
 dialog{width:min(92%,550px);max-height:90svh;padding:32px}
 dialog::backdrop{background:#001019aa;backdrop-filter:blur(6px)}
@@ -47,3 +58,9 @@ h3{font-size:19px;margin:24px 0 6px}
 #music[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
 @media(max-width:620px){#music{bottom:12px}}
 @media(max-height:560px) and (orientation:landscape){#music{left:14px;bottom:6px;min-height:35px}}
+@media(max-height:560px) and (orientation:landscape){
+  main{padding:56px 3% 54px;gap:2%}header{width:46%}#panel{width:52%;padding:13px 18px}
+  #panel p{margin-top:5px;font-size:14px}#panel .primary{margin:8px auto;min-height:39px;padding:6px 12px;font-size:17px}
+  .windows span{font-size:16px}.windows small{margin-top:0;font-size:12px}.windows svg{left:12px;width:18px}
+}
+@media(max-height:560px) and (max-width:670px){.windows svg{display:none}}
