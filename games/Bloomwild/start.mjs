@@ -1,10 +1,30 @@
-import {valid,saved,member,onSwitch} from '../downloads/cloud.mjs?v=bloom1';
-import {openSaves} from './saves.mjs';
+import {valid,saved,cloud,onSwitch} from '../downloads/cloud.mjs?v=bloom1';
+import {openSaves} from './saves.mjs?v=journeys2';
 const $=id=>document.getElementById(id);
 const video=$('forest'),motion=$('motion'),progress=document.querySelector('progress');
 const status=text=>$('status').textContent=text;
 const owner=saved()?.user?.id;
 onSwitch(owner);
+// Only the tab that starts playing owns the local save queue. A suspended
+// mobile tab cannot prevent a new launch or write over the new tab's saves.
+const sessionKey='jf.bloomwild.playing.'+owner;
+const tab=crypto.randomUUID();
+let playing=false,takeover=null;
+function current(){return localStorage.getItem(sessionKey)}
+function ownsGame(){return playing&&current()===tab&&saved()?.user?.id===owner}
+function release(){
+  if(playing&&current()===tab)localStorage.removeItem(sessionKey);
+  playing=false;
+}
+function checkTab(){
+  if(playing&&!ownsGame()){
+    playing=false;
+    location.reload();
+  }
+}
+addEventListener('pagehide',release);
+addEventListener('storage',e=>{if(e.key===sessionKey)checkTab()});
+addEventListener('visibilitychange',()=>{if(!document.hidden)checkTab()});
 function animate(on){
   if(on){
     if(!video.src)video.src='wood.mp4';
@@ -49,7 +69,7 @@ async function gameFile({size,hash},progress){
   return file;
 }
 async function launch(){
-  const build=await (await fetch('build.json',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=journeys2',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   let loaded=0;
   progress.hidden=false;
@@ -70,8 +90,10 @@ async function launch(){
   status('Entering the Petal Wood…');
   await new Promise((resolve,reject)=>{
     const script=document.createElement('script');script.onload=resolve;script.onerror=reject;
-    script.src='unity.js';document.head.append(script);
+    script.src='unity.js?v=journeys2';document.head.append(script);
   });
+  if(!ownsGame())return;
+  window.bloomSaves=await openSaves(owner,notify,ownsGame);
   const player=$('player'),canvas=$('unity');
   player.style.visibility='hidden';player.hidden=false;
   canvas.width=innerWidth;canvas.height=innerHeight;
@@ -83,40 +105,37 @@ async function launch(){
 }
 async function prepare(){
   status('Checking your game account…');
-  const session=await valid(owner);
-  if(!await member(session.access_token)){status('Sign in with a game library account.');return}
+  const rows=await cloud('bloomwild',owner).list();
   $('intro').hidden=true;$('member').hidden=false;$('play').disabled=true;
-  status('Checking cloud saves…');
-  window.bloomSaves=await openSaves(owner,notify);
-  const count=window.bloomSaves.summary();
-  const build=await (await fetch('build.json',{cache:'no-cache'})).json();
+  const count=rows.size;
+  const build=await (await fetch('build.json?v=journeys2',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   $('summary').textContent=(count?count+' of 8 journeys started':'Eight spirits · One save each')+' · '+bytes(total)+' first download';
   status('');
   $('play').disabled=false;
   $('play').onclick=async()=>{
+    const other=current();
+    if(other&&other!==tab&&other!==takeover){
+      takeover=other;
+      $('play').textContent='Play in this tab';
+      status('A previous session was found. Continue here from the last save?');
+      return;
+    }
     $('play').disabled=true;
     try{
+      localStorage.setItem(sessionKey,tab);playing=true;
       if(!window.WebAssembly||!document.createElement('canvas').getContext('webgl2'))throw Error('Enable WebGL 2 to play.');
       await launch();
     }catch(e){
+      release();
       console.error(e);$('player').hidden=true;
       status('Could not load the game. Check your connection and enable WebGL 2, then retry.');
       $('play').disabled=false;
     }
   };
 }
-if(owner){
-  const start=async lock=>{
-    if(!lock){status('Bloomwild is already open in another tab. Close it and refresh.');return}
-    try{await prepare()}catch(e){
-      $('intro').hidden=false;$('member').hidden=true;
-      status(e.status===401?'Please sign in again.':'Could not load your saves. Reload to retry.');
-      return;
-    }
-    await new Promise(resolve=>addEventListener('pagehide',resolve,{once:true}));
-  };
-  if(navigator.locks)navigator.locks.request('jf.bloomwild.'+owner,{ifAvailable:true},start);
-  else start(true);
-}
+if(owner)prepare().catch(e=>{
+  $('intro').hidden=false;$('member').hidden=true;
+  status(e.status===401?'Please sign in again.':'Could not load your saves. Reload to retry.');
+});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

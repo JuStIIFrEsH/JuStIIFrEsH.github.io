@@ -19,10 +19,10 @@ async function choose(id,local,remote){
     b.onclick=()=>{dialog.close();resolve(false)};
   });
 }
-export async function openSaves(user,notify){
+export async function openSaves(user,notify,ownsGame){
   const db=cloud('bloomwild',user);
   const slots=Array(8), prefix='jf.bloomwild.'+user+'.';
-  const assertOwner=()=>{if(saved()?.user.id!==user)throw Error('Account changed')};
+  const assertOwner=()=>{if(!ownsGame()||saved()?.user.id!==user)throw Error('Session changed')};
   const persist=i=>{assertOwner();localStorage.setItem(prefix+i,JSON.stringify(slots[i]))};
   const rows=await db.list();
   for(let i=0;i<8;i++){
@@ -46,6 +46,7 @@ export async function openSaves(user,notify){
   const pending=()=>slots.findIndex(s=>s.pending);
   async function drain(){
     while(pending()!==-1){
+      assertOwner();
       const i=pending(),s=slots[i],revision=s.pending;
       s.inflight=revision;persist(i);
       notify('Saving…');
@@ -57,7 +58,7 @@ export async function openSaves(user,notify){
     notify('Cloud saved');
   }
   function sync(){
-    if(busy||blocked||pending()<0)return busy;
+    if(!ownsGame()||busy||blocked||pending()<0)return busy;
     busy=drain().catch(e=>{
       blocked=!!e.conflict;
       notify(blocked?'Two saves · Exit to resolve':message(e));
