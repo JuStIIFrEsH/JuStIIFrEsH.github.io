@@ -1,5 +1,5 @@
 import {valid,saved,cloud,onSwitch} from '../downloads/cloud.mjs?v=bloom1';
-import {openSaves} from './saves.mjs?v=journeys2';
+import {openSaves} from './saves.mjs?v=theme1';
 const $=id=>document.getElementById(id);
 const video=$('forest'),motion=$('motion'),progress=document.querySelector('progress');
 const status=text=>$('status').textContent=text;
@@ -36,6 +36,51 @@ function animate(on){
 motion.onclick=()=>animate(video.paused);
 animate(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData);
 $('info').onclick=()=>$('guide').showModal();
+// One player survives the transition from the landing page into Unity.
+const theme=$('theme'),music=$('music'),musicKey='jf.bloomwild.music';
+let enabled=localStorage.getItem(musicKey)!=='off',atTitle=true,started=false,fade;
+function musicLabel(){
+  const on=enabled&&started&&!theme.paused;
+  music.setAttribute('aria-pressed',String(on));
+  music.querySelector('span').textContent=on?'Mute music':'Play music';
+}
+function soundtrack(){
+  cancelAnimationFrame(fade);
+  const play=enabled&&started&&atTitle&&!document.hidden;
+  if(document.hidden||!enabled){
+    theme.pause();musicLabel();return;
+  }
+  if(play&&theme.paused){
+    theme.volume=0;
+    theme.play().catch(musicLabel);
+  }
+  const from=theme.volume,to=play?.63:0,start=performance.now();
+  function ramp(now){
+    const fraction=Math.max(0,Math.min(1,(now-start)/650));
+    theme.volume=from+(to-from)*fraction;
+    if(fraction<1)fade=requestAnimationFrame(ramp);
+    else if(!play){theme.pause();theme.currentTime=0}
+  }
+  fade=requestAnimationFrame(ramp);
+}
+theme.onplaying=theme.onpause=musicLabel;
+window.bloomTitle=action=>{
+  if(action<0)return Number(enabled);
+  if(action<2)atTitle=!!action;
+  else{
+    started=true;enabled=action===3;
+    localStorage.setItem(musicKey,enabled?'on':'off');
+  }
+  soundtrack();
+  return Number(enabled);
+};
+music.onclick=()=>window.bloomTitle(theme.paused?3:2);
+document.addEventListener('visibilitychange',soundtrack);
+addEventListener('pagehide',()=>{cancelAnimationFrame(fade);theme.pause()});
+addEventListener('pointerdown',()=>{
+  if(enabled&&started&&atTitle&&theme.paused&&$('title').hidden)soundtrack();
+});
+if(localStorage.getItem(musicKey)==='on'){started=true;soundtrack()}
 let syncTimer;
 function notify(text){
   clearTimeout(syncTimer);$('sync').textContent=text;
@@ -69,11 +114,16 @@ async function gameFile({size,hash},progress){
   return file;
 }
 async function launch(){
-  const build=await (await fetch('build.json?v=journeys2',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=theme1',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   let loaded=0;
   progress.hidden=false;
-  const config={companyName:'Glade',productName:'Bloomwild',productVersion:'1.0',devicePixelRatio:1,autoSyncPersistentDataPath:true,
+  // Preserve the phone's high-density display without allocating an unbounded
+  // frame buffer on tablets. Use screen dimensions so rotation keeps the scale.
+  const touchScreen=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+  const pixels=Math.max(innerWidth*innerHeight,screen.width*screen.height);
+  const scale=touchScreen?Math.max(1,Math.min(devicePixelRatio||1,3,Math.sqrt(2200000/pixels))):1;
+  const config={companyName:'Glade',productName:'Bloomwild',productVersion:'1.0',devicePixelRatio:scale,autoSyncPersistentDataPath:true,
     streamingAssetsUrl:'StreamingAssets',showBanner:(msg,type)=>{if(type==='error')status('Unity could not start on this browser.')}};
   const urls=[];
   for(const [key,part] of Object.entries(build)){
@@ -90,13 +140,13 @@ async function launch(){
   status('Entering the Petal Wood…');
   await new Promise((resolve,reject)=>{
     const script=document.createElement('script');script.onload=resolve;script.onerror=reject;
-    script.src='unity.js?v=journeys2';document.head.append(script);
+    script.src='unity.js?v=theme1';document.head.append(script);
   });
   if(!ownsGame())return;
   window.bloomSaves=await openSaves(owner,notify,ownsGame);
   const player=$('player'),canvas=$('unity');
   player.style.visibility='hidden';player.hidden=false;
-  canvas.width=innerWidth;canvas.height=innerHeight;
+  canvas.width=Math.round(canvas.clientWidth*scale);canvas.height=Math.round(canvas.clientHeight*scale);
   try{
     await window.createUnityInstance(canvas,config,n=>progress.value=.76+.24*n);
   }finally{urls.forEach(url=>URL.revokeObjectURL(url))}
@@ -108,12 +158,13 @@ async function prepare(){
   const rows=await cloud('bloomwild',owner).list();
   $('intro').hidden=true;$('member').hidden=false;$('play').disabled=true;
   const count=rows.size;
-  const build=await (await fetch('build.json?v=journeys2',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=theme1',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   $('summary').textContent=(count?count+' of 8 journeys started':'Eight spirits · One save each')+' · '+bytes(total)+' first download';
   status('');
   $('play').disabled=false;
   $('play').onclick=async()=>{
+    started=true;soundtrack();
     const other=current();
     if(other&&other!==tab&&other!==takeover){
       takeover=other;

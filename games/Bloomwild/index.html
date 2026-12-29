@@ -14,11 +14,12 @@
 <meta property="og:url" content="https://justiifresh.com/games/Bloomwild/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="bloom.svg">
-<link rel="stylesheet" href="wood.css">
+<link rel="stylesheet" href="wood.css?v=theme1">
 <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="start.mjs?v=journeys2"></script>
+<script type="module" src="start.mjs?v=theme1"></script>
 </head>
 <body>
+<audio id="theme" src="theme.mp3" loop preload="none"></audio>
 <div id="title">
 <video id="forest" loop muted playsinline poster="wood.webp" preload="none" aria-hidden="true"></video>
 <nav><a class="utility" href="/games/"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Games</a>
@@ -45,6 +46,7 @@
 <noscript>Please enable JavaScript to play.</noscript>
 </section>
 </main>
+<button id="music" type="button" class="utility" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span>Play music</span></button>
 <button id="motion" class="utility" aria-label="Pause forest animation"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
 </div>
 <dialog id="guide">
@@ -58,7 +60,7 @@
 <p><b>Keyboard</b> · WASD to move, Shift to run, 1–4 to select, mouse to aim and left-click to cast. M opens the map, G opens regions and K opens moves.</p>
 <p><b>Controller</b> · Left stick to move, right stick to aim, shoulders to cycle and right trigger to cast. A confirms and B goes back.</p>
 <p><b>Touch</b> · Play in landscape. Steer on the left. Tap a move to target the nearest opponent or drag it to aim and release.</p>
-<p>Change bindings in Controls. Return to spirit selection and wait for Cloud saved before switching devices.</p>
+<p>Change bindings in Controls. On Windows, choose Cloud saves and sign in with this account. Return to spirit selection and wait for Cloud saved before switching devices.</p>
 </dialog>
 <aside id="player" hidden><canvas id="unity" tabindex="0" aria-label="Bloomwild game"></canvas>
 <div id="sync" role="status"></div></aside>

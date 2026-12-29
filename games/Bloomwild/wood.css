@@ -35,10 +35,15 @@ dialog::backdrop{background:#001019aa;backdrop-filter:blur(6px)}
 dialog form{float:right}
 dialog form button{padding:5px 12px!important;font-size:21px!important}
 h3{font-size:19px;margin:24px 0 6px}
-#player{position:fixed;inset:0;display:grid;place-items:center;background:#07181a;touch-action:none;overscroll-behavior:none}
-#unity{display:block;width:100%;height:100%;outline:none;touch-action:none}
-#sync{position:absolute;right:1%;bottom:.6%;font:12px system-ui;background:#052022d9;padding:3px 8px;color:#eaf7d8;pointer-events:none;border-radius:5px}
+#player{position:fixed;inset:0;display:block;overflow:hidden;background:#07181a;touch-action:none;overscroll-behavior:none}
+#unity{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none;touch-action:none}
+#sync{position:absolute;right:max(1%,env(safe-area-inset-right));bottom:max(.6%,env(safe-area-inset-bottom));font:12px system-ui;background:#052022d9;padding:3px 8px;color:#eaf7d8;pointer-events:none;border-radius:5px}
 #sync:empty{display:none}
 @media(max-width:620px){#panel{padding:22px}#motion{bottom:12px}main{gap:40px}#forest{object-position:62% center}}
 @media(max-height:560px) and (orientation:landscape){main{padding:65px 5% 42px;flex-direction:row;gap:4%}header{width:48%}#panel{width:48%;padding:16px 22px;font-size:15px}.primary{margin:12px 0 6px;min-height:44px}h2{font-size:21px}nav{inset:8px 14px auto}.utility{padding:7px 12px}#motion{right:10px;bottom:6px;padding:7px}}
+@media(pointer:coarse){#sync{right:50%;transform:translateX(50%);white-space:nowrap}}
 @media(orientation:portrait){#player:after{content:"Rotate to landscape to play";position:absolute;inset:0;display:grid;place-items:center;background:#071d23fa;color:var(--gold);font-size:1.35rem}}
+#music{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:3vw;min-height:45px}
+#music[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+@media(max-width:620px){#music{bottom:12px}}
+@media(max-height:560px) and (orientation:landscape){#music{left:14px;bottom:6px;min-height:35px}}
