@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071d23">
+<meta name="referrer" content="no-referrer">
+<title>Bloomwild</title>
+<meta name="description" content="Choose a forest spirit and follow its evolution across four wild regions in a real-time creature RPG.">
+<link rel="canonical" href="https://justiifresh.com/games/Bloomwild/">
+<meta property="og:title" content="Bloomwild">
+<meta property="og:description" content="Eight spirits. Four regions. A lost river to awaken. Play in your browser.">
+<meta property="og:image" content="https://justiifresh.com/assets/bloomwild.webp">
+<meta property="og:url" content="https://justiifresh.com/games/Bloomwild/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="bloom.svg">
+<link rel="stylesheet" href="wood.css">
+<link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="start.mjs"></script>
+</head>
+<body>
+<div id="title">
+<video id="forest" loop muted playsinline poster="wood.webp" preload="none" aria-hidden="true"></video>
+<nav><a class="utility" href="/games/"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Games</a>
+<button class="utility" id="info" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M11 10h1v7m-1 0h3m-2-11v.4"/></svg>Game info</button></nav>
+<main>
+<header>
+<h1><img src="wordmark.svg" alt="Bloomwild" width="1020" height="292"></h1>
+</header>
+<section id="panel">
+<div id="intro">
+<h2>Begin your journey</h2>
+<p>One free account works across all our games. Each of your eight spirits has its own cloud save.</p>
+<a class="primary" id="signin" href="../downloads/?next=Bloomwild">Sign in or register <span>›</span></a>
+<small>Sign-in and saves by <a href="https://supabase.com/" rel="noopener noreferrer" target="_blank">Supabase</a></small>
+</div>
+<div id="member" hidden>
+<h2 id="journey">Choose your spirit</h2>
+<p id="summary"></p>
+<button class="primary" id="play">Play in browser <span>›</span></button>
+<a class="library" href="../downloads/">Game library &amp; account ↗</a>
+</div>
+<progress hidden max="1" value="0"></progress>
+<p role="status" id="status"></p>
+<noscript>Please enable JavaScript to play.</noscript>
+</section>
+</main>
+<button id="motion" class="utility" aria-label="Pause forest animation"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+</div>
+<dialog id="guide">
+<form method="dialog"><button aria-label="Close" class="utility">×</button></form>
+<h2>Bloomwild</h2>
+<p>The river has lost its voice. Win five wild battles, then follow the northern trail to Stormcrown at Starfall Crown.</p>
+<h3>Find your way</h3>
+<p>Choose one of eight spirits. Each has a separate journey. At level 30 your spirit gains a second type. At 70 it reaches its final form.</p>
+<p>Open the map and follow the blue star to a waystone. Outside battle, open Moves there to heal, save and equip learned moves.</p>
+<h3>Controls</h3>
+<p><b>Keyboard</b> · WASD to move, Shift to run, 1–4 to select, mouse to aim and left-click to cast. M opens the map, G opens regions and K opens moves.</p>
+<p><b>Controller</b> · Left stick to move, right stick to aim, shoulders to cycle and right trigger to cast. A confirms and B goes back.</p>
+<p><b>Touch</b> · Play in landscape. Steer on the left. Tap a move to target the nearest opponent or drag it to aim and release.</p>
+<p>Change bindings in Controls. Return to spirit selection and wait for Cloud saved before switching devices.</p>
+</dialog>
+<aside id="player" hidden><canvas id="unity" tabindex="0" aria-label="Bloomwild game"></canvas>
+<div id="sync" role="status"></div></aside>
+<dialog id="conflict"><h2>Two journeys found</h2><p></p><button id="local" class="primary"></button><button id="cloud" class="primary"></button></dialog>
+</body>
+</html>

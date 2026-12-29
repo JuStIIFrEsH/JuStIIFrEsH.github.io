@@ -24,6 +24,7 @@ function showLibrary(){
   if(next==='mmxr')return location.replace('../MMXR/');
   if(next?.toLowerCase()==='saltworn')return location.replace('../SaltWorn/');
   if(walkingRain)return location.replace('../TheWalkingRain/');
+  if(next?.toLowerCase()==='bloomwild')return location.replace('../Bloomwild/');
   $('heading').textContent='Your games';
   $('login').hidden=true;
   $('library').hidden=false;

@@ -66,8 +66,9 @@ export function cloud(game,id){
     if(saved()?.user.id!==id)throw failure(401);
     return data;
   }
-  const table=game==='saltworn'?'saltworn_progress':'game_progress';
-  const sync=game==='saltworn'?'sync_saltworn_save':'sync_game_save';
+  const separate=game==='saltworn'||game==='bloomwild';
+  const table=separate?game+'_progress':'game_progress';
+  const sync=separate?'sync_'+game+'_save':'sync_game_save';
   const query=table+'?game=eq.'+game+'&select=slot,revision,updated_at';
   return {
     async list(){
