@@ -4,7 +4,7 @@ const describe=(id,json)=>{
   if(!json)return 'New journey';
   const r=JSON.parse(json);
   if(r.hero!==id||!Number.isInteger(r.level)||r.level<1||r.level>100||!(r.hp>0))throw Error('Unreadable journey');
-  return spirits[id]+' · Lv. '+r.level+' · '+(r.cleared?'Chapter complete':r.wins+' wins');
+  return spirits[id]+' · Lv. '+r.level+' · '+(r.guardians===15?'Four guardians defeated':r.wins+' wins');
 };
 async function choose(id,local,remote){
   const dialog=document.querySelector('#conflict');
