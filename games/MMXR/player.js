@@ -5,7 +5,7 @@ const el=id=>document.getElementById(id);
 const canvas=el('canvas'), statusLine=el('status');
 const inform=message=>statusLine.textContent=message;
 const packDigest='02b709c02a5aa43ff6224e2d0b34feb538de23be4d772df1b33a074134d3fdb4';
-let activeFile, pending=false, running=false;
+let pending=false, running=false;
 const user=saved()?.user;
 onSwitch(user?.id);
 let sync,engine,timer,releaseLock,exiting=false;
@@ -37,7 +37,7 @@ async function exit(){
       await flush();
       await sync.scan();
     }
-  }finally{location.replace('./?launcher=1');}
+  }finally{location.replace('./');}
 }
 function library(file){
   return new Promise((resolve,reject)=>{
@@ -54,18 +54,28 @@ function library(file){
     };
   });
 }
-function ready(file){
-  activeFile=file;
-  el('install').hidden=true;
-  el('choose').className='alt';
-  el('choose').textContent='Choose another file';
-  el('play').hidden=false;
+async function loadEngine(){
+  if(typeof Engine!=='undefined')return;
+  inform('Loading browser player…');
+  await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='index.js?v=sync1';
+    script.onload=resolve;
+    script.onerror=()=>{
+      script.remove();
+      reject(Error('Could not load the browser player. Check your connection and try again.'));
+    };
+    document.head.append(script);
+  });
 }
-async function play(file,save){
-  if(!file||pending)return;
+async function play(getFile,save=false){
+  if(pending)return;
   pending=true;
   el('choose').disabled=el('play').disabled=true;
   try{
+    const file=await getFile();
+    if(!file)return;
+    await loadEngine();
     if(typeof Engine==='undefined')throw Error('Reload this page to finish downloading the player.');
     const missing=Engine.getMissingFeatures({threads:false});
     if(missing.length)throw Error(missing.join(' · '));
@@ -75,7 +85,7 @@ async function play(file,save){
     const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),n=>n.toString(16).padStart(2,'0')).join('');
     if(actual!==packDigest)throw Error('This file does not match the browser build. Sign in to fetch the current game.');
     if(save){
-      try{await library(file);ready(file);}
+      try{await library(file);}
       catch{el('remember').checked=false;}
     }
     if(user){
@@ -110,31 +120,29 @@ async function play(file,save){
     sync?.close();sync=null;releaseLock?.();
     el('game').hidden=true;
     inform('Could not start. '+(e.message||String(e)));
-    el('choose').disabled=el('play').disabled=false;
-    pending=false;
+  }finally{
+    if(!running){
+      el('choose').disabled=el('play').disabled=false;
+      pending=false;
+    }
   }
 }
 el('choose').onclick=()=>el('file').click();
 el('file').onchange=()=>{
   const file=el('file').files[0];
   el('file').value='';
-  play(file,el('remember').checked);
+  if(file)play(()=>file,el('remember').checked);
 };
-el('play').onclick=()=>play(activeFile,false);
-async function openGame(){
-  el('install').hidden=el('again').hidden=el('choose').hidden=true;
-  try{
-    const file=await loadGame(1,user.id,inform,new AbortController().signal);
-    ready(file);
-    if(!new URLSearchParams(location.search).has('launcher'))await play(file,false);
-  }catch(e){
-    inform(loadError(e));
-    el('again').hidden=el('choose').hidden=false;
+el('play').onclick=()=>play(async()=>{
+  if(user){
+    try{return await loadGame(1,user.id,inform);}
+    catch(e){inform(loadError(e));return null;}
   }
-}
-el('again').onclick=openGame;
-if(user)openGame();
-else library().then(file=>{if(file&&!pending)ready(file);}).catch(()=>{el('remember').checked=false;});
+  const file=await library().catch(()=>null);
+  if(!file)location.assign(el('member').href);
+  return file;
+});
+el('play').disabled=false;
 const held=new Map();
 function key(code,down){
   const key=code.startsWith('Key')?code.slice(3).toLowerCase():code==='Space'?' ':code;

@@ -1,7 +1,8 @@
 const id='mmxr-runtime-20261214-5';
-const assets=['index.html','index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js','manifest.webmanifest','player.js','player.css','saves.mjs','../downloads/cloud.mjs','../downloads/install.mjs','../downloads/files.mjs'];
+const shell=['index.html','manifest.webmanifest','player.js?v=play2','player.css','saves.mjs','../downloads/cloud.mjs','../downloads/install.mjs','../downloads/files.mjs'];
+const assets=[...shell,'index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js'];
 self.addEventListener('install',e=>e.waitUntil(
-  caches.open(id).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())
+  caches.open(id).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())
 ));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const key of await caches.keys())if(key.startsWith('mmxr-runtime-')&&key!==id)await caches.delete(key);
