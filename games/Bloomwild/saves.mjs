@@ -4,6 +4,7 @@ const describe=(id,json)=>{
   if(!json)return 'New journey';
   const r=JSON.parse(json);
   if(r.hero!==id||!Number.isInteger(r.level)||r.level<1||r.level>100||!(r.hp>0))throw Error('Unreadable journey');
+  if(r.reset)return spirits[id]+' · Progress cleared';
   return spirits[id]+' · Lv. '+r.level+' · '+(r.guardians===15?'Four guardians defeated':r.wins+' wins');
 };
 async function choose(id,local,remote){
@@ -18,6 +19,17 @@ async function choose(id,local,remote){
     a.onclick=()=>{dialog.close();resolve(true)};
     b.onclick=()=>{dialog.close();resolve(false)};
   });
+}
+// A reset is a signed-in save revision with no playable progress.
+export async function journeyCount(user){
+  const db=cloud('bloomwild',user);
+  const rows=await db.list();
+  const active=await Promise.all(Array.from(rows,async ([slot,meta])=>{
+    const cached=JSON.parse(localStorage.getItem('jf.bloomwild.'+user+'.'+slot)||'null');
+    const json=cached?.base===meta.revision&&!cached.pending?cached.json:await (await db.read(slot)).file.text();
+    return json&&!JSON.parse(json).reset;
+  }));
+  return active.filter(Boolean).length;
 }
 export async function openSaves(user,notify,ownsGame){
   const db=cloud('bloomwild',user);
@@ -77,6 +89,6 @@ export async function openSaves(user,notify,ownsGame){
       persist(i);sync();
     },
     async exit(){await sync();location.reload()},
-    summary:()=>slots.filter(s=>s.json).length
+    summary:()=>slots.filter(s=>s.json&&!JSON.parse(s.json).reset).length
   };
 }
