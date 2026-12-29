@@ -1,6 +1,20 @@
 import {valid,saved,cloud,onSwitch} from '../downloads/cloud.mjs?v=bloom1';
 import {openSaves} from './saves.mjs?v=theme1';
 const $=id=>document.getElementById(id);
+// Forward the wheel once, in notch units. Browser input backends can lose
+// wheel deltas, or send different magnitudes for pixel and line scrolling.
+let instance,zoomDelta=0,zoomFrame=0;
+function wheel(event){
+  if(!instance||event.target!==$('unity')||event.ctrlKey||event.metaKey||!event.deltaY)return;
+  event.stopImmediatePropagation();
+  const unit=event.deltaMode===1?3:event.deltaMode===2?1:110;
+  zoomDelta-=event.deltaY/unit;
+  if(!zoomFrame)zoomFrame=requestAnimationFrame(()=>{
+    instance.SendMessage('Bloomwild','Zoom',Math.max(-4,Math.min(4,zoomDelta)));
+    zoomDelta=zoomFrame=0;
+  });
+}
+window.addEventListener('wheel',wheel,{capture:true,passive:true});
 const video=$('forest'),motion=$('motion'),progress=document.querySelector('progress');
 const status=text=>$('status').textContent=text;
 const owner=saved()?.user?.id;
@@ -114,7 +128,7 @@ async function gameFile({size,hash},progress){
   return file;
 }
 async function launch(){
-  const build=await (await fetch('build.json?v=theme1',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=encounters1',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   let loaded=0;
   progress.hidden=false;
@@ -140,7 +154,7 @@ async function launch(){
   status('Entering the Petal Wood…');
   await new Promise((resolve,reject)=>{
     const script=document.createElement('script');script.onload=resolve;script.onerror=reject;
-    script.src='unity.js?v=theme1';document.head.append(script);
+    script.src='unity.js?v=encounters1';document.head.append(script);
   });
   if(!ownsGame())return;
   window.bloomSaves=await openSaves(owner,notify,ownsGame);
@@ -148,7 +162,8 @@ async function launch(){
   player.style.visibility='hidden';player.hidden=false;
   canvas.width=Math.round(canvas.clientWidth*scale);canvas.height=Math.round(canvas.clientHeight*scale);
   try{
-    await window.createUnityInstance(canvas,config,n=>progress.value=.76+.24*n);
+    instance=await window.createUnityInstance(canvas,config,n=>progress.value=.76+.24*n);
+
   }finally{urls.forEach(url=>URL.revokeObjectURL(url))}
   video.pause();$('title').hidden=true;document.body.style.overflow='hidden';
   player.style.visibility='visible';canvas.focus();
@@ -158,7 +173,7 @@ async function prepare(){
   const rows=await cloud('bloomwild',owner).list();
   $('intro').hidden=true;$('member').hidden=false;$('play').disabled=true;
   const count=rows.size;
-  const build=await (await fetch('build.json?v=theme1',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=encounters1',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   $('summary').textContent=(count?count+' of 8 journeys started':'Eight spirits · One save each')+' · '+bytes(total)+' first download';
   status('');
