@@ -51,6 +51,7 @@
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
+      padding: 0 clamp(16px, 5vw, 64px) 40px;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background: var(--bg);
@@ -85,23 +86,46 @@
       opacity: .45;
     }
 
-    main {
+    .site-header, main {
       position: relative;
       z-index: 1;
-      width: min(100%, 1240px);
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: clamp(56px, 10vh, 110px) 22px 64px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      max-width: 1080px;
+      margin: auto;
     }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid #acd7ff33;
+    }
+
+    .home {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -.055em;
+    }
+
+    .home b, .home:hover { color: var(--cyan); }
+
+    .home:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    main { padding-top: clamp(20px, 4vh, 48px); }
 
     .home-layout {
       display: grid;
       grid-template-columns: minmax(0, 700px) minmax(280px, 330px);
       gap: 18px;
-      align-items: stretch;
+      align-items: start;
       justify-content: center;
     }
 
@@ -121,7 +145,6 @@
 
     .content-panel {
       width: 100%;
-      container-type: inline-size;
       padding: clamp(26px, 4vw, 42px);
     }
 
@@ -212,37 +235,16 @@
         rgba(13, 17, 30, .8);
     }
 
-    .back {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      margin-bottom: 18px;
-      color: var(--cyan);
-      text-decoration: none;
-      font-weight: 650;
-    }
-
-    .back:hover { text-decoration: underline; }
-
-    .brand-ii {
-      color: var(--cyan);
-      text-shadow:
-        0 0 14px rgba(88,217,255,.45),
-        0 0 28px rgba(88,217,255,.2);
-    }
-
     h1 {
       margin: 0;
-      max-width: 780px;
-      font-size: min(12vw, 7rem, 21cqi);
-      line-height: .88;
-      letter-spacing: -.065em;
-      text-shadow: 0 0 34px rgba(88,217,255,.12);
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
     }
 
     .tagline {
       max-width: 600px;
-      margin: 22px 0 0;
+      margin: 10px 0 0;
       color: var(--muted);
       font-size: clamp(1rem, 2.5vw, 1.2rem);
       line-height: 1.65;
@@ -252,7 +254,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 14px;
-      margin-top: 38px;
+      margin-top: 26px;
       max-width: 620px;
     }
 
@@ -321,7 +323,7 @@
     }
 
     @media (max-width: 900px) and (orientation: portrait) {
-      main { justify-content: flex-start; padding-top: 56px; }
+      .site-header, main { max-width: 700px; }
       .home-layout { grid-template-columns: minmax(0, 700px); }
       .utility-panel { padding: 24px 22px; }
     }
@@ -353,12 +355,19 @@
     }
 
     @media (max-width: 520px) and (orientation: portrait) {
-      main { padding: 42px 14px 36px; }
       .glass-panel { border-radius: 20px; }
       .content-panel { padding: 24px 20px; }
       .utility-panel { padding: 22px 18px; }
-      h1 { font-size: min(18vw, 5rem, 21cqi); }
       .card-copy { margin-right: 34px; }
+    }
+
+    @media (max-width: 760px), (orientation: landscape) and (max-height: 600px) {
+      .site-header { padding: 14px 0; }
+    }
+
+    @media (max-width: 440px) {
+      .home { gap: 6px; font-size: 1.14rem; }
+      .home img { width: 30px; height: 30px; }
     }
 
     @media (orientation: landscape) and (max-height: 600px) {
@@ -372,11 +381,6 @@
         -webkit-transform: translateZ(0);
       }
 
-      main {
-        justify-content: flex-start;
-        padding: 24px 14px 28px;
-      }
-
       .home-layout {
         grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
       }
@@ -387,10 +391,6 @@
 
       .utility-panel {
         padding: 22px 20px;
-      }
-
-      h1 {
-        font-size: min(9vw, 5.4rem, 21cqi);
       }
     }
 
@@ -405,11 +405,16 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <a class="home" href="/" aria-label="JuStIIFrEsH home">
+      <img src="/assets/site-icon-v12.svg" width="40" height="40" alt="">
+      <span>JuSt<b>II</b>FrEsH</span>
+    </a>
+  </header>
   <main>
     <div class="home-layout">
       <section class="content-panel glass-panel">
-        <a class="back" href="/">← Home</a>
-        <h1>JuSt<span class="brand-ii">II</span>FrEsH</h1>
+        <h1>Mods</h1>
         <p class="tagline">Game mods, releases, and support.</p>
 
         <nav class="links" aria-label="Mods">
