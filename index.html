@@ -123,6 +123,7 @@
 
     .content-panel {
       width: 100%;
+      container-type: inline-size;
       padding: clamp(26px, 4vw, 42px);
     }
 
@@ -223,7 +224,7 @@
     h1 {
       margin: 0;
       max-width: 780px;
-      font-size: clamp(3.4rem, 12vw, 7rem);
+      font-size: min(12vw, 7rem, 21cqi);
       line-height: .88;
       letter-spacing: -.065em;
       text-shadow: 0 0 34px rgba(88,217,255,.12);
@@ -351,7 +352,7 @@
       .glass-panel { border-radius: 20px; }
       .content-panel { padding: 24px 20px; }
       .utility-panel { padding: 22px 18px; }
-      h1 { font-size: clamp(3.1rem, 18vw, 5rem); }
+      h1 { font-size: min(18vw, 5rem, 21cqi); }
       .card-copy { margin-right: 34px; }
     }
 
@@ -391,8 +392,12 @@
       }
 
       h1 {
-        font-size: clamp(3.4rem, 9vw, 5.4rem);
+        font-size: min(9vw, 5.4rem, 21cqi);
       }
+    }
+
+    @media (orientation: landscape) and (max-width: 640px) {
+      .home-layout { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -409,6 +414,11 @@
         <p class="tagline">Game development, mods, tools, and technical projects.</p>
 
         <nav class="links" aria-label="Projects">
+          <a class="card" href="/games/">
+            <span class="card-kicker">Play</span>
+            <span class="card-title">Games</span>
+            <span class="card-copy">Explore The Walking Rain, SaltWorn, The Second Grave, and Mega Man X Regenesis.</span>
+          </a>
           <a class="card" href="/valheim/">
             <span class="card-kicker">Mods</span>
             <span class="card-title">Valheim</span>

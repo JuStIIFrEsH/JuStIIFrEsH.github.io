@@ -4,139 +4,295 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d19">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/site-icon-v12.svg">
   <meta name="apple-mobile-web-app-title" content="JuStIIFrEsH">
-<link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120.png">
   <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152.png">
   <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">
   <link rel="manifest" href="/site.webmanifest">
-<title>Games · JuStIIFrEsH</title>
+  <title>Games · JuStIIFrEsH</title>
+  <meta name="description" content="Explore The Walking Rain, SaltWorn, Final Fantasy Tactics: The Second Grave, and Mega Man X Regenesis. Sign in to access your game library.">
+  <link rel="canonical" href="https://justiifresh.com/games/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JuStIIFrEsH">
+  <meta property="og:title" content="Games · JuStIIFrEsH">
+  <meta property="og:description" content="Explore The Walking Rain, SaltWorn, The Second Grave, and Mega Man X Regenesis with one free account.">
+  <meta property="og:url" content="https://justiifresh.com/games/">
+  <meta property="og:image" content="https://justiifresh.com/assets/justiifresh-link-preview.jpg">
+  <meta property="og:image:alt" content="JuStIIFrEsH — Gaming, Automation, Mods, Tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Games · JuStIIFrEsH">
+  <meta name="twitter:description" content="Explore The Walking Rain, SaltWorn, The Second Grave, and Mega Man X Regenesis with one free account.">
+  <meta name="twitter:image" content="https://justiifresh.com/assets/justiifresh-link-preview.jpg">
   <style>
-    :root {
-      --bg: #05070b;
-      --panel: rgba(5, 9, 16, .28);
-      --panel-border: rgba(125, 211, 252, .16);
-      --text: #f3f7ff;
-      --muted: #9ca9bd;
-      --cyan: #58d9ff;
-      --violet: #a66cff;
-    }
-
     * { box-sizing: border-box; }
 
     body {
+      --cyan: #58d9ff;
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      padding: 0 clamp(16px, 5vw, 64px) 40px;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(88,217,255,.14), transparent 26rem),
-        radial-gradient(circle at 84% 8%, rgba(166,108,255,.14), transparent 30rem),
-        linear-gradient(180deg, #090e18 0%, var(--bg) 72%);
+      color: #f3f7ff;
+      background: #05070b;
     }
 
-    main { width: min(100%, 680px); }
-
-    header {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-    header h1 {margin:0}
-    header a {color:var(--cyan);text-decoration:none;border:1px solid #58d9ff55;padding:10px 14px;border-radius:12px}
-    header a:hover {background:#58d9ff1a}
-    h1 {
-      margin: 0 0 22px;
-      font-size: clamp(2.6rem, 10vw, 4.8rem);
-      letter-spacing: -.05em;
-      text-shadow: 0 0 28px rgba(88,217,255,.1);
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(5, 9, 18, .54), rgba(5, 7, 14, .84)),
+        url("/justiifresh.com%20background.png") center / cover no-repeat;
     }
 
-    .card {
-      display: block;
-      padding: 24px;
-      border: 1px solid var(--panel-border);
-      border-radius: 18px;
-      background:
-        linear-gradient(135deg, rgba(88,217,255,.028), transparent 38%),
-        linear-gradient(315deg, rgba(166,108,255,.022), transparent 46%),
-        var(--panel);
-      color: var(--text);
+    header, main {
+      max-width: 1080px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 0;
+      border-bottom: 1px solid #acd7ff33;
+    }
+
+    a {
+      color: inherit;
       text-decoration: none;
-      box-shadow:
-        0 20px 55px rgba(0,0,0,.28),
-        inset 0 1px 0 rgba(255,255,255,.03);
-      backdrop-filter: blur(8px) saturate(108%);
-      -webkit-backdrop-filter: blur(8px) saturate(108%);
-      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
     }
 
-    .card + .card { margin-top: 16px; }
-    .game {display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .game a {color:var(--cyan);text-underline-offset:4px}
-    .game .open {flex:1;color:inherit;text-decoration:none}
-    .game .open:hover .title {color:var(--cyan)}
-    @media (max-width:560px){.game{flex-direction:column;align-items:stretch;gap:14px}.card{padding:18px}}
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(88,217,255,.52);
-      box-shadow:
-        0 22px 58px rgba(0,0,0,.34),
-        0 0 30px rgba(88,217,255,.08);
+    a:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 4px;
     }
 
-    .title {
-      display: block;
-      font-size: 1.4rem;
+    .home, .library {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 10px;
+    }
+
+    .home {
+      font-size: 1.45rem;
       font-weight: 800;
+      letter-spacing: -.055em;
     }
 
-    .copy {
-      display: block;
-      margin-top: 7px;
-      color: var(--muted);
+    .home b, .library svg { color: var(--cyan); }
+
+    .library {
+      padding: 10px 17px;
+      border: 1px solid #76dfff66;
+      border-radius: 12px;
+      background: #0b182bc9;
+      font-size: .93rem;
+      font-weight: 650;
+    }
+
+    .library:hover { background: #15334b; }
+    .home:hover { color: var(--cyan); }
+
+    h1 {
+      margin: clamp(24px, 4vh, 48px) 0 0;
+      font-size: clamp(2.8rem, 6vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+
+    p {
+      margin: 10px 0 26px;
+      color: #c4cfe2;
       line-height: 1.5;
     }
 
-    .back {
-      display: inline-block;
-      margin-top: 22px;
-      color: var(--cyan);
-      text-decoration: none;
+    .games {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
     }
 
-    .back:hover { text-shadow: 0 0 16px rgba(88,217,255,.4); }
+    .game {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 230px;
+      aspect-ratio: 1.94;
+      width: 100%;
+      overflow: hidden;
+      padding: clamp(20px, 2.4vw, 30px);
+      padding-right: 76px;
+      border-radius: 20px;
+      background: #0b1020cf;
+      box-shadow: 0 14px 38px #0005;
+      text-shadow: 0 2px 10px #000a;
+    }
+
+    .game img, .game::before {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .game img {
+      z-index: -2;
+      object-fit: cover;
+      object-position: var(--focus, center top);
+    }
+
+    .game::before {
+      content: "";
+      border-radius: inherit;
+      background: linear-gradient(180deg, transparent 27%, #060a16a6 62%, #070b17fa);
+      box-shadow: inset 0 0 0 1px #bfdeff40;
+    }
+
+    .genre {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font: 700 .74rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+    }
+
+    .genre::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h2 {
+      margin: 8px 0 5px;
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    .subtitle {
+      font-size: .96rem;
+      line-height: 1.4;
+      color: #d1daeb;
+    }
+
+    .game::after {
+      content: "→";
+      position: absolute;
+      right: clamp(18px, 2.4vw, 30px);
+      bottom: clamp(26px, 3vw, 38px);
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #e4efff66;
+      border-radius: 50%;
+      background: #0b102575;
+      font: 1.45rem/1 "Segoe UI Symbol", sans-serif;
+      text-shadow: none;
+    }
+
+    .game:is(:hover, :focus-visible)::after {
+      color: #050914;
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .game:is(:hover, :focus-visible)::before {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .game img { transition: transform .35s ease; }
+      .game:hover img { transform: scale(1.04); }
+    }
+
+    @media (min-width: 1000px) and (max-height: 830px) {
+      header { padding: 14px 0; }
+      h1 { margin-top: 20px; font-size: 3.2rem; }
+      p { margin: 6px 0 18px; }
+      .game { max-height: 32vh; padding-bottom: 20px; }
+      .game::after { bottom: 28px; }
+    }
+
+    @media (max-width: 760px) {
+      header, main { max-width: 540px; }
+      header { padding: 14px 0; }
+      .games { grid-template-columns: minmax(0, 1fr); }
+      .game { min-height: 214px; }
+      p { font-size: .95rem; margin-bottom: 20px; }
+    }
+
+    @media (max-width: 440px) {
+      .home { gap: 6px; font-size: 1.14rem; }
+      .home img { width: 30px; height: 30px; }
+      .library { padding: 9px 11px; font-size: .84rem; gap: 7px; }
+      .game { padding: 18px 60px 18px 18px; }
+      .game::after { right: 14px; width: 36px; height: 36px; }
+      .subtitle { font-size: .89rem; }
+      .genre { font-size: .68rem; }
+    }
+
+    @media (max-width: 359px) {
+      .library svg { display: none; }
+      .game { min-height: 230px; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <a class="home" href="/" aria-label="JuStIIFrEsH home">
+      <img src="/assets/site-icon-v12.svg" width="40" height="40" alt="">
+      <span>JuSt<b>II</b>FrEsH</span>
+    </a>
+    <a class="library" href="/games/downloads/">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+      </svg>
+      Sign in / Library
+    </a>
+  </header>
   <main>
-    <header><h1>Games</h1><a href="/games/downloads/">Sign in / Library ↗</a></header>
-    <section class="card game">
-      <a class="open" href="/games/TheWalkingRain/">
-        <span class="title">The Walking Rain ↗</span>
-        <span class="copy">A World Unwritten · A living fantasy world</span>
+    <h1>Games</h1>
+    <p>One free account works across all four games.</p>
+    <nav class="games" aria-label="Games">
+      <a class="game" href="/games/TheWalkingRain/" style="--accent: #93e3ff; --focus: 62% top">
+        <img src="/assets/walking-rain.webp" alt="">
+        <span class="genre">World simulation</span>
+        <h2>The Walking Rain</h2>
+        <span class="subtitle">A World Unwritten</span>
       </a>
-    </section>
-    <section class="card game">
-      <a class="open" href="/games/SaltWorn/">
-        <span class="title">SaltWorn ↗</span>
-        <span class="copy">The Seventh Bell · A tactical mystery</span>
+      <a class="game" href="/games/SaltWorn/" style="--accent: #ffcf87; --focus: 30% top">
+        <img src="/assets/saltworn.webp" alt="">
+        <span class="genre">Tactical mystery</span>
+        <h2>SaltWorn</h2>
+        <span class="subtitle">The Seventh Bell</span>
       </a>
-    </section>
-    <section class="card game">
-      <a class="open" href="/games/TheSecondGrave/">
-        <span class="title">Final Fantasy Tactics: The Second Grave ↗</span>
-        <span class="copy">Chapter I · A Widow’s Wage</span>
+      <a class="game" href="/games/TheSecondGrave/" style="--accent: #ffb4a8; --focus: 76% top">
+        <img src="/assets/second-grave.webp" alt="">
+        <span class="genre">Final Fantasy Tactics</span>
+        <h2>The Second Grave</h2>
+        <span class="subtitle">Chapter I · A Widow’s Wage</span>
       </a>
-    </section>
-    <section class="card game">
-      <a class="open" href="/games/MMXR/">
-        <span class="title">MMX:R ↗</span>
-        <span class="copy">Play Mega Man X Regenesis.</span>
+      <a class="game" href="/games/MMXR/" style="--accent: #d7b7ff; --focus: 68% top">
+        <img src="/assets/mmxr.webp" alt="">
+        <span class="genre">MMX:R</span>
+        <h2>Mega Man X Regenesis</h2>
+        <span class="subtitle">Keyboard and touch controls</span>
       </a>
-    </section>
-    <a class="back" href="/">← JuStIIFrEsH</a>
+    </nav>
   </main>
 </body>
 </html>
