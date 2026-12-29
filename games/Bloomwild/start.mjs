@@ -136,7 +136,7 @@ async function gameFile({size,hash},progress){
   return file;
 }
 async function launch(){
-  const build=await (await fetch('build.json?v=atlas1',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=title1',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   let loaded=0;
   progress.hidden=false;
@@ -162,7 +162,7 @@ async function launch(){
   status('Entering the Petal Wood…');
   await new Promise((resolve,reject)=>{
     const script=document.createElement('script');script.onload=resolve;script.onerror=reject;
-    script.src='unity.js?v=atlas1';document.head.append(script);
+    script.src='unity.js?v=title1';document.head.append(script);
   });
   if(!ownsGame())return;
   window.bloomSaves=await openSaves(owner,notify,ownsGame);
@@ -181,7 +181,7 @@ async function prepare(){
   const rows=await cloud('bloomwild',owner).list();
   $('intro').hidden=true;$('member').hidden=false;$('play').disabled=true;
   const count=rows.size;
-  const build=await (await fetch('build.json?v=atlas1',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=title1',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   $('summary').textContent=(count?count+' of 8 journeys started':'Eight spirits · One save each')+' · '+bytes(total)+' first download';
   status('');
