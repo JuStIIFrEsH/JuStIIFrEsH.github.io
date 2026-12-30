@@ -1,14 +1,14 @@
 {
   "dataUrl": {
-    "hash": "20ff19ce12b1534f0aa1043110772b4579dc38c813313a12d0d5fbdaf0e6da40",
-    "size": 248232975
+    "hash": "949858b88ec43c5f763a417b21cc6debc540f7fd12b5e611ede5ba7e8db79a2d",
+    "size": 254127145
   },
   "codeUrl": {
-    "hash": "ccb48dc88c7eab9e4c70fa35348268a46535874593ad7e2c4420429f58849c34",
-    "size": 12031621
+    "hash": "a661835e4977639cd650bf0589ca69669b59e3a0eb0c8c92c44b20e5e16cfa6b",
+    "size": 12041149
   },
   "frameworkUrl": {
-    "hash": "dc121d245428bd9273fcf0d423a5bbd3dfaca02449c4aef2f6d2361df6e2a454",
-    "size": 88069
+    "hash": "ee9207f8ef3d68e79c7537887f9f3e482989d89d1f670ee28d35507c6fcdc3b0",
+    "size": 88093
   }
 }
