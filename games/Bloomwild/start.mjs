@@ -1,5 +1,5 @@
 import {valid,saved,onSwitch} from '../downloads/cloud.mjs?v=bloom1';
-import {openSaves,journeyCount} from './saves.mjs?v=signature180';
+import {openSaves,journeyCount} from './saves.mjs?v=waystones190';
 const $=id=>document.getElementById(id);
 // Forward the wheel once, in notch units. Browser input backends can lose
 // wheel deltas, or send different magnitudes for pixel and line scrolling.
@@ -52,7 +52,14 @@ animate(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.conn
 $('info').onclick=()=>$('guide').showModal();
 // One player survives the transition from the landing page into Unity.
 const theme=$('theme'),music=$('music'),musicKey='jf.bloomwild.music';
-let enabled=localStorage.getItem(musicKey)!=='off',atTitle=true,fade;
+let enabled=localStorage.getItem(musicKey)!=='off',atTitle=true,fade,master=1;
+window.bloomVolume=value=>{
+  master=Math.max(0,Math.min(1,value));
+  if(atTitle&&enabled&&!theme.paused){
+    cancelAnimationFrame(fade);
+    theme.volume=.63*master;
+  }
+};
 function musicLabel(){
   const on=enabled&&!theme.paused;
   music.setAttribute('aria-pressed',String(on));
@@ -65,10 +72,10 @@ function soundtrack(){
     theme.pause();musicLabel();return;
   }
   if(play&&theme.paused){
-    theme.volume=.01;
+    theme.volume=.01*master;
     theme.play().catch(musicLabel);
   }
-  const from=theme.volume,to=play?.63:0,start=performance.now();
+  const from=theme.volume,to=play?.63*master:0,start=performance.now();
   function ramp(now){
     const fraction=Math.max(0,Math.min(1,(now-start)/650));
     theme.volume=from+(to-from)*fraction;
@@ -138,7 +145,7 @@ async function gameFile({size,hash},progress,windows=false){
 }
 const windows=$('windows');
 async function installerInfo(){
-  const response=await fetch('windows.json?v=signature180',{cache:'no-cache'});
+  const response=await fetch('windows.json?v=waystones190',{cache:'no-cache'});
   if(!response.ok)throw Error('Installer unavailable');
   const info=await response.json();
   $('installerSize').textContent='64-bit MSI · '+bytes(info.size);
@@ -171,7 +178,7 @@ windows.onclick=async()=>{
   }
 };
 async function launch(){
-  const build=await (await fetch('build.json?v=signature180',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=waystones190',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   let loaded=0;
   progress.hidden=false;
@@ -197,7 +204,7 @@ async function launch(){
   status('Entering the Petal Wood…');
   await new Promise((resolve,reject)=>{
     const script=document.createElement('script');script.onload=resolve;script.onerror=reject;
-    script.src='unity.js?v=signature180';document.head.append(script);
+    script.src='unity.js?v=waystones190';document.head.append(script);
   });
   if(!ownsGame())return;
   window.bloomSaves=await openSaves(owner,notify,ownsGame);
@@ -216,7 +223,7 @@ async function prepare(){
   const count=await journeyCount(owner);
   $('summary').textContent=count?count+' of 8 journeys started':'Eight spirits · One save each';
   const sizeLabel=$('browserSize');
-  fetch('build.json?v=signature180',{cache:'no-cache'}).then(r=>r.json()).then(build=>{
+  fetch('build.json?v=waystones190',{cache:'no-cache'}).then(r=>r.json()).then(build=>{
     const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
     sizeLabel.textContent=bytes(total)+' first download';
   }).catch(()=>{});
