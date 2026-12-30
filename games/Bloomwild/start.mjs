@@ -1,5 +1,5 @@
 import {valid,saved,onSwitch} from '../downloads/cloud.mjs?v=bloom1';
-import {openSaves,journeyCount} from './saves.mjs?v=waystones190';
+import {openSaves,journeyCount} from './saves.mjs?v=pearl195';
 const $=id=>document.getElementById(id);
 // Forward the wheel once, in notch units. Browser input backends can lose
 // wheel deltas, or send different magnitudes for pixel and line scrolling.
@@ -145,7 +145,7 @@ async function gameFile({size,hash},progress,windows=false){
 }
 const windows=$('windows');
 async function installerInfo(){
-  const response=await fetch('windows.json?v=waystones190',{cache:'no-cache'});
+  const response=await fetch('windows.json?v=pearl195',{cache:'no-cache'});
   if(!response.ok)throw Error('Installer unavailable');
   const info=await response.json();
   $('installerSize').textContent='64-bit MSI · '+bytes(info.size);
@@ -178,7 +178,7 @@ windows.onclick=async()=>{
   }
 };
 async function launch(){
-  const build=await (await fetch('build.json?v=waystones190',{cache:'no-cache'})).json();
+  const build=await (await fetch('build.json?v=pearl195',{cache:'no-cache'})).json();
   const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
   let loaded=0;
   progress.hidden=false;
@@ -204,7 +204,7 @@ async function launch(){
   status('Entering the Petal Wood…');
   await new Promise((resolve,reject)=>{
     const script=document.createElement('script');script.onload=resolve;script.onerror=reject;
-    script.src='unity.js?v=waystones190';document.head.append(script);
+    script.src='unity.js?v=pearl195';document.head.append(script);
   });
   if(!ownsGame())return;
   window.bloomSaves=await openSaves(owner,notify,ownsGame);
@@ -223,7 +223,7 @@ async function prepare(){
   const count=await journeyCount(owner);
   $('summary').textContent=count?count+' of 8 journeys started':'Eight spirits · One save each';
   const sizeLabel=$('browserSize');
-  fetch('build.json?v=waystones190',{cache:'no-cache'}).then(r=>r.json()).then(build=>{
+  fetch('build.json?v=pearl195',{cache:'no-cache'}).then(r=>r.json()).then(build=>{
     const total=Object.values(build).reduce((sum,p)=>sum+p.size,0);
     sizeLabel.textContent=bytes(total)+' first download';
   }).catch(()=>{});
