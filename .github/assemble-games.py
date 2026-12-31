@@ -18,7 +18,7 @@ FILES = {
         index.html saves.mjs start.mjs theme.mp3 title-screen-1102.jpg unity.js
         windows.json wood.css wood.mp4 wood.webp wordmark.svg
     """,
-    ("assets", "assets"): "bloomwild-title.webp bloomwild.webp",
+    ("assets", "assets"): "bloomwild-title.webp bloomwild.webp walking-rain.webp",
     ("SaltWorn", "games/SaltWorn"): """
         THIRD_PARTY_NOTICES.txt delivery.mjs dusk.mp3 full-engine.js harbor.png
         index.apple-touch-icon.png index.audio.position.worklet.js index.audio.worklet.js

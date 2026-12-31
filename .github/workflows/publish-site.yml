@@ -46,6 +46,7 @@ jobs:
             /WalkingRain/
             /assets/bloomwild.webp
             /assets/bloomwild-title.webp
+            /assets/walking-rain.webp
 
       - name: Copy and check approved public files
         run: python3 -I .github/assemble-games.py
