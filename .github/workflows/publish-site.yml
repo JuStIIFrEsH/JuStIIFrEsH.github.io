@@ -1,0 +1,73 @@
+name: Publish justiifresh.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: justiifresh-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out website
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Preserve GitHub Pages routing, including the mixed-case legacy permalinks.
+      - name: Build the public site before accessing the private repository
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./
+          destination: ./_site
+          token: ${{ github.token }}
+
+      - name: Read the three game folders with a read-only deploy key
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuStIIFrEsH/Games-Public
+          ref: main
+          path: game-source
+          ssh-key: ${{ secrets.GAMES_PUBLIC_READ_KEY }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Bloomwild/
+            /SaltWorn/
+            /WalkingRain/
+            /assets/bloomwild.webp
+            /assets/bloomwild-title.webp
+
+      - name: Copy and check approved public files
+        run: python3 -I .github/assemble-games.py
+
+      - name: Upload just the finished site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site/
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
