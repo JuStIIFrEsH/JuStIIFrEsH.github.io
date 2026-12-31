@@ -17,6 +17,7 @@ FILES = {
         Cinzel-LICENSE.txt FontLicenses.txt bloom.svg build.json cinzel.woff2
         index.html saves.mjs start.mjs theme.mp3 title-screen-1102.jpg unity.js
         windows.json wood.css wood.mp4 wood.webp wordmark.svg
+        cinder.mp4 cinder.webp frost.mp4 frost.webp starveil.mp4 starveil.webp
     """,
     ("assets", "assets"): "bloomwild-title.webp bloomwild.webp walking-rain.webp",
     ("SaltWorn", "games/SaltWorn"): """
