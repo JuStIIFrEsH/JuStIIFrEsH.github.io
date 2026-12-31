@@ -57,7 +57,6 @@ jobs:
           retention-days: 1
 
   deploy:
-    if: github.event_name == 'workflow_dispatch'
     needs: build
     permissions:
       pages: write

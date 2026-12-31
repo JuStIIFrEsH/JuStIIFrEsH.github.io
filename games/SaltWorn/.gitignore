@@ -1,7 +1,0 @@
-# Only the public player belongs in Pages. Story data lives in member storage.
-*.pck
-*.pck.*
-*.gz
-*.saltworn
-*.SaltWorn
-*.zip

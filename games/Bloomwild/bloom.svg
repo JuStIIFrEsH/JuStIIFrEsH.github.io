@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -52 104 104">
-<defs>
-<linearGradient id="thorn" x2="0" y2="1"><stop stop-color="#f6b7b4"/><stop offset=".24" stop-color="#c64157"/><stop offset=".55" stop-color="#751128"/><stop offset="1" stop-color="#200c19"/></linearGradient>
-<g id="petal"><path d="M0 4Q-19-12-12-29L-8-27L0-48L9-26L13-30Q19-9 0 4Z" fill="url(#thorn)" stroke="#da9b7a" stroke-width="1.3"/><path d="M0 0L-2-14 0-37 3-13Z" fill="#ff877a" opacity=".8"/></g>
-<g id="rose"><use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g>
-</defs>
-<use href="#rose"/><use href="#rose" transform="rotate(30) scale(.63)"/>
-<path d="M0-13L5 0 0 13-5 0Z" fill="#ffe5aa" stroke="#ffbe76" stroke-width="2"/>
-</svg>
