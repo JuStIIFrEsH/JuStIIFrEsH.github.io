@@ -9,7 +9,7 @@ import re
 import shutil
 
 SOURCE = Path("game-source").resolve(strict=True)
-OUTPUT = Path("_site").resolve(strict=True)
+OUTPUT = Path("published").resolve()
 
 # Do not recursively copy a private repository or run its scripts during a build.
 FILES = {
@@ -39,6 +39,8 @@ def check(ok, message):
 
 
 def assemble():
+    # Jekyll runs in Docker. Assemble a runner-owned copy without elevated writes.
+    shutil.copytree("_site", OUTPUT, copy_function=shutil.copyfile)
     for (src, dest), names in FILES.items():
         copied = 0
         for name in names.split():
