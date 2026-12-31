@@ -9,12 +9,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; connect-src 'self' data: blob: https://vvugwxzzguyrtkyzrreu.supabase.co; worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Final Fantasy Tactics: The Second Grave · Chapter I</title>
 <link rel="icon" href="/assets/site-icon-v12.svg">
-<link rel="stylesheet" href="./style.css?v=account1">
-<script src="entry.js?v=fit1"></script>
+<link rel="stylesheet" href="./style.css?v=account2">
+<script src="entry.js?v=account2"></script>
 </head>
 <body>
 <main id="title">
-  <nav><a href="/games/"><span aria-hidden="true">‹</span> Games</a><button id="lock" hidden>Forget game file</button></nav>
+  <nav aria-label="Game navigation">
+    <a href="/games/"><span aria-hidden="true">‹</span> Games</a>
+    <button id="lock" hidden>Forget game file</button>
+    <a id="account" href="../downloads/?next=tsg">Account</a>
+  </nav>
   <div class="panorama"></div>
   <div class="layout">
     <header>
@@ -42,7 +46,6 @@
         <p class="hint" style="margin-top:18px">Removing the game file keeps your local profiles and saves.</p></details>
       </div>
       <div id="picker" hidden>
-        <a class="member" id="account" href="../downloads/?next=tsg">Sign in for cloud saves ↗</a>
         <p id="cloud" class="hint" role="status"></p>
         <h2 id="heading">Choose a profile</h2>
         <div id="list" role="group" aria-labelledby="heading"></div>

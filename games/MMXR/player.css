@@ -5,6 +5,11 @@ body:not(.running){background:radial-gradient(ellipse at 35% 5%,#10334d,transpar
 body.running{overflow:hidden}
 a{color:#76deff;text-underline-offset:4px}
 #launcher{width:min(90%,475px);margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 0}
+#launcher{padding-top:max(74px,calc(env(safe-area-inset-top) + 60px))}
+.game-nav{position:absolute;inset:max(14px,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) auto max(5vw,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.game-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.game-nav #member{padding:0 15px;border:1px solid #76deff70;border-radius:24px;background:#0b182bd9}
+.game-nav a:hover{text-decoration:underline}
 section{padding:clamp(20px,5vw,38px);text-align:center;border:1px solid #7dd3fc38;border-radius:22px;background:linear-gradient(150deg,#15293bca,#0a0d1def 70%);box-shadow:0 22px 55px #0005}
 .mark{font:italic 1000 clamp(48px,14vw,82px)/1 system-ui;letter-spacing:-.085em;color:#71e3ff;text-shadow:-3px 4px #224669}
 .mark span{color:#bf9ffa;text-shadow:-3px 4px #472673}
@@ -22,7 +27,6 @@ small{text-align:center}.hint{font-size:.83rem;margin:20px 0 0;color:#a6acbe}
 #game{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;align-items:center;background:black;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 #canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;outline:0}
 #toolbar{position:absolute;display:flex;gap:5px;top:max(env(safe-area-inset-top),6px);right:max(env(safe-area-inset-right),10px);opacity:.55}
-.account{overflow-wrap:anywhere}
 #sync{align-self:center;background:#071322de;padding:5px;color:#9ae8ff;font-size:12px;border-radius:6px;max-width:9em}
 #toolbar:hover,#toolbar:focus-within{opacity:1}
 #game button{width:auto;background:#0d172cec;color:#d9f9ff;border:1px solid #8197c3a6;touch-action:none;-webkit-touch-callout:none;padding:8px 11px;font-size:.78rem}

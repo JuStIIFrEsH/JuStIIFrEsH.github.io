@@ -16,6 +16,9 @@ button:disabled{opacity:.48;cursor:default}
 .panorama:after{background:linear-gradient(0deg,#080b15a3,transparent 24%,transparent 67%,#0a0d1899),linear-gradient(90deg,transparent 28%,#10142122 45%,#0e101ce8 89%,#0e101c)}
 nav,footer{padding:16px clamp(24px,5vw,96px);display:flex;align-items:center;justify-content:space-between;min-height:72px;font-size:.9rem}
 nav a{display:flex;align-items:center;gap:9px}nav span{font:26px Georgia}
+nav{gap:8px}
+nav #lock{margin-left:auto}
+nav #account{min-height:44px;padding:0 13px;border:1px solid #bb9c6966;border-radius:24px;white-space:nowrap}
 footer{color:#a9a7b1;font-size:.8rem}footer a{color:inherit}
 .layout{display:grid;grid-template-columns:58% 42%;align-items:center;flex:1}
 header{position:absolute;top:clamp(80px,20vh,29%);width:58%;text-align:center;text-shadow:0 3px 12px #06061288}
@@ -49,7 +52,6 @@ input[type=checkbox]{accent-color:var(--gold);width:17px;height:17px;margin:0}
 .inline button{width:auto;padding:0 18px}
 .tools,.link{margin-top:9px;font-size:.9rem}
 .line{border-top:1px solid var(--stroke);margin-top:12px}
-#panel .member{display:block;overflow-wrap:anywhere;font-size:.9rem}
 #cloud:not(:empty){margin:5px 0 14px}
 #link{margin:0 0 10px;font:inherit}
 #panel .hint{font-size:.82rem!important;line-height:1.55}

@@ -1,5 +1,5 @@
 const id='mmxr-runtime-20261214-5';
-const shell=['index.html','manifest.webmanifest','player.js?v=play3','player.css','saves.mjs','../downloads/cloud.mjs','../downloads/install.mjs','../downloads/files.mjs'];
+const shell=['index.html','manifest.webmanifest','player.js?v=play4','player.css?v=account1','saves.mjs','../downloads/cloud.mjs','../downloads/install.mjs','../downloads/files.mjs'];
 const assets=[...shell,'index.js','index.wasm','index.audio.worklet.js','index.audio.position.worklet.js'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(id).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())

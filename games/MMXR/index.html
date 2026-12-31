@@ -9,18 +9,20 @@
 <link rel="icon" href="/assets/site-icon-v12.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="player.css?v=sync1">
-<script type="module" src="player.js?v=play3"></script>
+<link rel="stylesheet" href="player.css?v=account1">
+<script type="module" src="player.js?v=play4"></script>
 </head>
 <body>
 <main id="launcher">
-  <a href="/games/">‹ Games</a>
+  <nav class="game-nav" aria-label="Game navigation">
+    <a href="/games/">‹ Games</a>
+    <a id="member" href="../downloads/?next=mmxr">Account</a>
+  </nav>
   <section>
     <div class="mark" aria-hidden="true">MMX<span>:R</span></div>
     <h1>Mega Man X Regenesis</h1>
     <p>A fan game developed by <strong><a href="https://mmxregenesis.itch.io/mega-man-x-regenesis">Justin Ross</a></strong>.</p>
     <p>Godot web port by <strong>JuStIIFrEsH</strong></p>
-    <p class="account"><a id="member" href="../downloads/?next=mmxr">Sign in or create an account to play ↗</a></p>
     <button id="play" type="button" disabled>Play in browser</button>
     <noscript><p>Enable JavaScript to play in your browser.</p></noscript>
     <div id="status" role="status" aria-live="polite"></div>

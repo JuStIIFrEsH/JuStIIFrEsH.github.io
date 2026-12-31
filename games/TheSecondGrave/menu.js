@@ -7,6 +7,10 @@ import {activePad} from './controller.js?v=1';
 const $=id=>document.getElementById(id);
 const show=message=>{$('notice').textContent=message;};
 const user=account();
+if(user){
+  $('account').title='Signed in as '+user.email;
+  $('account').href='../downloads/';
+}
 let game,key,selected,old,sync,starting=false,refreshing=false;
 function status(text){
   $('cloud').textContent=$('sync').textContent=text;
@@ -58,8 +62,6 @@ function select(profile){
 async function enter(){
   sync=progress(key,user,status);
   if(user){
-    $('account').textContent=user.email+' · Account ↗';
-    $('account').href='../downloads/';
     $('help').textContent='New profiles sync automatically. For an existing local profile, select it and enable cloud saves once.';
     show('Checking cloud saves…');
     await sync.reconcile();

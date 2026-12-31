@@ -10,7 +10,7 @@ const user=saved()?.user;
 onSwitch(user?.id);
 let sync,engine,timer,releaseLock,exiting=false;
 if(user){
-  el('member').textContent=user.email+' · Cloud saves on ↗';
+  el('member').title='Signed in as '+user.email+' · Cloud saves on';
   el('member').href='../downloads/';
   el('sync').hidden=false;
 }
